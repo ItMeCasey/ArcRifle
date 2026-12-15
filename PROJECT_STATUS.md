@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-15
-Summary: Arc Rifle (Arc Driller addon) is playable on NeoForge 26.3 with 11 chips, its beam, model and Charging Station display; local git only, nothing released.
+Summary: Arc Rifle (Arc Driller addon) is playable on NeoForge 26.3 with 11 chips, its beam, model and Charging Station display; on a private GitHub repo, nothing released.
 Spend: none
 
 ## Arc Driller changes
@@ -12,7 +12,7 @@ Spend: none
 ## Foundation
 - [x] Design plan and decisions written (w:1)
 - [x] Local repository, license and readme (w:1)
-- [ ] GitHub repository (w:1)
+- [x] GitHub repository (w:1)
 - [x] NeoForge 26.3 module builds on Barely Core (w:2)
 - [ ] CI and release workflows, with Arc Driller available as a dependency on the private Maven (w:2)
 
