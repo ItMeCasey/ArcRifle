@@ -1,0 +1,31 @@
+.gradle/
+build/
+out/
+run/
+run-data/
+runs/
+logs/
+crash-reports/
+release/
+devlibs/
+dist/
+*.class
+*.log
+.idea/
+.vscode/
+*.iml
+__pycache__/
+*.pyc
+
+# Third-party style reference, kept local
+laser_miner_mod_complete/graphics/reference_beam.png
+forge-*/build.log
+forge-*/server.log
+
+# Arc Driller's jar for the dev build until it is on the private Maven; screenshots and large source art stay local
+neoforge-26.3/libs/
+art/frames/
+art/frames_*.png
+art/rifle_preview.png
+art/life_draw_source.png
+scripts/contact_sheet.png

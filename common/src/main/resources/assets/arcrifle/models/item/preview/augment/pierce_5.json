@@ -1,0 +1,22 @@
+{
+  "parent": "arcrifle:item/augment/pierce_5",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -65,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.5,
+        2.5,
+        2.5
+      ]
+    }
+  }
+}

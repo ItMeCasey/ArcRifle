@@ -1,0 +1,30 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": "arcdriller:control_board",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 4
+    },
+    {
+      "ingredient": "arcdriller:quartz_lens",
+      "count": 1
+    },
+    {
+      "ingredient": "minecraft:lead",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:name_tag",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcrifle:friend_filter_upgrade",
+    "count": 1
+  }
+}

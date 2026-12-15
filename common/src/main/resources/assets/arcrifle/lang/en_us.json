@@ -1,0 +1,16 @@
+{
+  "itemGroup.arcrifle": "Arc Rifle",
+  "item.arcrifle.arc_rifle": "Arc Rifle",
+  "item.arcrifle.rifle_stock": "Rifle Stock",
+  "item.arcrifle.helix_coil": "Helix Coil",
+  "item.arcrifle.friend_filter_upgrade": "Friend Filter Upgrade",
+  "item.arcrifle.hostile_lock_upgrade": "Hostile Lock Upgrade",
+  "item.arcrifle.chain_arc_upgrade": "Chain Arc Upgrade",
+  "item.arcrifle.pierce_upgrade": "Pierce Upgrade",
+  "item.arcrifle.static_stun_upgrade": "Static Stun Upgrade",
+  "item.arcrifle.looting_upgrade": "Looting Upgrade",
+  "item.arcrifle.collector_upgrade": "Collector Upgrade",
+  "tooltip.arcrifle.stored": "Energy",
+  "tooltip.arcrifle.energy": "%s / %s FE",
+  "item.arcrifle.life_draw_upgrade": "Life Draw Upgrade"
+}
