@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "arcrifle",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "contact": {"sources": "https://github.com/ItMeCasey/ArcRifle"},
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.itmecasey.arcrifle.fabric.FabricArcRifle"],
+    "client": ["com.itmecasey.arcrifle.fabric.FabricArcRifleClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~${minecraft}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "barelycore": ">=2026.12.3",
+    "arcdriller": ">=2026.12.7"
+  },
+  "suggests": {
+    "modjs": ">=2026.12.12"
+  }
+}

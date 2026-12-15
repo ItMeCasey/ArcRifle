@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-15
-Summary: Arc Rifle (Arc Driller addon) builds and passes its self test on NeoForge, Forge and Fabric 26.3; public on GitHub, nothing released.
+Summary: Arc Rifle (Arc Driller addon) builds and passes its self test on NeoForge, Forge and Fabric 26.3, 26.2 and 26.1.2; public on GitHub, nothing released.
 Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Driller changes
@@ -40,7 +40,7 @@ Spend: ElevenLabs sound effects, 96 credits
 
 ## Ports
 - [x] Forge and Fabric 26.3: build and self test (w:2)
-- [ ] NeoForge, Forge and Fabric 26.2 (w:2)
-- [ ] NeoForge, Forge and Fabric 26.1.2 (w:2)
+- [x] NeoForge, Forge and Fabric 26.2: build and self test (w:2)
+- [x] NeoForge, Forge and Fabric 26.1.2: build and self test (w:2)
 - [ ] NeoForge, Forge and Fabric 1.21.1 (w:4)
 - [ ] Forge and Fabric 1.20.1 (w:4)
