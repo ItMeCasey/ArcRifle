@@ -144,7 +144,39 @@ public final class RifleTour {
         then(20, () -> dockRifle(g, "capacity:3,chain_arc:3,pierce:2"));
     }
 
+    /** With a recipe viewer installed: the rifle's recipes must be in the Assembly Table category the viewer is given. */
+    private static void viewerPlan(String viewer) {
+        then(100, () -> Minecraft.getInstance().gui.setScreen(
+                new net.minecraft.client.gui.screens.inventory.InventoryScreen(Minecraft.getInstance().player)));
+        then(30, () -> {
+            var pages = com.itmecasey.arcdriller.compat.AssemblyPages.pages();
+            long rifle = pages.stream().filter(page -> page.id().getNamespace().equals(ModContent.MODID)).count();
+            boolean opened = true;
+            try {
+                switch (viewer) {
+                    case "bei" -> Class.forName("com.itmecasey.bei.client.RecipePopup").getMethod("openType", String.class).invoke(null, "arcdriller:assembly");
+                    case "jei" -> Class.forName("com.itmecasey.arcdriller.compat.jei.ArcJeiPlugin").getMethod("show").invoke(null);
+                    default -> Class.forName("com.itmecasey.arcdriller.compat.rei.ArcReiPlugin").getMethod("show").invoke(null);
+                }
+            } catch (ReflectiveOperationException e) {
+                opened = false;
+                LOGGER.error("could not open " + viewer, e);
+            }
+            LOGGER.info("ARCRIFLE-VIEWER-RESULT {} opened={} rifle_recipes={} of {}", viewer, opened, rifle, RifleNames.ITEMS.size());
+        });
+        shot(60, "viewer_" + viewer);
+        then(40, () -> {
+            LOGGER.info("ARCRIFLE-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
     private static void plan() {
+        String viewer = System.getenv("ARCRIFLE_VIEWER");
+        if (viewer != null) {
+            viewerPlan(viewer);
+            return;
+        }
         if (play) {
             playPlan();
             return;
@@ -215,6 +247,42 @@ public final class RifleTour {
         then(30, () -> camera(true));
         shot(10, "dock_rifle");
         shot(20, "dock_rifle_b");
+        // the icons in the hotbar, then the Upgrade tab with a fully fitted rifle in the bay
+        then(5, () -> {
+            camera(false);
+            hud(true);
+            server("kill @e[type=!player]", "clear @p");
+            give(ALL);
+            String[] icons = {"chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade", "looting_upgrade", "friend_filter_upgrade",
+                    "hostile_lock_upgrade", "collector_upgrade", "life_draw_upgrade"};
+            for (int i = 0; i < icons.length; i++) {
+                server("item replace entity @p hotbar." + (i + 1) + " with arcrifle:" + icons[i]);
+            }
+        });
+        shot(40, "icons");
+        then(5, () -> onServer(server -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+            BlockPos pos = player.blockPosition().east(2);
+            player.level().setBlock(pos, net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                    .getValue(com.itmecasey.arcdriller.ModContent.id("assembly_table")).defaultBlockState(), 3);
+            com.itmecasey.arcdriller.ArcDriller.openTable(player, net.minecraft.network.chat.Component.literal("Assembly Table"), pos);
+        }));
+        then(40, () -> {
+            if (Minecraft.getInstance().gui.screen() instanceof com.itmecasey.arcdriller.client.AssemblyTableScreen table) {
+                table.show(true);
+            }
+            onServer(server -> {
+                ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+                if (player.containerMenu instanceof com.itmecasey.arcdriller.menu.AssemblyTableMenu menu) {
+                    ItemStack rifle = new ItemStack(ModContent.RIFLE);
+                    ModContent.RIFLE.applyAugments(rifle, parse(ALL + ",life_draw:3"), server.registryAccess());
+                    menu.getSlot(0).set(rifle);
+                    menu.broadcastChanges();
+                }
+            });
+        });
+        shot(50, "table_upgrade");
+        then(5, () -> onServer(server -> server.getPlayerList().getPlayers().get(0).closeContainer()));
         then(40, () -> {
             LOGGER.info("ARCRIFLE-SHOTS done");
             Minecraft.getInstance().stop();

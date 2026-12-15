@@ -29,3 +29,7 @@ art/frames_*.png
 art/rifle_preview.png
 art/life_draw_source.png
 scripts/contact_sheet.png
+
+# sound takes to choose from stay local; the chosen ones are in the assets
+sound-review/*.mp3
+sound-review/choices.json

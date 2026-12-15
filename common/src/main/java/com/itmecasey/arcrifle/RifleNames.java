@@ -18,6 +18,7 @@ public final class RifleNames {
     public static final List<String> SLOTS = slots();
     public static final List<String> PARTS = List.of("rifle_stock", "helix_coil");
     public static final List<String> ITEMS = items();
+    public static final List<String> SOUNDS = List.of("rifle_shot", "chain_jump", "rifle_empty", "life_draw");
 
     private RifleNames() {
     }

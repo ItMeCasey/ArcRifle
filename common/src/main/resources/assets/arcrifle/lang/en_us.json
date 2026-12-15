@@ -12,5 +12,9 @@
   "item.arcrifle.collector_upgrade": "Collector Upgrade",
   "tooltip.arcrifle.stored": "Energy",
   "tooltip.arcrifle.energy": "%s / %s FE",
-  "item.arcrifle.life_draw_upgrade": "Life Draw Upgrade"
+  "item.arcrifle.life_draw_upgrade": "Life Draw Upgrade",
+  "subtitles.arcrifle.rifle_shot": "Arc Rifle fires",
+  "subtitles.arcrifle.chain_jump": "Arc jumps",
+  "subtitles.arcrifle.rifle_empty": "Arc Rifle is empty",
+  "subtitles.arcrifle.life_draw": "Life is drawn"
 }

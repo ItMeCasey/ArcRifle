@@ -1,0 +1,38 @@
+{
+  "rifle_shot": {
+    "subtitle": "subtitles.arcrifle.rifle_shot",
+    "sounds": [
+      {
+        "name": "arcrifle:rifle_shot",
+        "volume": 0.6
+      }
+    ]
+  },
+  "chain_jump": {
+    "subtitle": "subtitles.arcrifle.chain_jump",
+    "sounds": [
+      {
+        "name": "arcrifle:chain_jump",
+        "volume": 0.5
+      }
+    ]
+  },
+  "rifle_empty": {
+    "subtitle": "subtitles.arcrifle.rifle_empty",
+    "sounds": [
+      {
+        "name": "arcrifle:rifle_empty",
+        "volume": 0.6
+      }
+    ]
+  },
+  "life_draw": {
+    "subtitle": "subtitles.arcrifle.life_draw",
+    "sounds": [
+      {
+        "name": "arcrifle:life_draw",
+        "volume": 0.7
+      }
+    ]
+  }
+}

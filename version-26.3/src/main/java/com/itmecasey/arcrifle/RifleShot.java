@@ -14,7 +14,6 @@ import java.util.Optional;
 import java.util.Set;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -51,7 +50,7 @@ public final class RifleShot {
         int cost = chips.shotCost();
         ServerLevel level = player.level();
         if (!creative && ArcDrillItem.energy(stack) < cost) {
-            level.playSound(null, player.blockPosition(), SoundEvents.DISPENSER_FAIL, SoundSource.PLAYERS, 0.6F, 1.6F);
+            level.playSound(null, player.blockPosition(), ModContent.EMPTY, SoundSource.PLAYERS, 1.0F, 1.0F);
             return false;
         }
         Result result = shoot(player, hand, chips);
@@ -111,7 +110,7 @@ public final class RifleShot {
             }
         }
 
-        level.playSound(null, player.blockPosition(), SoundEvents.LIGHTNING_BOLT_IMPACT, SoundSource.PLAYERS, 0.35F, 2.0F);
+        level.playSound(null, player.blockPosition(), ModContent.SHOT, SoundSource.PLAYERS, 1.0F, 0.95F + level.getRandom().nextFloat() * 0.1F);
         BarelyCorePayloads.sendToTracking(level, player.blockPosition(),
                 new ShotPayload(player.getId(), hand == InteractionHand.MAIN_HAND, (float) chips.power(), segments));
         if (RifleScriptEvents.heard("shot")) {
@@ -160,6 +159,8 @@ public final class RifleShot {
             // each jump is a thinner, dimmer arc than the one before
             segments.add(new ShotPayload.Segment(current.getBoundingBox().getCenter(), next.getBoundingBox().getCenter(),
                     (float) Math.pow(0.8, hop), false));
+            // each jump zaps where it lands, a little higher each time
+            player.level().playSound(null, next.blockPosition(), ModContent.JUMP, SoundSource.PLAYERS, 1.0F, 1.0F + 0.08F * (hop - 1));
             from = jump;
         }
     }
@@ -175,6 +176,7 @@ public final class RifleShot {
         if (hurt && !target.isAlive() && chips.lifeDrawShare() > 0) {
             // Life Draw: a share of the dead mob's health goes to the shooter
             player.heal((float) (target.getMaxHealth() * chips.lifeDrawShare()));
+            player.level().playSound(null, player.blockPosition(), ModContent.LIFE_DRAW, SoundSource.PLAYERS, 1.0F, 1.0F);
             player.level().sendParticles(net.minecraft.core.particles.ParticleTypes.HEART, player.getX(), player.getY() + 1.2, player.getZ(), 3, 0.3, 0.3, 0.3, 0.0);
         }
         if (hurt && !target.isAlive() && RifleScriptEvents.heard("kill")) {

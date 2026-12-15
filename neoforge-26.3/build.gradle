@@ -108,6 +108,22 @@ configurations {
     localRuntime
     runtimeClasspath.extendsFrom localRuntime
 }
+// Optional recipe viewers for the dev client: -PdevMods=bei (or jei, rei). Arc Driller draws the Assembly Table category.
+repositories {
+    maven { name = 'Cursemaven'; url = 'https://cursemaven.com'; content { includeGroup 'curse.maven' } }
+    maven { name = 'Shedaniel'; url = 'https://maven.shedaniel.me'; content { includeGroup 'me.shedaniel.cloth' } }
+}
+def devMods = (project.findProperty('devMods') ?: '').toString().split(',').collect { it.trim() }
+dependencies {
+    if (devMods.contains('bei')) localRuntime fileTree('devlibs').matching { include 'bei-*.jar' }
+    if (devMods.contains('jei')) localRuntime 'curse.maven:jei-238222:9453343'
+    if (devMods.contains('rei')) {
+        localRuntime 'curse.maven:roughly-enough-items-310111:9090699'
+        localRuntime 'curse.maven:architectury-api-419699:9111315'
+        localRuntime 'me.shedaniel.cloth:basic-math:0.6.1'
+        localRuntime 'me.shedaniel.cloth:cloth-config-neoforge:26.3.159'
+    }
+}
 dependencies {
     implementation 'com.itmecasey:barelycore:26.3-neoforge-2026.12.3'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }

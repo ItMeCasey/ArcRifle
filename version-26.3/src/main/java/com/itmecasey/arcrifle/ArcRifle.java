@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
 
 /**
@@ -35,6 +36,12 @@ public final class ArcRifle {
             items.add(new Entry<>(ModContent.MODID, name, id -> ModContent.items().get(name)));
         }
         BarelyCoreRegistrations.registerAll(Registries.ITEM, items);
+
+        List<Entry<SoundEvent>> sounds = new ArrayList<>();
+        for (String name : RifleNames.SOUNDS) {
+            sounds.add(new Entry<>(ModContent.MODID, name, id -> ModContent.sounds().get(name)));
+        }
+        BarelyCoreRegistrations.registerAll(Registries.SOUND_EVENT, sounds);
 
         // the chips this mod adds are found by the Assembly Table through Arc Driller
         RifleNames.OWN.keySet().forEach(augment -> Augments.register(augment, () -> ModContent.items().get(augment + "_upgrade")));

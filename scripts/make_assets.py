@@ -217,7 +217,7 @@ def rifle_model():
     hand = {"rotation": [0, 0, 0], "translation": [-1.0, 5.7, 0.5], "scale": [0.3, 0.3, 0.3]}
     other = {"rotation": [0, 0, 0], "translation": [0, 1, -3], "scale": [0.4, 0.4, 0.4]}
     icon = {"rotation": gui_rotation(-65, 15, 38), "translation": [0, 0, 0], "scale": [0.46, 0.46, 0.46]}
-    preview = {"rotation": [20, -65, 0], "translation": [0, 0, 0], "scale": [2.5, 2.5, 2.5]}
+    preview = {"rotation": [20, -65, 0], "translation": [0, 0, 0], "scale": [2.0, 2.0, 2.0]}
     ground = {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.28, 0.28, 0.28]}
     fixed = {"rotation": gui_rotation(-90, 0, 35), "translation": [0, 0, 0], "scale": [0.45, 0.45, 0.45]}
     display = {"gui": icon, "ground": ground, "fixed": fixed, "firstperson_righthand": hand, "firstperson_lefthand": hand,

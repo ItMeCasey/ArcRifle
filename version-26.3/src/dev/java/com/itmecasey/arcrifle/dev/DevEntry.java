@@ -9,7 +9,7 @@ public final class DevEntry {
         if (Boolean.getBoolean("arcrifle.selftest")) {
             SelfTest.install();
         }
-        if (client && System.getenv("ARCRIFLE_SHOTS") != null) {
+        if (client && (System.getenv("ARCRIFLE_SHOTS") != null || System.getenv("ARCRIFLE_VIEWER") != null)) {
             RifleTour.install(false);
         }
         if (client && System.getenv("ARCRIFLE_PLAY") != null) {

@@ -116,6 +116,7 @@ public final class SelfTest {
 
         names(level);
         table(level, player, base);
+        crafting(server, player);
         shots(level, player, base);
     }
 
@@ -125,6 +126,21 @@ public final class SelfTest {
             all &= BuiltInRegistries.ITEM.containsKey(ModContent.id(name)) && BuiltInRegistries.ITEM.getValue(ModContent.id(name)) == ModContent.items().get(name);
         }
         check("names_match_content", all);
+        boolean sounds = true;
+        for (String name : RifleNames.SOUNDS) {
+            sounds &= BuiltInRegistries.SOUND_EVENT.containsKey(ModContent.id(name));
+        }
+        check("sounds_registered", sounds);
+        // only in a run with ModJS installed (-PmodjsJar=<jar>)
+        String probe = ModJsProbe.run();
+        if (probe != null) {
+            LOGGER.info("ModJS probe: {}", probe.isEmpty() ? "ok" : probe);
+            check("modjs_global_and_events", probe.isEmpty());
+        }
+        if (java.nio.file.Files.exists(level.getServer().getServerDirectory().resolve("modjs/server_scripts/arcrifle_check.js"))) {
+            check("modjs_recipe_added", level.getServer().getRecipeManager()
+                    .byKey(ResourceKey.create(Registries.RECIPE, net.minecraft.resources.Identifier.fromNamespaceAndPath("arctest", "rifle_dirt"))).isPresent());
+        }
         boolean recipes = true;
         for (String name : new String[] {"arc_rifle", "rifle_stock", "helix_coil", "chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade",
                 "looting_upgrade", "friend_filter_upgrade", "hostile_lock_upgrade", "collector_upgrade"}) {
@@ -163,6 +179,32 @@ public final class SelfTest {
         menu.clickMenuButton(player, AssemblyTableMenu.EJECT);
         check("eject_returns_the_rifle", player.getInventory().countItem(ModContent.RIFLE) == 1);
         menu.removed(player);
+    }
+
+    /** Every item the mod adds is built on the Assembly Table from exactly what its recipe asks for. */
+    private static void crafting(MinecraftServer server, ServerPlayer player) {
+        for (String name : RifleNames.ITEMS) {
+            player.getInventory().clearContent();
+            var id = ModContent.id("assembly/" + name);
+            var holder = server.getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, id));
+            if (holder.isEmpty() || !(holder.get().value() instanceof com.itmecasey.arcdriller.recipe.AssemblyRecipe recipe)) {
+                check("crafts_" + name, false);
+                continue;
+            }
+            boolean refusedEmpty = !AssemblyTableMenu.build(player, id);
+            int slot = 0;
+            for (var counted : recipe.ingredients()) {
+                player.getInventory().setItem(slot++, new ItemStack(counted.ingredient().items().findFirst().orElseThrow(), counted.count()));
+            }
+            boolean built = AssemblyTableMenu.build(player, id);
+            var item = ModContent.items().get(name);
+            int all = 0;
+            for (ItemStack stack : player.getInventory().getNonEquipmentItems()) {
+                all += stack.getCount();
+            }
+            check("crafts_" + name, refusedEmpty && built && player.getInventory().countItem(item) == 1 && all == 1);
+        }
+        player.getInventory().clearContent();
     }
 
     private static void shots(ServerLevel level, ServerPlayer player, BlockPos base) {

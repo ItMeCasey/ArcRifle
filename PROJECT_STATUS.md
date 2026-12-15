@@ -2,7 +2,7 @@
 <!-- status-format: 1 -->
 Updated: 2026-12-15
 Summary: Arc Rifle (Arc Driller addon) is playable on NeoForge 26.3 with 11 chips, its beam, model and Charging Station display; on a private GitHub repo, nothing released.
-Spend: none
+Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Driller changes
 - [x] Augment registry and tool types in Arc Driller, drill behavior unchanged (w:4)
@@ -25,18 +25,18 @@ Spend: none
 - [x] Chain Arc with jump limit, reach and damage falloff (w:4)
 - [x] Pierce, Static Stun, Looting and Collector (w:3)
 - [x] Life Draw (w:3)
-- [~] Rifle parts and assembly recipes; they load, crafting them on the table has no test (w:3)
+- [x] Rifle parts and assembly recipes, each crafted on the table in the self test (w:3)
 - [x] Rifle shown in the Charging Station while docked (w:2)
 
 ## Compatibility and tooling
-- [~] BEI, JEI, REI and EMI recipe views: recipes use Arc Driller's category, not checked in a viewer (w:3)
-- [~] ModJS global and events written; docs and tests pending (w:4)
+- [x] BEI, JEI and REI recipe views, checked in a client; EMI has no 26.3 build (w:3)
+- [x] ModJS global and events with docs, unit tests and an in-game check with ModJS installed (w:4)
 - [~] KubeJS helper script bridge written; recipes are datapack JSON (w:2)
 - [ ] Wiki Compatibility and Scripting pages (w:1)
 - [x] Unit tests, headless self test and Barely Core usage check pass (w:3)
 
 ## Open items
-- [ ] Custom rifle sounds (paid spend, ask Casey first) (w:1)
+- [x] Custom rifle sounds, takes chosen by Casey (w:1)
 
 ## Ports
 - [ ] Other Minecraft versions and loaders (w:5)
