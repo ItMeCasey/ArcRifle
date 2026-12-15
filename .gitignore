@@ -23,7 +23,7 @@ forge-*/build.log
 forge-*/server.log
 
 # Arc Driller's jar for the dev build until it is on the private Maven; screenshots and large source art stay local
-neoforge-26.3/libs/
+*/libs/
 art/frames/
 art/frames_*.png
 art/rifle_preview.png

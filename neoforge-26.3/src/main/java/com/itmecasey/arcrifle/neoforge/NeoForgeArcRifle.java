@@ -23,6 +23,7 @@ import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 @Mod(ModContent.MODID)
 public final class NeoForgeArcRifle {
     public NeoForgeArcRifle(IEventBus modBus) {
+        com.itmecasey.arcrifle.LoaderHooks.rifleFactory = NeoForgeArcRifleItem::new;
         ArcRifle.init(FMLPaths.GAMEDIR.get());
         modBus.addListener(NeoForgeArcRifle::capabilities);
         if (FMLEnvironment.getDist() == Dist.CLIENT) {

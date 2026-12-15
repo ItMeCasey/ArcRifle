@@ -1,0 +1,70 @@
+name: build
+
+# Code changes only: documents, status and workflow edits build nothing.
+on:
+  push:
+    branches: [main]
+    paths: ['common/**', 'version-*/**', 'neoforge-*/**', 'forge-*/**', 'fabric-*/**']
+  pull_request:
+    paths: ['common/**', 'version-*/**', 'neoforge-*/**', 'forge-*/**', 'fabric-*/**']
+  workflow_dispatch:
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      modules: ${{ steps.plan.outputs.modules }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: plan
+        env:
+          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
+        run: |
+          all=$(ls -d neoforge-* forge-* fabric-* 2>/dev/null)
+          changed=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || echo common/)
+          if [ -z "$BEFORE" ] || echo "$changed" | grep -qE '^(common|version-26.3)/'; then
+            picked="$all"
+          else
+            picked=$(for m in $all; do echo "$changed" | grep -q "^$m/" && echo "$m"; done; true)
+          fi
+          echo "modules=$(printf '%s\n' $picked | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.modules != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        module: ${{ fromJson(needs.plan.outputs.modules) }}
+    env:
+      IMC_MAVEN_USER: ${{ secrets.IMC_MAVEN_USER }}
+      IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: python3 scripts/check_core_usage.py
+      - name: Get Arc Driller
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          loader=${{ matrix.module }}
+          loader=${loader%%-*}
+          mkdir -p ${{ matrix.module }}/libs
+          gh release download v2026.12.6 -R ItMeCasey/ArcDriller -p "arcdriller-$loader-mc26.3-2026.12.6.jar" -D ${{ matrix.module }}/libs
+      - name: Build, unit tests and self test
+        working-directory: ${{ matrix.module }}
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+          mkdir -p run; echo "eula=true" > run/eula.txt
+          task=runGameTestServer
+          case "${{ matrix.module }}" in fabric-*) task=runSelfTest;; esac
+          timeout 480 ./gradlew $task -PdevTools --no-daemon 2>&1 | tee selftest.log || true
+          grep -q "SELFTEST DONE failures=0" selftest.log
+          ! grep -q "SELFTEST FAIL" selftest.log

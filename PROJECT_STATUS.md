@@ -1,20 +1,20 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-15
-Summary: Arc Rifle (Arc Driller addon) is playable on NeoForge 26.3 with 11 chips, its beam, model and Charging Station display; on a private GitHub repo, nothing released.
+Summary: Arc Rifle (Arc Driller addon) builds and passes its self test on NeoForge, Forge and Fabric 26.3; public on GitHub, nothing released.
 Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Driller changes
 - [x] Augment registry and tool types in Arc Driller, drill behavior unchanged (w:4)
 - [x] Assembly Table Upgrade tab shows the slots of the tool in the bay, 12 slots (w:3)
-- [~] Tool API, beam layers and dock display are in Arc Driller 26.3 sources as 2026.12.3 on NeoForge; not committed or released, Forge and Fabric 26.3 not built (w:2)
+- [x] Tool API, beam layers and dock display released in Arc Driller 2026.12.6 for NeoForge, Forge and Fabric 26.3 (w:2)
 
 ## Foundation
 - [x] Design plan and decisions written (w:1)
 - [x] Local repository, license and readme (w:1)
 - [x] GitHub repository (w:1)
 - [x] NeoForge 26.3 module builds on Barely Core (w:2)
-- [ ] CI and release workflows, with Arc Driller available as a dependency on the private Maven (w:2)
+- [~] Build workflow against Arc Driller's release jar, needs the two Barely Core Maven secrets on the repo; no release workflow yet (w:2)
 
 ## Rifle
 - [x] Rifle item with energy use, firing and damage (w:4)
@@ -39,4 +39,8 @@ Spend: ElevenLabs sound effects, 96 credits
 - [x] Custom rifle sounds, takes chosen by Casey (w:1)
 
 ## Ports
-- [ ] Other Minecraft versions and loaders (w:5)
+- [x] Forge and Fabric 26.3: build and self test (w:2)
+- [ ] NeoForge, Forge and Fabric 26.2 (w:2)
+- [ ] NeoForge, Forge and Fabric 26.1.2 (w:2)
+- [ ] NeoForge, Forge and Fabric 1.21.1 (w:4)
+- [ ] Forge and Fabric 1.20.1 (w:4)

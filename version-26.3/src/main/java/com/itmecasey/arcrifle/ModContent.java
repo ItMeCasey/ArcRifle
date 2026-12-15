@@ -26,7 +26,7 @@ public final class ModContent {
     public static final ArcRifleItem RIFLE;
 
     static {
-        RIFLE = new ArcRifleItem(itemProps(RifleNames.RIFLE).stacksTo(1));
+        RIFLE = LoaderHooks.rifleFactory.apply(itemProps(RifleNames.RIFLE).stacksTo(1));
         ITEMS.put(RifleNames.RIFLE, RIFLE);
         for (String name : RifleNames.PARTS) {
             ITEMS.put(name, new Item(itemProps(name)));
