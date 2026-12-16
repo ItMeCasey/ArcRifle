@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-15
-Summary: Arc Weapons (Arc Driller addon, was Arc Rifle) has all five weapons on NeoForge 26.3 on branch arc-weapons, code complete and headless self tested but not yet played in a client; the other 13 builds are the rifle alone; nothing released.
+Updated: 2026-12-16
+Summary: Arc Weapons (Arc Driller addon, was Arc Rifle) has all five weapons on NeoForge 26.3 and the rifle alone on the other 13 builds, all 14 on Arc Effects 2026.12.2 and passing their headless self tests; nothing released.
 Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Driller changes
@@ -56,7 +56,7 @@ Spend: ElevenLabs sound effects, 96 credits
 ## Arc Effects
 - [x] Conversion plan written, docs/ARC_EFFECTS.md (w:1)
 - [~] Move NeoForge 26.3 onto Arc Effects: CI builds and self-tests against released Arc Effects 2026.12.2, tour frames not compared with the old beam (w:3)
-- [ ] Move the other 13 builds, once Arc Effects is ported to their versions (w:4)
+- [x] Move the other 13 builds onto Arc Effects 2026.12.2: build, unit tests and self test pass locally on all 14 (w:4)
 
 ## Release
 - [~] CurseForge description, logo, banner and gallery drafts exist for the rifle; need redoing for five weapons (w:2)
@@ -74,9 +74,10 @@ Spend: ElevenLabs sound effects, 96 credits
 - [x] NeoForge, Forge and Fabric 26.1.2: build and self test (w:2)
 - [x] NeoForge, Forge and Fabric 1.21.1: build, unit tests and self test locally (w:4)
 - [x] Forge and Fabric 1.20.1: build, unit tests and self test locally (w:4)
-- [~] After the rename, only Forge 26.3 and Forge 1.20.1 have been rebuilt and self tested of the 13 rifle-only builds (w:2)
-- [ ] The four new weapons on the other 13 builds, after Casey has played them and Arc Effects is ported (w:5)
+- [x] All 14 builds rebuilt and self tested after the rename and the Arc Effects move, locally 2026-12-16 (w:2)
+- [ ] The four new weapons on the other 13 builds, on hold until Casey says (w:5)
 - [ ] Arc Driller 2026.12.8 released for 1.21.1 and 1.20.1, which CI for those builds downloads (w:2)
+- [ ] The Arc Effects rifle beam looked at in a client on the 13 rifle-only builds (w:2)
 - [ ] 1.21.1 and 1.20.1 checked in a client: beam, chip parts on the model, Upgrade-tab preview, dock display, hand animation (w:3)
 - [ ] 1.21.1 and 1.20.1 recipe viewer check (w:1)
 - [ ] Settings page and the no-recoil use result checked in a client on each version (w:2)

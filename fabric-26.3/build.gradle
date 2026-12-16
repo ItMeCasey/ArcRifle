@@ -71,6 +71,7 @@ dependencies {
     implementation "teamreborn:energy:5.0.0"
     implementation 'com.itmecasey:barelycore:26.3-fabric-2026.12.3'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"
     testRuntimeOnly "org.junit.platform:junit-platform-launcher"

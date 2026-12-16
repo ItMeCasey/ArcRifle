@@ -107,6 +107,7 @@ dependencies {
     modImplementation "teamreborn:energy:3.0.0"
     modImplementation 'com.itmecasey:barelycore:1.20.1-fabric-2026.12.3'
     modImplementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    modImplementation fileTree('libs').matching { include 'arceffects-*.jar' }
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 

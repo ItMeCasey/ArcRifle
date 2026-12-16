@@ -3,15 +3,9 @@
 Written 2026-12-15 against Arc Effects `f588ec2` (NeoForge 26.3). Arc Effects already has the rifle's beam as presets, `rifle` and
 `rifle_jump`, pixel-compared against this mod, so the move should not change how anything looks.
 
-**Status, 2026-12-15:** done for NeoForge 26.3, against Arc Effects `8f1654c` (see docs/ARC_WEAPONS.md), in 
-`version-26.3-weapons/`; the rifle calls are in `Looks.java`. The tour-frame comparison below has not been run. The rest of this
-page still applies to the other 13 builds.
-
-## Waiting on
-
-- Arc Effects released for NeoForge 26.3, so this mod can depend on a pinned jar.
-- Arc Effects ported to the other versions and loaders before this mod's other 13 builds can move.
-- Arc Driller's own move onto Arc Effects is independent, except that the rifle stops using Arc Driller's beam classes here.
+**Status, 2026-12-16:** done on all 14 builds, against the released Arc Effects 2026.12.2. NeoForge 26.3 draws from `Looks.java` in
+`version-26.3-weapons/`; the rifle-only builds draw from `RifleShot.draw` in their `version-*` folder. The tour-frame comparison below has
+not been run. The rest of this page is the plan as it was written.
 
 ## Changes, per version folder
 

@@ -1,13 +1,11 @@
 package com.itmecasey.arcweapons;
 
 import com.itmecasey.arcdriller.Augments;
-import com.itmecasey.arcweapons.net.ShotPayload;
 import com.itmecasey.arcweapons.script.KubeJsBridge;
 import com.itmecasey.arcweapons.script.ModJsBridge;
 import com.itmecasey.arcweapons.script.RifleApi;
 import com.itmecasey.barelycore.api.compat.BarelyCoreMods;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
-import com.itmecasey.barelycore.api.network.BarelyCorePayloads;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations;
 import com.itmecasey.barelycore.api.registration.BarelyCoreRegistrations.Entry;
 import com.itmecasey.barelycore.api.registration.BarelyCoreTabs;
@@ -55,9 +53,6 @@ public final class ArcWeapons {
 
         BarelyCoreTabs.register(ModContent.MODID, "main", Component.translatable("itemGroup.arcweapons"),
                 () -> ModContent.RIFLE, output -> ModContent.items().values().forEach(output::accept));
-
-        BarelyCorePayloads.playToClient(ShotPayload.TYPE, ShotPayload.CODEC,
-                (payload, player) -> com.itmecasey.arcweapons.client.HelixBeam.add(payload));
 
         BarelyCoreEvents.serverStarted(server -> RifleApi.read(new ScriptReads(server)));
         BarelyCoreEvents.serverStopping(server -> RifleApi.read(null));

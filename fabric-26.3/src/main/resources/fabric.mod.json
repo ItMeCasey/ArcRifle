@@ -18,7 +18,8 @@
     "java": ">=25",
     "fabric-api": "*",
     "barelycore": ">=2026.12.3",
-    "arcdriller": ">=2026.12.6"
+    "arcdriller": ">=2026.12.6",
+    "arceffects": ">=2026.12.2"
   },
   "suggests": {
     "modjs": ">=2026.12.12"
