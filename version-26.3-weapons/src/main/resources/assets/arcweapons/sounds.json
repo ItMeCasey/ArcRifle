@@ -59,9 +59,8 @@
     "subtitle": "subtitles.arcweapons.gun_empty",
     "sounds": [
       {
-        "name": "arceffects:hit_marker_metal",
-        "type": "event",
-        "volume": 0.5
+        "name": "arcweapons:gun_empty",
+        "volume": 0.6
       }
     ]
   },
@@ -69,9 +68,8 @@
     "subtitle": "subtitles.arcweapons.reload_start",
     "sounds": [
       {
-        "name": "arceffects:charge_up",
-        "type": "event",
-        "volume": 0.5
+        "name": "arcweapons:reload_start",
+        "volume": 0.6
       }
     ]
   },
@@ -79,9 +77,8 @@
     "subtitle": "subtitles.arcweapons.reload_done",
     "sounds": [
       {
-        "name": "arceffects:tether",
-        "type": "event",
-        "volume": 0.5
+        "name": "arcweapons:reload_done",
+        "volume": 0.6
       }
     ]
   },
@@ -109,9 +106,8 @@
     "subtitle": "subtitles.arcweapons.bow_burst",
     "sounds": [
       {
-        "name": "arceffects:burst",
-        "type": "event",
-        "volume": 0.7
+        "name": "arcweapons:bow_burst",
+        "volume": 0.6
       }
     ]
   },
@@ -119,9 +115,8 @@
     "subtitle": "subtitles.arcweapons.sword_hit",
     "sounds": [
       {
-        "name": "arceffects:lightning",
-        "type": "event",
-        "volume": 0.5
+        "name": "arcweapons:sword_hit",
+        "volume": 0.6
       }
     ]
   },
@@ -129,9 +124,8 @@
     "subtitle": "subtitles.arcweapons.sword_wave",
     "sounds": [
       {
-        "name": "arceffects:shockwave",
-        "type": "event",
-        "volume": 0.7
+        "name": "arcweapons:sword_wave",
+        "volume": 0.6
       }
     ]
   },
@@ -139,9 +133,8 @@
     "subtitle": "subtitles.arcweapons.parry",
     "sounds": [
       {
-        "name": "arceffects:hit_marker_shield",
-        "type": "event",
-        "volume": 0.8
+        "name": "arcweapons:parry",
+        "volume": 0.6
       }
     ]
   }
