@@ -1,0 +1,22 @@
+{
+  "parent": "arcweapons:item/augment/arc_bow/capacity_2",
+  "display": {
+    "gui": {
+      "rotation": [
+        -72.4,
+        -3.7,
+        -101.4
+      ],
+      "translation": [
+        0.46,
+        -0.52,
+        0
+      ],
+      "scale": [
+        1.47,
+        1.47,
+        1.47
+      ]
+    }
+  }
+}

@@ -197,8 +197,36 @@ public final class RifleTour {
         });
     }
 
+    /** Every weapon held in first person, in daylight, and all five icons in the hotbar. */
+    private static void weaponsPlan() {
+        String[] weapons = {"arc_rifle", "arc_pistol", "arc_smg", "arc_bow", "arc_sword"};
+        then(20, () -> {
+            server("time set noon", "weather clear", "kill @e[type=!player]", "clear @p");
+            stand(0.0F, 0.0F);
+            Minecraft.getInstance().player.getInventory().setSelectedSlot(0);
+        });
+        for (String weapon : weapons) {
+            then(5, () -> server("kill @e[type=!player]", "item replace entity @p weapon.mainhand with arcweapons:" + weapon));
+            shot(weapon.equals("arc_rifle") ? 150 : 40, "held_" + weapon);
+        }
+        then(5, () -> {
+            for (int i = 0; i < weapons.length; i++) {
+                server("item replace entity @p hotbar." + i + " with arcweapons:" + weapons[i]);
+            }
+        });
+        shot(40, "weapon_icons");
+        then(30, () -> {
+            LOGGER.info("ARCWEAPONS-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
     private static void plan() {
         String viewer = System.getenv("ARCWEAPONS_VIEWER");
+        if ("weapons".equals(viewer)) {
+            weaponsPlan();
+            return;
+        }
         if (viewer != null) {
             viewerPlan(viewer);
             return;

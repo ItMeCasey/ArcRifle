@@ -15,6 +15,7 @@ from PIL import Image
 import check_zfight
 import detail_models
 import rifle_models
+import weapon_chips
 import weapon_models
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -386,12 +387,23 @@ def weapon_displays(name, elements):
     return display, fitted(elements, bay, 62, 46)
 
 
-def weapon_item(name, base):
-    """Laid out like the rifle's: the base model, then one range dispatch per chip slot. No chip has parts of its own yet."""
+def weapon_parts(name, elements):
+    """Every chip level's parts for one weapon, sunk clear of the weapon itself and of the earlier chips' largest parts."""
+    out, fitted_so_far = {}, list(elements)
+    for chip_name in WEAPON_SLOTS[name]:
+        for t in range(1, MAX_LEVEL[chip_name] + 1):
+            parts = weapon_chips.PARTS[name](chip_name, t)
+            out[f"{chip_name}_{t}"] = settle(fitted_so_far + parts)[len(fitted_so_far):]
+        fitted_so_far += out[f"{chip_name}_{MAX_LEVEL[chip_name]}"]
+    return out
+
+
+def weapon_item(name, base, part):
+    """Laid out like the rifle's: the base model, then one range dispatch per chip slot, indexed by the weapon's slot order."""
     parts = [base]
     for index, chip_name in enumerate(WEAPON_SLOTS[name]):
         parts.append({"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": index,
-                      "entries": [{"threshold": t, "model": {"type": "minecraft:empty"}} for t in range(1, MAX_LEVEL[chip_name] + 1)],
+                      "entries": [{"threshold": t, "model": part(f"{chip_name}_{t}")} for t in range(1, MAX_LEVEL[chip_name] + 1)],
                       "fallback": {"type": "minecraft:empty"}})
     return {"type": "minecraft:composite", "models": parts}
 
@@ -403,12 +415,20 @@ def weapon_assets():
     models_dir = os.path.join(WEAPONS_OUT, "models", "item")
     for name, elements in weapon_elements().items():
         item = "arc_" + name
+        dockable = name in ("bow", "sword")
         variants = {item: elements}
         if name == "bow":
             for i, pull in enumerate((5, 9, 13)):
                 variants[f"arc_bow_pulling_{i}"] = settle(bow_drawn(elements, pull))
-        if name in ("bow", "sword"):
+        if dockable:
             variants[item + "_dock"] = settle(docked(elements))
+        parts = weapon_parts(name, elements)
+        for key, list_ in parts.items():
+            variants[f"augment/{item}/{key}"] = list_
+            if dockable:
+                # the same parts in the dock model's pose
+                dock = variants[item + "_dock"]
+                variants[f"augment/{item}_dock/{key}"] = settle(dock + docked(list_))[len(dock):]
         for key, list_ in variants.items():
             for p in [v for e in list_ for v in e["from"] + e["to"]]:
                 assert -16 <= p <= 32, (key, p)
@@ -419,18 +439,28 @@ def weapon_assets():
         display, bay = weapon_displays(name, elements)
         for key, list_ in baked.items():
             write(os.path.join(models_dir, key + ".json"), {"textures": {"atlas": texture, "particle": texture}, "elements": list_, "display": display})
-        write(os.path.join(models_dir, "preview", item + ".json"), {"parent": "arcweapons:item/" + item, "display": {"gui": bay}})
+        for path in [item] + [f"augment/{item}/{key}" for key in parts]:
+            write(os.path.join(models_dir, "preview", path + ".json"), {"parent": "arcweapons:item/" + path, "display": {"gui": bay}})
+
+        def posed(path, dock_path):
+            if not dockable:
+                return ref(path)
+            return {"type": "minecraft:select", "property": "minecraft:display_context",
+                    "cases": [{"when": "none", "model": ref(dock_path)}], "fallback": ref(path)}
+
         base = ref(item)
         if name == "bow":
             base = {"type": "minecraft:condition", "property": "minecraft:using_item", "on_false": ref(item),
                     "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
                                 "entries": [{"threshold": 0.65, "model": ref("arc_bow_pulling_1")}, {"threshold": 0.9, "model": ref("arc_bow_pulling_2")}],
                                 "fallback": ref("arc_bow_pulling_0")}}
-        if name in ("bow", "sword"):
+        if dockable:
             base = {"type": "minecraft:select", "property": "minecraft:display_context",
                     "cases": [{"when": "none", "model": ref(item + "_dock")}], "fallback": base}
-        write(os.path.join(WEAPONS_OUT, "items", item + ".json"), {"model": weapon_item(name, base)})
-        write(os.path.join(WEAPONS_OUT, "items", item + "_preview.json"), {"oversized_in_gui": True, "model": weapon_item(name, ref("preview/" + item))})
+        write(os.path.join(WEAPONS_OUT, "items", item + ".json"),
+              {"model": weapon_item(name, base, lambda key: posed(f"augment/{item}/{key}", f"augment/{item}_dock/{key}"))})
+        write(os.path.join(WEAPONS_OUT, "items", item + "_preview.json"),
+              {"oversized_in_gui": True, "model": weapon_item(name, ref("preview/" + item), lambda key: ref(f"preview/augment/{item}/{key}"))})
 
 
 def main():

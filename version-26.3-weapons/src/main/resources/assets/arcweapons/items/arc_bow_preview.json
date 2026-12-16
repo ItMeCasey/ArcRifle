@@ -15,31 +15,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/capacity_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/capacity_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/capacity_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/capacity_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/capacity_5"
             }
           }
         ],
@@ -55,31 +60,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/efficiency_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/efficiency_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/efficiency_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/efficiency_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/efficiency_5"
             }
           }
         ],
@@ -95,31 +105,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/range_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/range_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/range_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/range_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/range_5"
             }
           }
         ],
@@ -135,7 +150,8 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/targeting_1"
             }
           }
         ],
@@ -151,19 +167,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/multishot_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/multishot_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/multishot_3"
             }
           }
         ],
@@ -179,31 +198,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/static_stun_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/static_stun_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/static_stun_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/static_stun_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/static_stun_5"
             }
           }
         ],
@@ -219,19 +243,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/looting_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/looting_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/looting_3"
             }
           }
         ],
@@ -247,7 +274,8 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/collector_1"
             }
           }
         ],
@@ -263,19 +291,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/life_draw_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/life_draw_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_bow/life_draw_3"
             }
           }
         ],

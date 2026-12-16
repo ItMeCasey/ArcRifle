@@ -44,7 +44,7 @@ Spend: ElevenLabs sound effects, 96 credits
 - [~] Effects through Arc Effects in each weapon's color: calls in place, none seen in a client (w:3)
 - [~] Reload animation on the held gun: written, not seen in a client (w:2)
 - [~] New weapon sounds: own sound events pointing at Arc Effects sounds until Casey chooses final ones (w:2)
-- [ ] Parts on the four new models for fitted chips (w:3)
+- [~] Parts on the four new models for fitted chips; baked, wired and self tested, not yet seen in a client (w:3)
 - [ ] Played by Casey (w:3)
 
 ## Compatibility and tooling

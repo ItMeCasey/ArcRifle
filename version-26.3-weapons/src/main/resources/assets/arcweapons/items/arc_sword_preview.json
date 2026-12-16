@@ -15,31 +15,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/capacity_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/capacity_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/capacity_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/capacity_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/capacity_5"
             }
           }
         ],
@@ -55,31 +60,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/efficiency_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/efficiency_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/efficiency_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/efficiency_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/efficiency_5"
             }
           }
         ],
@@ -95,7 +105,8 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/targeting_1"
             }
           }
         ],
@@ -111,31 +122,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/chain_arc_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/chain_arc_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/chain_arc_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/chain_arc_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/chain_arc_5"
             }
           }
         ],
@@ -151,19 +167,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/parry_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/parry_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/parry_3"
             }
           }
         ],
@@ -179,31 +198,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/static_stun_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/static_stun_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/static_stun_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/static_stun_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/static_stun_5"
             }
           }
         ],
@@ -219,19 +243,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/looting_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/looting_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/looting_3"
             }
           }
         ],
@@ -247,7 +274,8 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/collector_1"
             }
           }
         ],
@@ -263,19 +291,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/life_draw_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/life_draw_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_sword/life_draw_3"
             }
           }
         ],

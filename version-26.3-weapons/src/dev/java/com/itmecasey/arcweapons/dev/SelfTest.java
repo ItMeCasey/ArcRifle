@@ -246,11 +246,55 @@ public final class SelfTest {
                     && numbers.floats().get(looting) == 2.0F && numbers.floats().get(life) == 3.0F);
             var lootingHolder = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.LOOTING);
             check(key + "_looting_chip_is_the_enchantment", EnchantmentHelper.getItemEnchantmentLevel(lootingHolder, held) == 2);
+            if (weapon != Weapon.RIFLE) {
+                check(key + "_every_chip_has_model_parts", everyChipShows(level, weapon));
+            }
             menu.clickMenuButton(player, AssemblyTableMenu.EJECT);
             check(key + "_eject_returns_it", player.getInventory().countItem(item(weapon)) == 1);
             menu.removed(player);
         }
         player.getInventory().clearContent();
+    }
+
+    /** With every chip fitted at its top level the stack carries each level in slot order, and the item model has parts for every level of every slot. */
+    private static boolean everyChipShows(ServerLevel level, Weapon weapon) {
+        Map<String, Integer> all = new java.util.HashMap<>();
+        weapon.slots.forEach(name -> all.put(name, WeaponNames.maxLevel(name)));
+        ItemStack stack = new ItemStack(item(weapon));
+        ((com.itmecasey.arcweapons.item.ArcWeaponItem) stack.getItem()).applyAugments(stack, all, level.registryAccess());
+        var numbers = stack.get(DataComponents.CUSTOM_MODEL_DATA);
+        if (numbers == null || !numbers.floats().equals(weapon.slots.stream().map(name -> (float) all.get(name)).toList())) {
+            return false;
+        }
+        String assets = "/assets/arcweapons/";
+        for (String suffix : List.of("", "_preview")) {
+            try (var in = SelfTest.class.getResourceAsStream(assets + "items/" + weapon.item + suffix + ".json")) {
+                if (in == null) {
+                    return false;
+                }
+                var models = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                        .getAsJsonObject().getAsJsonObject("model").getAsJsonArray("models");
+                for (int i = 0; i < weapon.slots.size(); i++) {
+                    String name = weapon.slots.get(i);
+                    var dispatch = models.get(i + 1).getAsJsonObject();
+                    var entries = dispatch.getAsJsonArray("entries");
+                    if (dispatch.get("index").getAsInt() != i || entries.size() != WeaponNames.maxLevel(name)) {
+                        return false;
+                    }
+                    for (int t = 1; t <= entries.size(); t++) {
+                        String model = entries.get(t - 1).getAsJsonObject().get("model").toString();
+                        String folder = suffix.isEmpty() ? "augment/" : "preview/augment/";
+                        String path = folder + weapon.item + "/" + name + "_" + t;
+                        if (!model.contains("\"arcweapons:item/" + path + "\"") || SelfTest.class.getResource(assets + "models/item/" + path + ".json") == null) {
+                            return false;
+                        }
+                    }
+                }
+            } catch (java.io.IOException e) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Every item the mod adds is built on the Assembly Table from exactly what its recipe asks for. */

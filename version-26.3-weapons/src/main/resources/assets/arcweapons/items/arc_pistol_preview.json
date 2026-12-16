@@ -15,31 +15,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/capacity_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/capacity_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/capacity_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/capacity_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/capacity_5"
             }
           }
         ],
@@ -55,31 +60,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/efficiency_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/efficiency_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/efficiency_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/efficiency_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/efficiency_5"
             }
           }
         ],
@@ -95,31 +105,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/range_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/range_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/range_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/range_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/range_5"
             }
           }
         ],
@@ -135,7 +150,8 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/targeting_1"
             }
           }
         ],
@@ -151,19 +167,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/ricochet_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/ricochet_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/ricochet_3"
             }
           }
         ],
@@ -179,31 +198,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/pierce_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/pierce_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/pierce_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/pierce_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/pierce_5"
             }
           }
         ],
@@ -219,31 +243,36 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/static_stun_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/static_stun_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/static_stun_3"
             }
           },
           {
             "threshold": 4,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/static_stun_4"
             }
           },
           {
             "threshold": 5,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/static_stun_5"
             }
           }
         ],
@@ -259,19 +288,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/looting_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/looting_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/looting_3"
             }
           }
         ],
@@ -287,7 +319,8 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/collector_1"
             }
           }
         ],
@@ -303,19 +336,22 @@
           {
             "threshold": 1,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/life_draw_1"
             }
           },
           {
             "threshold": 2,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/life_draw_2"
             }
           },
           {
             "threshold": 3,
             "model": {
-              "type": "minecraft:empty"
+              "type": "minecraft:model",
+              "model": "arcweapons:item/preview/augment/arc_pistol/life_draw_3"
             }
           }
         ],
