@@ -9,5 +9,8 @@ public final class DevEntry {
         if (Boolean.getBoolean("arcrifle.selftest")) {
             SelfTest.install();
         }
+        if (client && System.getenv("ARCRIFLE_PLAY") != null) {
+            PlayWorld.install();
+        }
     }
 }
