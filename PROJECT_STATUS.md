@@ -82,6 +82,5 @@ Spend: ElevenLabs sound effects, 96 credits
 - [ ] Settings page and the no-recoil use result checked in a client on each version (w:2)
 
 ## Todo from playtesting
-- [ ] Weapons do not go into the Assembly Table for Casey (drag fix on ArcDriller branch `bay-and-undock` did not solve it; retest from the Build tab, which the table opens on, incl. shift-click) (w:2)
 - [ ] Right-click the Assembly Table with a weapon to load it into the bay (Arc Driller change, branch `bay-and-undock`) (w:1)
 - [x] Taking the sword off the Charging Station no longer swings it (fix on ArcDriller branch `bay-and-undock`, unreleased) (w:1)
