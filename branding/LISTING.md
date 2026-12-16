@@ -2,7 +2,7 @@
 
 | Field | CurseForge |
 |---|---|
-| Project ID | not created yet; goes in the repository variable `CURSEFORGE_PROJECT_ID` |
+| Project ID | 1878907 (repository variable `CURSEFORGE_PROJECT_ID`) |
 | Name | Arc Weapons |
 | Slug / URL | `arc-weapons` |
 | Mod id | `arcweapons` |

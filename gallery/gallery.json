@@ -1,36 +1,36 @@
 {
-  "curseforgeProject": "",
-  "mediaPage": null,
+  "curseforgeProject": "1878907",
+  "mediaPage": "https://authors.curseforge.com/#/projects/1878907/media",
   "images": [
     {
       "file": "weapons.png",
       "title": "Five weapons",
       "description": "The Arc Rifle, Pistol, SMG, Bow and Sword.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "weapons_upgraded.png",
       "title": "Fully upgraded",
       "description": "Every fitted chip adds its own parts to the weapon.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "chips.png",
       "title": "Upgrade chips",
       "description": "The chips Arc Weapons adds. Capacity, Efficiency and Range are shared with the Arc Drill.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "parts.png",
       "title": "Parts",
       "description": "Weapons are built from these parts on the Assembly Table. Energy Cells feed the pistol and the SMG.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     },
     {
       "file": "settings.png",
       "title": "Weapon settings",
       "description": "Sneak and use a weapon for targeting, volume, its chip sliders and the color of its plasma.",
-      "uploaded": null
+      "uploaded": "2026-12-16"
     }
   ]
 }
