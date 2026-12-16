@@ -38,3 +38,9 @@ One pool. Each weapon accepts the chips that make sense for it (Life Draw on all
 - Models: Casey makes a concept image per weapon from a prompt; each model is built to match it, with painted faces and per-chip parts like the rifle.
 - Sounds: the four rifle sounds stay. New sounds are chosen by Casey on a chooser page (Arc Effects' sounds plus new takes).
 - Branding: banners redone in the style of Casey's other mods, after the weapons exist.
+
+## Arc Effects pin
+
+The NeoForge 26.3 build is compiled and tested against Arc Effects 2026.12.1 built from commit `8f1654c` (full history in
+`ItMeCasey/ArcEffects`, on its `main`). Build `neoforge-26.3` at that commit and put the jar in this repo's git-ignored
+`neoforge-26.3/libs/`. The build and release workflows do the same. Move to the released jar once Arc Effects has one.
