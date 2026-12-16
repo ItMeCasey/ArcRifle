@@ -1,0 +1,62 @@
+{
+  "id": "arcrifle",
+  "name": "Arc Rifle",
+  "curseforge": {
+    "project_id": 1878907,
+    "requires": [
+      "arc-driller",
+      "barely-core"
+    ],
+    "requires_by_loader": {
+      "fabric": [
+        "fabric-api"
+      ]
+    }
+  },
+  "selftest": {
+    "task": "runGameTestServer",
+    "args": [
+      "-PdevTools"
+    ],
+    "modules": {
+      "forge-1.21.1": {
+        "task": "runServer",
+        "args": [
+          "-PselfTest",
+          "-PdevTools"
+        ]
+      },
+      "forge-1.20.1": {
+        "task": "runServer",
+        "args": [
+          "-PselfTest",
+          "-PdevTools"
+        ]
+      },
+      "neoforge-1.21.1": {
+        "task": "runSelfTest"
+      },
+      "fabric-1.20.1": {
+        "task": "runSelfTest"
+      },
+      "fabric-1.21.1": {
+        "task": "runSelfTest"
+      },
+      "fabric-26.1.2": {
+        "task": "runSelfTest"
+      },
+      "fabric-26.2": {
+        "task": "runSelfTest"
+      },
+      "fabric-26.3": {
+        "task": "runSelfTest"
+      },
+      "fabric-26.4": {
+        "task": "runSelfTest"
+      }
+    }
+  },
+  "before_build": [
+    "case $MC in 26.3) d=2026.12.6;; 1.21.1|1.20.1) d=2026.12.8;; *) d=2026.12.7;; esac; mkdir -p libs; gh release download v$d -R ItMeCasey/ArcDriller -p \"arcdriller-$LOADER-mc$MC-$d.jar\" -D libs --clobber"
+  ]
+}
