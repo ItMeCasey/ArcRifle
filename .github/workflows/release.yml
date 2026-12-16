@@ -1,0 +1,144 @@
+name: release
+
+# A tag such as v2026.12.1 builds every module at that version, makes a GitHub prerelease and uploads to CurseForge as a beta.
+# A manual run only builds, unless "publish" is ticked. Needs the secrets IMC_MAVEN_USER, IMC_MAVEN_PASSWORD and CURSEFORGE_TOKEN,
+# and the repository variable CURSEFORGE_PROJECT_ID. Modrinth is deliberately not part of this.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_type:
+        description: CurseForge release type
+        type: choice
+        options: [beta, alpha, release]
+        default: beta
+      publish:
+        description: Upload to CurseForge
+        type: boolean
+        default: false
+      dry_run:
+        description: Check the CurseForge game version ids and print the upload plan, uploading nothing
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      modules: ${{ steps.plan.outputs.modules }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: plan
+        run: |
+          picked=""
+          for f in neoforge-*/gradle.properties forge-*/gradle.properties fabric-*/gradle.properties; do
+            version=$(sed -n 's/^mod_version=//p' "$f")
+            if [ "${GITHUB_REF_TYPE}" != "tag" ] || [ "v$version" = "${GITHUB_REF_NAME}" ]; then picked="$picked $(dirname "$f")"; fi
+          done
+          [ -n "$picked" ] || { echo "no module is at ${GITHUB_REF_NAME}"; exit 1; }
+          echo "modules=$(printf '%s\n' $picked | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        module: ${{ fromJson(needs.plan.outputs.modules) }}
+    env:
+      IMC_MAVEN_USER: ${{ secrets.IMC_MAVEN_USER }}
+      IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pick Java, Arc Driller and the self test task
+        run: |
+          module=${{ matrix.module }}
+          loader=${module%%-*}
+          mc=${module#*-}
+          java=25; driller=2026.12.7; task=runGameTestServer
+          case $mc in
+            26.3) driller=2026.12.6 ;;
+            1.21.1) java=21; driller=2026.12.8 ;;
+            1.20.1) java=17; driller=2026.12.8 ;;
+          esac
+          case $loader-$mc in
+            fabric-*|neoforge-1.21.1) task=runSelfTest ;;
+            forge-1.21.1|forge-1.20.1) task="runServer -PselfTest" ;;
+          esac
+          { echo "LOADER=$loader"; echo "MC=$mc"; echo "JAVA=$java"; echo "DRILLER=$driller"; echo "TASK=$task"; } >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA }}
+      - run: python3 scripts/check_core_usage.py
+      - name: Get Arc Driller
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ${{ matrix.module }}/libs
+          gh release download "v$DRILLER" -R ItMeCasey/ArcDriller -p "arcdriller-$LOADER-mc$MC-$DRILLER.jar" -D ${{ matrix.module }}/libs
+      - name: Build, unit tests and self test
+        working-directory: ${{ matrix.module }}
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+          mkdir -p ../dist
+          cp build/libs/arcrifle-*.jar ../dist/
+          rm -f ../dist/*-sources.jar ../dist/*-dev.jar
+          mkdir -p run; echo "eula=true" > run/eula.txt
+          timeout 480 ./gradlew $TASK -PdevTools --no-daemon 2>&1 | tee selftest.log || true
+          grep -q "SELFTEST DONE failures=0" selftest.log
+          ! grep -q "SELFTEST FAIL" selftest.log
+      - uses: actions/upload-artifact@v5
+        with:
+          name: jar-${{ matrix.module }}
+          path: dist/*.jar
+
+  publish:
+    needs: [plan, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: jar-*
+          path: dist
+          merge-multiple: true
+      - name: The release jars hold no development tools
+        run: |
+          for jar in dist/*.jar; do
+            if unzip -l "$jar" | grep -E "/dev/|SelfTest"; then echo "dev files in $jar"; exit 1; fi
+          done
+      - name: Write the release notes
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)
+          {
+            echo "A plasma rifle for Arc Driller. Needs Arc Driller and Barely Core."
+            echo
+            echo "Changes:"
+            if [ -n "$previous" ]; then git log --no-merges --pretty='format:- %s' "$previous..${GITHUB_SHA}"; else echo "- First release"; fi
+            echo
+          } > notes.md
+          cat notes.md
+      - name: GitHub release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          gh release create "${GITHUB_REF_NAME}" dist/*.jar --title "Arc Rifle ${version}" --notes-file notes.md --prerelease
+      - name: Upload to CurseForge
+        if: github.ref_type == 'tag' || inputs.publish || inputs.dry_run
+        env:
+          CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
+          CURSEFORGE_PROJECT_ID: ${{ vars.CURSEFORGE_PROJECT_ID }}
+        run: |
+          version=$(ls dist/*.jar | head -1 | sed -E 's/.*-([0-9.]+)\.jar/\1/')
+          python3 .github/scripts/publish_curseforge.py --jar dist/*.jar --version "$version" \
+            --changelog-file notes.md --release-type "${{ inputs.release_type || 'beta' }}" ${{ inputs.dry_run && '--dry-run' || '' }}

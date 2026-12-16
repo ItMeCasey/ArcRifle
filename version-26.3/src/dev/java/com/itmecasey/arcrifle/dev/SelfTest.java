@@ -118,6 +118,7 @@ public final class SelfTest {
         table(level, player, base);
         crafting(server, player);
         settings(level, player);
+        power(level, player, base);
         shots(level, player, base);
     }
 
@@ -221,6 +222,30 @@ public final class SelfTest {
                 && Math.abs(ArcRifleItem.upgrades(gun).volume() - 0.4F) < 0.01F);
         menu.clickMenuButton(player, com.itmecasey.arcrifle.menu.RifleSettingsMenu.button("targeting", 0));
         check("targeting_cycles_to_all", ArcRifleItem.upgrades(gun).targeting() == RifleUpgrades.ALL);
+        player.getInventory().clearContent();
+    }
+
+    /** The rifle is filled by Arc Driller's Charging Station and topped up from a carried battery pack. */
+    private static void power(ServerLevel level, ServerPlayer player, BlockPos base) {
+        BlockPos pos = base.offset(2, 0, 0);
+        level.setBlock(pos, BuiltInRegistries.BLOCK.getValue(com.itmecasey.arcdriller.ModContent.id("charging_station")).defaultBlockState(), 3);
+        var station = (com.itmecasey.arcdriller.block.ChargingStationBlockEntity) level.getBlockEntity(pos);
+        station.setEnergy(500_000);
+        station.dock(new ItemStack(ModContent.RIFLE));
+        for (int i = 0; i < 10; i++) {
+            com.itmecasey.arcdriller.block.ChargingStationBlockEntity.serverTick(level, pos, level.getBlockState(pos), station);
+        }
+        check("dock_charges_the_rifle", ArcDrillItem.energy(station.drill()) > 0);
+        station.undock();
+        level.setBlock(pos, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 3);
+
+        player.getInventory().clearContent();
+        ItemStack gun = new ItemStack(ModContent.RIFLE);
+        ItemStack pack = new ItemStack(com.itmecasey.arcdriller.ModContent.BATTERIES.get(0));
+        ArcDrillItem.setEnergy(pack, 500_000);
+        player.getInventory().setItem(5, pack);
+        com.itmecasey.arcdriller.item.DrillMining.refill(player, gun);
+        check("battery_tops_up_the_rifle", ArcDrillItem.energy(gun) > 0 && ArcDrillItem.energy(gun) + ArcDrillItem.energy(pack) == 500_000);
         player.getInventory().clearContent();
     }
 

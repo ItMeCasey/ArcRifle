@@ -33,8 +33,19 @@ Spend: ElevenLabs sound effects, 96 credits
 - [x] BEI, JEI and REI recipe views, checked in a client; EMI has no 26.3 build (w:3)
 - [x] ModJS global and events with docs, unit tests and an in-game check with ModJS installed (w:4)
 - [~] KubeJS helper script bridge written; recipes are datapack JSON (w:2)
-- [ ] Wiki Compatibility and Scripting pages (w:1)
 - [x] Unit tests, headless self test and Barely Core usage check pass (w:3)
+
+## Arc Effects
+- [x] Conversion plan written, docs/ARC_EFFECTS.md (w:1)
+- [ ] Move NeoForge 26.3 onto Arc Effects, once Arc Effects is released (w:3)
+- [ ] Move the other 13 builds, once Arc Effects is ported to their versions (w:4)
+
+## Release
+- [x] CurseForge description, logo, banner and gallery drafts (w:2)
+- [~] Release workflow and upload script written, never run; needs the CurseForge project id (w:2)
+- [~] Wiki Compatibility and Scripting pages drafted in docs/wiki, not published (w:1)
+- [ ] Gallery retaken after the Arc Effects move (w:1)
+- [ ] First CurseForge beta, all 14 builds, when Casey says (w:1)
 
 ## Open items
 - [x] Custom rifle sounds, takes chosen by Casey (w:1)

@@ -290,7 +290,7 @@ public final class RifleTour {
             com.itmecasey.arcrifle.Menus.SETTINGS.open(player, net.minecraft.network.chat.Component.translatable("gui.arcrifle.settings"), true,
                     (id, inventory, who) -> new com.itmecasey.arcrifle.menu.RifleSettingsMenu(id, inventory));
         }));
-        shot(60, "settings");
+        shot(200, "settings");
         then(5, () -> onServer(server -> server.getPlayerList().getPlayers().get(0).closeContainer()));
         then(40, () -> {
             LOGGER.info("ARCRIFLE-SHOTS done");

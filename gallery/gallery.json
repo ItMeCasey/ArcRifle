@@ -1,0 +1,35 @@
+{
+  "curseforgeProject": "",
+  "images": [
+    {
+      "file": "beam.png",
+      "title": "The Arc Rifle",
+      "description": "One shot: an amber plasma beam from the rifle to the mob in front of you."
+    },
+    {
+      "file": "chain.png",
+      "title": "Chain Arc and Pierce",
+      "description": "Pierce carries the beam through the line, and Chain Arc jumps on as lightning, weaker each time."
+    },
+    {
+      "file": "held.png",
+      "title": "Chips on the Rifle",
+      "description": "Every fitted chip adds its own parts to the model."
+    },
+    {
+      "file": "charging_station.png",
+      "title": "Charging",
+      "description": "The rifle charges in Arc Driller's Charging Station, lying in the cradle."
+    },
+    {
+      "file": "assembly_table.png",
+      "title": "Ten Chips",
+      "description": "The Upgrade tab holds the rifle, with a slot for each chip around it. The number of chips is the level."
+    },
+    {
+      "file": "settings.png",
+      "title": "Rifle Settings",
+      "description": "Sneak and use the rifle for targeting, volume, and how far it shoots, jumps and pierces."
+    }
+  ]
+}
