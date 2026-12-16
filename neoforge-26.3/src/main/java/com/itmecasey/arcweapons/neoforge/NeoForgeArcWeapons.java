@@ -2,8 +2,8 @@ package com.itmecasey.arcweapons.neoforge;
 
 import com.itmecasey.arcweapons.ArcWeapons;
 import com.itmecasey.arcweapons.ModContent;
-import com.itmecasey.arcweapons.client.ArcRifleClient;
-import com.itmecasey.arcweapons.item.ArcRifleItem;
+import com.itmecasey.arcweapons.client.ArcWeaponsClient;
+import com.itmecasey.arcweapons.item.ArcWeaponItem;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -16,18 +16,18 @@ import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.transfer.energy.ItemAccessEnergyHandler;
 
 /**
- * NeoForge entry point. Registration, messages, events and the creative tab go through Barely Core in {@link ArcWeapons}; what is
- * left here has no Core counterpart: the rifle's energy, whose capacity changes with its chips (Core's held storage has a fixed
- * size), as the drill's does.
+ * NeoForge entry point. Registration, menus, events and the creative tab go through Barely Core in {@link ArcWeapons}; what is
+ * left here has no Core counterpart: the energy of the FE weapons, whose capacity changes with their chips (Core's held storage
+ * has a fixed size), and the first person reload motion.
  */
 @Mod(ModContent.MODID)
-public final class NeoForgeArcRifle {
-    public NeoForgeArcRifle(IEventBus modBus) {
-        com.itmecasey.arcweapons.LoaderHooks.rifleFactory = NeoForgeArcRifleItem::new;
+public final class NeoForgeArcWeapons {
+    public NeoForgeArcWeapons(IEventBus modBus) {
         ArcWeapons.init(FMLPaths.GAMEDIR.get());
-        modBus.addListener(NeoForgeArcRifle::capabilities);
+        modBus.addListener(NeoForgeArcWeapons::capabilities);
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
-            ArcRifleClient.init();
+            ArcWeaponsClient.init();
+            NeoForgeClient.init(modBus);
         }
         com.itmecasey.arcweapons.DevHook.install(FMLEnvironment.getDist() == Dist.CLIENT);
     }
@@ -36,7 +36,7 @@ public final class NeoForgeArcRifle {
     private static void capabilities(RegisterCapabilitiesEvent event) {
         event.registerItem(Capabilities.Energy.ITEM,
                 (stack, access) -> new ItemAccessEnergyHandler(access, com.itmecasey.arcdriller.ModContent.ENERGY,
-                        ArcRifleItem.upgrades(access.getResource().toStack()).capacity(), 100_000, 0),
-                ModContent.RIFLE);
+                        ((ArcWeaponItem) stack.getItem()).chips(access.getResource().toStack()).capacity(), 100_000, 0),
+                ModContent.RIFLE, ModContent.BOW, ModContent.SWORD);
     }
 }

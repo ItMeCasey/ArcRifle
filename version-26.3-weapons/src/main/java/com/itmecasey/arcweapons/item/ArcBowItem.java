@@ -1,0 +1,52 @@
+package com.itmecasey.arcweapons.item;
+
+import com.itmecasey.arcweapons.PlasmaArrows;
+import com.itmecasey.arcweapons.Weapon;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.level.Level;
+
+/** The plasma bow: drawn like a vanilla bow, runs on FE and needs no arrow items. */
+public class ArcBowItem extends ArcWeaponItem {
+    public ArcBowItem(Properties properties) {
+        super(properties, Weapon.BOW);
+    }
+
+    @Override
+    public float dockScale() {
+        return 0.5F;
+    }
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult settings = settings(level, player);
+        if (settings != null) {
+            return settings;
+        }
+        player.startUsingItem(hand);
+        return InteractionResult.CONSUME;
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity user) {
+        return 72000;
+    }
+
+    @Override
+    public ItemUseAnimation getUseAnimation(ItemStack stack) {
+        return ItemUseAnimation.BOW;
+    }
+
+    @Override
+    public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remainingTime) {
+        if (!(entity instanceof ServerPlayer player)) {
+            return false;
+        }
+        return PlasmaArrows.release(player, player.getUsedItemHand(), getUseDuration(stack, entity) - remainingTime);
+    }
+}
