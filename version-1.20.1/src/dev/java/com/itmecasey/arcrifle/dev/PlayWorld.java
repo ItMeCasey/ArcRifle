@@ -35,7 +35,7 @@ public final class PlayWorld {
     private static final Logger LOGGER = LoggerFactory.getLogger("ArcRifle");
     private static final String WORLD = "arcrifle_play";
     private static final Map<String, Integer> ALL = Map.ofEntries(Map.entry("capacity", 5), Map.entry("efficiency", 5),
-            Map.entry("range", 5), Map.entry("friend_filter", 1), Map.entry("hostile_lock", 1), Map.entry("chain_arc", 5),
+            Map.entry("range", 5), Map.entry("targeting", 1), Map.entry("chain_arc", 5),
             Map.entry("pierce", 5), Map.entry("static_stun", 5), Map.entry("looting", 3), Map.entry("collector", 1),
             Map.entry("life_draw", 3));
 
@@ -127,8 +127,8 @@ public final class PlayWorld {
             inventory.setItem(1, rifle(server, Map.of()));
             inventory.selected = 0;
             int slot = 2;
-            for (String name : new String[] {"chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade", "looting_upgrade", "friend_filter_upgrade",
-                    "hostile_lock_upgrade", "collector_upgrade", "life_draw_upgrade"}) {
+            for (String name : new String[] {"chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade", "looting_upgrade", "targeting_upgrade",
+                    "collector_upgrade", "life_draw_upgrade"}) {
                 inventory.setItem(slot++, new ItemStack(ModContent.items().get(name)));
             }
         }

@@ -6,7 +6,8 @@ import os
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAMES = ["friend_filter_upgrade", "hostile_lock_upgrade", "chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade",
+# the first cell (a shield) is from before the two targeting chips were merged and is skipped
+NAMES = [None, "targeting_upgrade", "chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade",
          "looting_upgrade", "collector_upgrade", "rifle_stock", "helix_coil"]
 OUT = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcrifle", "textures", "item")
 
@@ -15,6 +16,8 @@ def main():
     sheet = Image.open(os.path.join(ROOT, "art", "item_sheet.png")).convert("RGBA")
     cell = sheet.width // 3
     for i, name in enumerate(NAMES):
+        if name is None:
+            continue
         tile = sheet.crop(((i % 3) * cell, (i // 3) * cell, (i % 3 + 1) * cell, (i // 3 + 1) * cell))
         # the sheet's background is black or empty: anything darker than the chip plate and outside the icon is background
         px = tile.load()

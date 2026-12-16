@@ -1,5 +1,5 @@
 {
-  "parent": "arcrifle:item/augment/friend_filter_1",
+  "parent": "arcrifle:item/augment/targeting_1",
   "display": {
     "gui": {
       "rotation": [

@@ -43,7 +43,7 @@ import org.slf4j.LoggerFactory;
 public final class RifleTour {
     private static final Logger LOGGER = LoggerFactory.getLogger("ArcRifle");
     private static final String WORLD = "arcrifle_shots";
-    private static final String ALL = "capacity:5,efficiency:5,range:5,friend_filter:1,hostile_lock:1,chain_arc:5,pierce:5,static_stun:5,looting:3,collector:1";
+    private static final String ALL = "capacity:5,efficiency:5,range:5,targeting:1,chain_arc:5,pierce:5,static_stun:5,looting:3,collector:1";
 
     private record Step(int delay, Runnable action) {
     }
@@ -253,8 +253,7 @@ public final class RifleTour {
             hud(true);
             server("kill @e[type=!player]", "clear @p");
             give(ALL);
-            String[] icons = {"chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade", "looting_upgrade", "friend_filter_upgrade",
-                    "hostile_lock_upgrade", "collector_upgrade", "life_draw_upgrade"};
+            String[] icons = {"chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade", "looting_upgrade", "targeting_upgrade", "collector_upgrade", "life_draw_upgrade"};
             for (int i = 0; i < icons.length; i++) {
                 server("item replace entity @p hotbar." + (i + 1) + " with arcrifle:" + icons[i]);
             }
@@ -282,6 +281,16 @@ public final class RifleTour {
             });
         });
         shot(50, "table_upgrade");
+        then(5, () -> onServer(server -> server.getPlayerList().getPlayers().get(0).closeContainer()));
+        then(20, () -> onServer(server -> {
+            ServerPlayer player = server.getPlayerList().getPlayers().get(0);
+            ItemStack rifle = new ItemStack(ModContent.RIFLE);
+            ModContent.RIFLE.applyAugments(rifle, parse(ALL + ",life_draw:3"), server.registryAccess());
+            player.setItemInHand(InteractionHand.MAIN_HAND, rifle);
+            com.itmecasey.arcrifle.Menus.SETTINGS.open(player, net.minecraft.network.chat.Component.translatable("gui.arcrifle.settings"), true,
+                    (id, inventory, who) -> new com.itmecasey.arcrifle.menu.RifleSettingsMenu(id, inventory));
+        }));
+        shot(60, "settings");
         then(5, () -> onServer(server -> server.getPlayerList().getPlayers().get(0).closeContainer()));
         then(40, () -> {
             LOGGER.info("ARCRIFLE-SHOTS done");

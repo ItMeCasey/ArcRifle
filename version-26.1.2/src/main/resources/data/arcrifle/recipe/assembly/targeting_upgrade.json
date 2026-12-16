@@ -15,16 +15,20 @@
       "count": 1
     },
     {
+      "ingredient": "minecraft:name_tag",
+      "count": 1
+    },
+    {
       "ingredient": "minecraft:lead",
       "count": 2
     },
     {
-      "ingredient": "minecraft:name_tag",
-      "count": 1
+      "ingredient": "minecraft:spider_eye",
+      "count": 4
     }
   ],
   "result": {
-    "id": "arcrifle:friend_filter_upgrade",
+    "id": "arcrifle:targeting_upgrade",
     "count": 1
   }
 }

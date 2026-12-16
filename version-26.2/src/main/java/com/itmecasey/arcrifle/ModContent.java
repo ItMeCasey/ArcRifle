@@ -2,8 +2,12 @@ package com.itmecasey.arcrifle;
 
 import com.itmecasey.arcdriller.item.UpgradeChipItem;
 import com.itmecasey.arcrifle.item.ArcRifleItem;
+import com.mojang.serialization.Codec;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -13,6 +17,11 @@ import net.minecraft.world.item.Item;
 /** Every item the mod adds. The chips are Arc Driller's {@link UpgradeChipItem}; the shared ones are Arc Driller's own. */
 public final class ModContent {
     public static final String MODID = "arcrifle";
+
+    /** What the player chose on the rifle's settings page: setting name to value. */
+    public static final DataComponentType<Map<String, Integer>> SETTINGS = DataComponentType.<Map<String, Integer>>builder()
+            .persistent(Codec.unboundedMap(Codec.STRING, Codec.INT))
+            .networkSynchronized(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)).build();
 
     private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
 

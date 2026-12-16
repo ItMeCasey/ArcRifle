@@ -116,6 +116,7 @@ public final class SelfTest {
         names(level);
         table(level, player, base);
         crafting(server, player);
+        settings(level, player);
         shots(level, player, base);
     }
 
@@ -142,7 +143,7 @@ public final class SelfTest {
         }
         boolean recipes = true;
         for (String name : new String[] {"arc_rifle", "rifle_stock", "helix_coil", "chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade",
-                "looting_upgrade", "friend_filter_upgrade", "hostile_lock_upgrade", "collector_upgrade"}) {
+                "looting_upgrade", "targeting_upgrade", "collector_upgrade"}) {
             boolean here = level.getServer().getRecipeManager().byKey(ResourceKey.create(Registries.RECIPE, ModContent.id("assembly/" + name))).isPresent();
             if (!here) {
                 LOGGER.info("missing recipe {}", name);
@@ -151,7 +152,7 @@ public final class SelfTest {
         }
         check("assembly_recipes_load", recipes);
         check("chips_stack_to_their_levels", new ItemStack(ModContent.items().get("chain_arc_upgrade")).getMaxStackSize() == 5
-                && new ItemStack(ModContent.items().get("friend_filter_upgrade")).getMaxStackSize() == 1
+                && new ItemStack(ModContent.items().get("targeting_upgrade")).getMaxStackSize() == 1
                 && new ItemStack(ModContent.items().get("looting_upgrade")).getMaxStackSize() == 3);
     }
 
@@ -203,6 +204,22 @@ public final class SelfTest {
             }
             check("crafts_" + name, refusedEmpty && built && player.getInventory().countItem(item) == 1 && all == 1);
         }
+        player.getInventory().clearContent();
+    }
+
+    /** The settings page turns the chips down and back, on the rifle in hand. */
+    private static void settings(ServerLevel level, ServerPlayer player) {
+        ItemStack gun = rifle(Map.of("chain_arc", 5, "targeting", 1), level);
+        player.setItemInHand(InteractionHand.MAIN_HAND, gun);
+        var menu = new com.itmecasey.arcrifle.menu.RifleSettingsMenu(2, player.getInventory());
+        check("settings_start_at_the_chips", ArcRifleItem.upgrades(gun).chainHops() == 6 && ArcRifleItem.upgrades(gun).friendFilter());
+        menu.clickMenuButton(player, com.itmecasey.arcrifle.menu.RifleSettingsMenu.button("jumps", 2));
+        menu.clickMenuButton(player, com.itmecasey.arcrifle.menu.RifleSettingsMenu.button("targeting", 0));
+        menu.clickMenuButton(player, com.itmecasey.arcrifle.menu.RifleSettingsMenu.button("volume", 40));
+        check("settings_turn_the_chips_down", ArcRifleItem.upgrades(gun).chainHops() == 2 && ArcRifleItem.upgrades(gun).hostileLock()
+                && Math.abs(ArcRifleItem.upgrades(gun).volume() - 0.4F) < 0.01F);
+        menu.clickMenuButton(player, com.itmecasey.arcrifle.menu.RifleSettingsMenu.button("targeting", 0));
+        check("targeting_cycles_to_all", ArcRifleItem.upgrades(gun).targeting() == RifleUpgrades.ALL);
         player.getInventory().clearContent();
     }
 
@@ -265,7 +282,7 @@ public final class SelfTest {
         Zombie named = spawn(level, EntityType.ZOMBIE, x, y, z + 5);
         named.setCustomName(net.minecraft.network.chat.Component.literal("Bob"));
         Zombie target = spawn(level, EntityType.ZOMBIE, x, y, z + 7);
-        result = RifleShot.shoot(player, hand, new RifleUpgrades(Map.of("friend_filter", 1)));
+        result = RifleShot.shoot(player, hand, new RifleUpgrades(Map.of("targeting", 1)));
         check("friend_filter_spares_friends", villager.getHealth() == villager.getMaxHealth() && named.getHealth() == named.getMaxHealth()
                 && target.getHealth() < target.getMaxHealth());
         result = RifleShot.shoot(player, hand, RifleUpgrades.NONE);
@@ -275,7 +292,7 @@ public final class SelfTest {
         clear(level, base);
         Cow cow = spawn(level, EntityType.COW, x, y, z + 3);
         target = spawn(level, EntityType.ZOMBIE, x, y, z + 6);
-        RifleShot.shoot(player, hand, new RifleUpgrades(Map.of("hostile_lock", 1)));
+        RifleShot.shoot(player, hand, new RifleUpgrades(Map.of("targeting", 1), Map.of("targeting", 2)));
         check("hostile_lock_ignores_animals", cow.getHealth() == cow.getMaxHealth() && target.getHealth() < target.getMaxHealth());
 
         // static stun

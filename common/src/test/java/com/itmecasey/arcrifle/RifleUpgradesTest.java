@@ -71,8 +71,35 @@ class RifleUpgradesTest {
     }
 
     @Test
+    void settingsTurnTheChipsDownButNeverUp() {
+        Map<String, Integer> chips = Map.of("range", 5, "chain_arc", 5, "pierce", 5, "targeting", 1);
+        RifleUpgrades down = new RifleUpgrades(chips, Map.of("range", 20, "jumps", 2, "pierce", 0, "targeting", 0, "volume", 50));
+        assertEquals(20, down.range());
+        assertEquals(2, down.chainHops());
+        assertEquals(0, down.pierceTargets());
+        assertFalse(down.friendFilter());
+        assertEquals(0.5F, down.volume(), 0.001F);
+        RifleUpgrades up = new RifleUpgrades(Map.of(), Map.of("range", 999, "jumps", 9, "pierce", 9, "targeting", 2));
+        assertEquals(16, up.range());
+        assertEquals(0, up.chainHops());
+        assertEquals(0, up.pierceTargets());
+        assertFalse(up.hostileLock());
+    }
+
+    @Test
+    void targetingHasThreeModes() {
+        Map<String, Integer> chip = Map.of("targeting", 1);
+        assertTrue(new RifleUpgrades(chip).friendFilter());
+        assertFalse(new RifleUpgrades(chip).hostileLock());
+        assertTrue(new RifleUpgrades(chip, Map.of("targeting", 2)).hostileLock());
+        assertFalse(new RifleUpgrades(chip, Map.of("targeting", 2)).friendFilter());
+        assertFalse(new RifleUpgrades(chip, Map.of("targeting", 0)).friendFilter());
+        assertFalse(new RifleUpgrades(chip, Map.of("targeting", 0)).hostileLock());
+    }
+
+    @Test
     void chipSlotsFitTheTable() {
-        assertEquals(11, RifleNames.SLOTS.size());
+        assertEquals(10, RifleNames.SLOTS.size());
         assertTrue(RifleNames.SLOTS.size() <= 12);
         assertEquals(RifleNames.SLOTS.size(), RifleNames.SLOTS.stream().distinct().count());
         assertTrue(RifleNames.ITEMS.contains("chain_arc_upgrade"));

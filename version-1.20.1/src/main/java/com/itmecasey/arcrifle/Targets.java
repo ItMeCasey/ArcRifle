@@ -30,7 +30,7 @@ public final class Targets {
         return !chips.friendFilter() || !friendly(target);
     }
 
-    /** What Friend Filter spares: pets, villagers, golems, players, and anything with a name tag. */
+    /** What the No Friends mode spares: pets, villagers, golems, players, and anything with a name tag. */
     public static boolean friendly(LivingEntity target) {
         if (target instanceof Player || target instanceof AbstractVillager || target instanceof IronGolem
                 || target instanceof SnowGolem || target.hasCustomName()) {
@@ -39,7 +39,7 @@ public final class Targets {
         return target instanceof OwnableEntity pet && pet.getOwnerUUID() != null;
     }
 
-    /** What Hostile Lock allows: hostile mobs, and any mob that is after the shooter. */
+    /** What the Hostiles Only mode allows: hostile mobs, and any mob that is after the shooter. */
     public static boolean hostile(LivingEntity target, ServerPlayer shooter) {
         return target instanceof Enemy || target instanceof Mob mob && mob.getTarget() == shooter;
     }

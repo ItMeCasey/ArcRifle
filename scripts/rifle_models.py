@@ -5,7 +5,7 @@ Axis along z with the emitter toward -z, centered on x = 8 and y = 8 so that pai
 from detail_models import box, octagon, pair, pips
 
 # the highest level each chip has; the parts change at levels 1, 3 and 5 (looting and life draw at 1, 2 and 3)
-AUGMENT_TIERS = {"capacity": 5, "efficiency": 5, "range": 5, "friend_filter": 1, "hostile_lock": 1, "chain_arc": 5,
+AUGMENT_TIERS = {"capacity": 5, "efficiency": 5, "range": 5, "targeting": 1, "chain_arc": 5,
                  "pierce": 5, "static_stun": 5, "looting": 3, "collector": 1, "life_draw": 3}
 
 
@@ -101,10 +101,8 @@ def augment(name, tier):
             e += pair(box([6.65, 7.2, -9.2], [7.15, 8.8, -6.0], "steel"))
             e.append(box([7.55, 7.55, -8.8], [8.45, 8.45, -5.6], "amber", True))
         e += pips(tier, 5.86, 9.6, 15.0)
-    elif name == "friend_filter":
+    elif name == "targeting":
         e += [box([5.85, 7.4, 13.2], [6.0, 9.2, 14.8], "green", True), box([5.8, 7.3, 13.1], [5.85, 9.3, 14.9], "trim")]
-        e.append(box([7.8, 10.85, 17.2], [8.2, 11.1, 17.7], "green", True))
-    elif name == "hostile_lock":
         e += [box([10.1, 7.4, 13.2], [10.25, 9.2, 14.8], "crimson", True), box([10.15, 7.3, 13.1], [10.2, 9.3, 14.9], "trim")]
         e.append(box([7.8, 13.25, 17.6], [8.2, 13.6, 18.2], "crimson", True))
     elif name == "chain_arc":

@@ -10,5 +10,6 @@ public final class ArcRifleClient {
     public static void init() {
         // the shot is drawn with Arc Driller's beams, in the same pass
         BeamRenderer.LAYERS.add(HelixBeam::render);
+        com.itmecasey.barelycore.api.client.BarelyCoreClient.screen(com.itmecasey.arcrifle.Menus.SETTINGS, RifleSettingsScreen::new);
     }
 }

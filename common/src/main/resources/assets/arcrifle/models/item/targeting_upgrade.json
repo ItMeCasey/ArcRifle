@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "arcrifle:item/friend_filter_upgrade"
+    "layer0": "arcrifle:item/targeting_upgrade"
   }
 }

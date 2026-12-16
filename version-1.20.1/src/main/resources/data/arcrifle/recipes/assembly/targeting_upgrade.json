@@ -22,19 +22,25 @@
     },
     {
       "ingredient": {
-        "item": "minecraft:spider_eye"
+        "item": "minecraft:name_tag"
       },
-      "count": 4
+      "count": 1
     },
     {
       "ingredient": {
-        "item": "minecraft:gunpowder"
+        "item": "minecraft:lead"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:spider_eye"
       },
       "count": 4
     }
   ],
   "result": {
-    "item": "arcrifle:hostile_lock_upgrade",
+    "item": "arcrifle:targeting_upgrade",
     "count": 1
   }
 }

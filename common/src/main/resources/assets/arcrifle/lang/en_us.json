@@ -3,8 +3,6 @@
   "item.arcrifle.arc_rifle": "Arc Rifle",
   "item.arcrifle.rifle_stock": "Rifle Stock",
   "item.arcrifle.helix_coil": "Helix Coil",
-  "item.arcrifle.friend_filter_upgrade": "Friend Filter Upgrade",
-  "item.arcrifle.hostile_lock_upgrade": "Hostile Lock Upgrade",
   "item.arcrifle.chain_arc_upgrade": "Chain Arc Upgrade",
   "item.arcrifle.pierce_upgrade": "Pierce Upgrade",
   "item.arcrifle.static_stun_upgrade": "Static Stun Upgrade",
@@ -16,5 +14,15 @@
   "subtitles.arcrifle.rifle_shot": "Arc Rifle fires",
   "subtitles.arcrifle.chain_jump": "Arc jumps",
   "subtitles.arcrifle.rifle_empty": "Arc Rifle is empty",
-  "subtitles.arcrifle.life_draw": "Life is drawn"
+  "subtitles.arcrifle.life_draw": "Life is drawn",
+  "gui.arcrifle.settings": "Rifle Settings",
+  "gui.arcrifle.volume": "Volume",
+  "gui.arcrifle.range": "Range",
+  "gui.arcrifle.jumps": "Jumps",
+  "gui.arcrifle.pierce": "Pierce",
+  "item.arcrifle.targeting_upgrade": "Targeting Upgrade",
+  "gui.arcrifle.targeting": "Targeting",
+  "gui.arcrifle.targeting.0": "All",
+  "gui.arcrifle.targeting.1": "No Friends",
+  "gui.arcrifle.targeting.2": "Hostiles Only"
 }

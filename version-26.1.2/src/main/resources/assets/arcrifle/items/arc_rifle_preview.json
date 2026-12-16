@@ -151,7 +151,7 @@
             "threshold": 1,
             "model": {
               "type": "minecraft:model",
-              "model": "arcrifle:item/preview/augment/friend_filter_1"
+              "model": "arcrifle:item/preview/augment/targeting_1"
             }
           }
         ],
@@ -163,23 +163,6 @@
         "type": "minecraft:range_dispatch",
         "property": "minecraft:custom_model_data",
         "index": 4,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcrifle:item/preview/augment/hostile_lock_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 5,
         "entries": [
           {
             "threshold": 1,
@@ -224,7 +207,7 @@
       {
         "type": "minecraft:range_dispatch",
         "property": "minecraft:custom_model_data",
-        "index": 6,
+        "index": 5,
         "entries": [
           {
             "threshold": 1,
@@ -269,7 +252,7 @@
       {
         "type": "minecraft:range_dispatch",
         "property": "minecraft:custom_model_data",
-        "index": 7,
+        "index": 6,
         "entries": [
           {
             "threshold": 1,
@@ -314,7 +297,7 @@
       {
         "type": "minecraft:range_dispatch",
         "property": "minecraft:custom_model_data",
-        "index": 8,
+        "index": 7,
         "entries": [
           {
             "threshold": 1,
@@ -345,7 +328,7 @@
       {
         "type": "minecraft:range_dispatch",
         "property": "minecraft:custom_model_data",
-        "index": 9,
+        "index": 8,
         "entries": [
           {
             "threshold": 1,
@@ -362,7 +345,7 @@
       {
         "type": "minecraft:range_dispatch",
         "property": "minecraft:custom_model_data",
-        "index": 10,
+        "index": 9,
         "entries": [
           {
             "threshold": 1,

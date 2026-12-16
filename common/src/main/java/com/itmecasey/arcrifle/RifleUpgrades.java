@@ -3,14 +3,29 @@ package com.itmecasey.arcrifle;
 import java.util.Map;
 
 /** What the chips fitted to a rifle do, level by level. Plain Java; the numbers are written up in UPGRADES.md. */
-public record RifleUpgrades(Map<String, Integer> fitted) {
+public record RifleUpgrades(Map<String, Integer> fitted, Map<String, Integer> settings) {
     public static final RifleUpgrades NONE = new RifleUpgrades(Map.of());
+
+    /** With nothing turned down on the settings page. */
+    public RifleUpgrades(Map<String, Integer> fitted) {
+        this(fitted, Map.of());
+    }
+
+    /** What the player chose on the settings page: an upper limit, or the chip's full value when nothing was chosen. */
+    private int limited(String setting, int full) {
+        return Math.clamp(settings.getOrDefault(setting, full), 0, full);
+    }
+
+    /** How loud the rifle's sounds are, 0 to 1. */
+    public float volume() {
+        return Math.clamp(settings.getOrDefault("volume", 100), 0, 100) / 100.0F;
+    }
 
     // index 0 is no chip
     private static final int[] CAPACITY = {RifleRules.CAPACITY, 2_500_000, 5_000_000, 10_000_000, 25_000_000, 50_000_000};
     private static final int[] RANGE = {RifleRules.RANGE, 24, 32, 40, 52, 64};
     private static final int[] HOPS = {0, 1, 2, 3, 4, 6};
-    private static final double[] JUMP = {0, 4, 5, 6, 7, 8};
+    private static final double[] JUMP = {0, 3, 3.5, 4, 4.5, 5};
     private static final double[] FALLOFF = {0, 0.60, 0.65, 0.70, 0.75, 0.80};
     private static final int[] EXTRA_TARGETS = {0, 1, 2, 3, 4, 6};
     private static final int[] STUN = {0, 20, 30, 40, 50, 60};
@@ -24,17 +39,30 @@ public record RifleUpgrades(Map<String, Integer> fitted) {
     }
 
     public int range() {
-        return RANGE[level("range", 5)];
+        return Math.max(1, limited("range", RANGE[level("range", 5)]));
     }
 
-    /** True with the Friend Filter: tamed pets, villagers, golems, players and named mobs are spared. */
+    /** Targeting modes, in the order the settings page cycles through them. */
+    public static final int ALL = 0;
+    public static final int NO_FRIENDS = 1;
+    public static final int HOSTILES_ONLY = 2;
+
+    /** Who the rifle may hit: everything without the Targeting chip, and with it what the settings page says. */
+    public int targeting() {
+        if (level("targeting", 1) == 0) {
+            return ALL;
+        }
+        return Math.clamp(settings.getOrDefault("targeting", NO_FRIENDS), ALL, HOSTILES_ONLY);
+    }
+
+    /** True when tamed pets, villagers, golems, players and named mobs are spared. */
     public boolean friendFilter() {
-        return level("friend_filter", 1) > 0;
+        return targeting() == NO_FRIENDS;
     }
 
-    /** True with Hostile Lock: only hostile mobs, and neutral ones that are after the shooter. */
+    /** True when only hostile mobs, and neutral ones that are after the shooter, are hit. */
     public boolean hostileLock() {
-        return level("hostile_lock", 1) > 0;
+        return targeting() == HOSTILES_ONLY;
     }
 
     public boolean collector() {
@@ -43,7 +71,7 @@ public record RifleUpgrades(Map<String, Integer> fitted) {
 
     /** How many times a shot jumps on after its target. */
     public int chainHops() {
-        return HOPS[level("chain_arc", 5)];
+        return limited("jumps", HOPS[level("chain_arc", 5)]);
     }
 
     /** How far, in blocks, it can jump from one mob to the next. */
@@ -53,7 +81,7 @@ public record RifleUpgrades(Map<String, Integer> fitted) {
 
     /** Mobs a shot passes through after the first. */
     public int pierceTargets() {
-        return EXTRA_TARGETS[level("pierce", 5)];
+        return limited("pierce", EXTRA_TARGETS[level("pierce", 5)]);
     }
 
     /** Ticks of stun on a hit mob; 0 with no chip. */

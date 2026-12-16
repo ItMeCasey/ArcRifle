@@ -52,7 +52,7 @@ final class ModJsProbe {
                         + "ArcRifle.augments().size() + ':' + ArcRifle.statsFor({chain_arc: 3}).get('chainHops');", "probe", 1, null);
                 RifleScriptEvents.fire(new RifleScriptEvents.Event("shot", "Steve", "minecraft:overworld", 0, 0, 0, "", 7, 6.0));
                 Object got = eval.invoke(cx, scope, "got", "probe", 1, null);
-                return String.valueOf(first).equals("11:3") && String.valueOf(got).equals("Steve:7") ? ""
+                return String.valueOf(first).equals("10:3") && String.valueOf(got).equals("Steve:7") ? ""
                         : "unexpected script results " + first + " / " + got;
             } finally {
                 ctxClass.getMethod("exit").invoke(null);

@@ -33,7 +33,8 @@ public class ArcRifleItem extends Item implements ArcTool {
 
     /** The chips fitted to this rifle. */
     public static RifleUpgrades upgrades(ItemStack stack) {
-        return new RifleUpgrades(com.itmecasey.arcdriller.ModContent.AUGMENTS.getOrDefault(stack, Map.of()));
+        return new RifleUpgrades(com.itmecasey.arcdriller.ModContent.AUGMENTS.getOrDefault(stack, Map.of()),
+                com.itmecasey.arcrifle.ModContent.SETTINGS.getOrDefault(stack, Map.of()));
     }
 
     @Override
@@ -89,12 +90,22 @@ public class ArcRifleItem extends Item implements ArcTool {
         return upgrades(stack).capacity();
     }
 
-    /** A shot does not swing the arm: success without a swing. */
+    /** A shot does not swing the arm: success without a swing. Sneaking opens the settings instead of firing. */
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
-        if (level.isClientSide() || !(player instanceof ServerPlayer shooter)) {
+        if (player.isSecondaryUseActive()) {
+            if (!level.isClientSide()) {
+                com.itmecasey.arcrifle.Menus.SETTINGS.open((ServerPlayer) player, Component.translatable("gui.arcrifle.settings"), true,
+                        (id, inventory, who) -> new com.itmecasey.arcrifle.menu.RifleSettingsMenu(id, inventory));
+            }
             return InteractionResultHolder.consume(held);
+        }
+        if (level.isClientSide() || !(player instanceof ServerPlayer shooter)) {
+            // to the client a successful use in creative replays the equip animation and the rifle jumps, so it fails there;
+            // otherwise it succeeds, or the client would go on and use whatever is in the other hand too
+            boolean still = player.getAbilities().instabuild && player.getOffhandItem().isEmpty();
+            return still ? InteractionResultHolder.fail(held) : InteractionResultHolder.consume(held);
         }
         return RifleShot.fire(shooter, hand) ? InteractionResultHolder.consume(held) : InteractionResultHolder.fail(held);
     }

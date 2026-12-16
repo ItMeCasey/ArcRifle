@@ -20,7 +20,7 @@ Arc Generator, Battery Packs and chip system, and has its own beam and its own c
 ## Chips
 
 Shared with the drill (same item, the rifle has its own tables): Capacity, Efficiency, Range, Collector.
-Rifle only: Friend Filter, Hostile Lock, Chain Arc, Pierce, Static Stun, Looting.
+Rifle only: Targeting, Chain Arc, Pierce, Static Stun, Looting.
 Later: Species Filter, Priority Target, Through-Wall Lock, Fork, Ricochet, Homing, Overcharge Shot, Ignite, Overload,
 Armor Shred, Siphon, Smite, Bane, Burst Fire, Rapid Fire, Scope, Silent Arc, Safe Fire.
 Drill only: Width, Height, Depth, Silk Touch, Auto-smelt, Fortune, Speed.

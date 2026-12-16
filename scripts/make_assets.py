@@ -32,19 +32,7 @@ PAL = {
 }
 
 GLYPHS = {
-    "friend_filter": [
-        ".AAAAAAAA.",
-        ".A......A.",
-        ".A.MM.MM.A",
-        ".A.MMMMM.A",
-        ".A..MMM..A",
-        ".A...M...A",
-        "..A.....A.",
-        "...A...A..",
-        "....AAA...",
-        "..........",
-    ],
-    "hostile_lock": [
+    "targeting": [
         "....AA....",
         "..AA..AA..",
         ".A..AA..A.",

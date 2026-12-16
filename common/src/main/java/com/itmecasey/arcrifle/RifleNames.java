@@ -25,8 +25,7 @@ public final class RifleNames {
 
     private static Map<String, Integer> own() {
         Map<String, Integer> chips = new LinkedHashMap<>();
-        chips.put("friend_filter", 1);
-        chips.put("hostile_lock", 1);
+        chips.put("targeting", 1);
         chips.put("chain_arc", 5);
         chips.put("pierce", 5);
         chips.put("static_stun", 5);

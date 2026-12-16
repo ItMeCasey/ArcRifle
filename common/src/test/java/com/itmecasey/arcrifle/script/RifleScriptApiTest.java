@@ -49,11 +49,11 @@ class RifleScriptApiTest {
     @Test
     void statsFollowTheChips() {
         RifleApi api = new RifleApi("SERVER");
-        assertEquals(11, api.augments().size());
+        assertEquals(10, api.augments().size());
         assertEquals(3, api.augments().get("life_draw"));
         assertEquals(16, api.statsFor(Map.of()).get("range"));
         assertEquals(3, api.statsFor(Map.of("chain_arc", 3.0)).get("chainHops"));
-        assertEquals(true, api.statsFor(Map.of("friend_filter", 1.0)).get("friendFilter"));
+        assertEquals(true, api.statsFor(Map.of("targeting", 1.0)).get("friendFilter"));
     }
 
     @Test

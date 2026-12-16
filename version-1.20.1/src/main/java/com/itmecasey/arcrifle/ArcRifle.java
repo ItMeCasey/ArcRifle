@@ -18,6 +18,10 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
+import com.itmecasey.arcrifle.menu.RifleSettingsMenu;
+import com.itmecasey.barelycore.api.menu.BarelyCoreMenu;
+import com.itmecasey.barelycore.api.network.PayloadCodec;
+import net.minecraft.network.FriendlyByteBuf;
 
 /**
  * Everything the mod registers and wires up, written once against Barely Core so that it does not depend on the loader. A
@@ -36,6 +40,9 @@ public final class ArcRifle {
             items.add(new Entry<>(ModContent.MODID, name, id -> ModContent.items().get(name)));
         }
         BarelyCoreRegistrations.registerAll(Registries.ITEM, items);
+
+        Menus.SETTINGS = BarelyCoreMenu.register(ModContent.MODID, "rifle_settings", PayloadCodec.of(FriendlyByteBuf::writeBoolean, FriendlyByteBuf::readBoolean),
+                (id, inventory, open) -> new RifleSettingsMenu(id, inventory));
 
         List<Entry<SoundEvent>> sounds = new ArrayList<>();
         for (String name : RifleNames.SOUNDS) {
