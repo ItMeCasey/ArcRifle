@@ -45,7 +45,7 @@ neoForge {
         // Headless self test (no EULA needed): runGameTestServer -PdevTools
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'arcrifle.selftest', 'true'
+            systemProperty 'arcweapons.selftest', 'true'
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
     }

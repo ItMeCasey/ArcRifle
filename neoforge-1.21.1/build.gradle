@@ -42,7 +42,7 @@ neoForge {
         // Headless self test: runSelfTest -PdevTools (the dev code stops the server itself)
         selfTest {
             server()
-            systemProperty 'arcrifle.selftest', 'true'
+            systemProperty 'arcweapons.selftest', 'true'
             programArgument '--nogui'
         }
     }

@@ -40,7 +40,7 @@ loom {
         selfTest {
             server()
             runDir 'run'
-            vmArg '-Darcrifle.selftest=true'
+            vmArg '-Darcweapons.selftest=true'
             programArg '--nogui'
         }
     }

@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "arcrifle:item/chain_arc_upgrade"
-  }
-}

@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # the first cell (a shield) is from before the two targeting chips were merged and is skipped
 NAMES = [None, "targeting_upgrade", "chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade",
          "looting_upgrade", "collector_upgrade", "rifle_stock", "helix_coil"]
-OUT = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcrifle", "textures", "item")
+OUT = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcweapons", "textures", "item")
 
 
 def main():

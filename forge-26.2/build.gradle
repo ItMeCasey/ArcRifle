@@ -39,7 +39,7 @@ minecraft {
             args '--nogui'
         }
         register('gameTestServer') {
-            systemProperty 'arcrifle.selftest', 'true'
+            systemProperty 'arcweapons.selftest', 'true'
         }
     }
 }

@@ -9,8 +9,8 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# the build to run: set ARCRIFLE_BUILD, for example forge-26.3 (default neoforge-26.3)
-FOLDER = ROOT / os.environ.get("ARCRIFLE_BUILD", "neoforge-26.3")
+# the build to run: set ARCWEAPONS_BUILD, for example forge-26.3 (default neoforge-26.3)
+FOLDER = ROOT / os.environ.get("ARCWEAPONS_BUILD", "neoforge-26.3")
 TOOLS = Path.home() / ".claude" / "tools"
 ISOLATED = str(TOOLS / "launch-isolated.ps1")
 DESKTOP = "ARTest"
@@ -32,7 +32,7 @@ def launcher(*args):
 
 # "python client_tour.py jei" (or bei, rei) pictures the recipe viewer pages instead of running the tour
 VIEWER = sys.argv[1] if len(sys.argv) > 1 else ""
-setting = f"ARCRIFLE_VIEWER={VIEWER}" if VIEWER else "ARCRIFLE_SHOTS=1"
+setting = f"ARCWEAPONS_VIEWER={VIEWER}" if VIEWER else "ARCWEAPONS_SHOTS=1"
 # a second argument adds mods to the run, e.g. "ui smwti"
 MODS = sys.argv[2] if len(sys.argv) > 2 else VIEWER
 mods = f" -PdevMods={MODS}" if MODS else ""
@@ -46,7 +46,7 @@ try:
     while time.time() < deadline:
         time.sleep(3)
         text = LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
-        if "ARCRIFLE-SHOTS done" in text:
+        if "ARCWEAPONS-SHOTS done" in text:
             result = 0
             time.sleep(10)
             break
@@ -56,7 +56,7 @@ finally:
     launcher("-Kill")
 text = LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
 for line in text.splitlines():
-    if any(key in line for key in ("ARCRIFLE-SHOTS done", "ARCRIFLE-VIEWER-RESULT", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
+    if any(key in line for key in ("ARCWEAPONS-SHOTS done", "ARCWEAPONS-VIEWER-RESULT", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
         print(line[:220])
-print("frames:", len(list((FOLDER / "run" / "screenshots").glob("arcrifle_*.png"))), "exit", result)
+print("frames:", len(list((FOLDER / "run" / "screenshots").glob("arcweapons_*.png"))), "exit", result)
 sys.exit(result)

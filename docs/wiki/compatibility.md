@@ -17,7 +17,7 @@ and REI, wherever Arc Driller supports that viewer on your loader and version.
 
 ## Scripting and datapacks
 
-ModJS scripts get an `ArcRifle` global; see [Scripting](scripting.md). Every recipe is datapack JSON of type `arcdriller:assembly`.
+ModJS scripts get an `ArcWeapons` global; see [Scripting](scripting.md). Every recipe is datapack JSON of type `arcdriller:assembly`.
 
 ## Energy
 

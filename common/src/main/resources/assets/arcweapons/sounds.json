@@ -1,0 +1,38 @@
+{
+  "rifle_shot": {
+    "subtitle": "subtitles.arcweapons.rifle_shot",
+    "sounds": [
+      {
+        "name": "arcweapons:rifle_shot",
+        "volume": 0.6
+      }
+    ]
+  },
+  "chain_jump": {
+    "subtitle": "subtitles.arcweapons.chain_jump",
+    "sounds": [
+      {
+        "name": "arcweapons:chain_jump",
+        "volume": 0.5
+      }
+    ]
+  },
+  "rifle_empty": {
+    "subtitle": "subtitles.arcweapons.rifle_empty",
+    "sounds": [
+      {
+        "name": "arcweapons:rifle_empty",
+        "volume": 0.6
+      }
+    ]
+  },
+  "life_draw": {
+    "subtitle": "subtitles.arcweapons.life_draw",
+    "sounds": [
+      {
+        "name": "arcweapons:life_draw",
+        "volume": 0.7
+      }
+    ]
+  }
+}

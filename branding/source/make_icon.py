@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "common/src/main/resources/assets/arcrifle"
+ASSETS = ROOT / "common/src/main/resources/assets/arcweapons"
 OUT = ROOT / "branding/icon"
 
 # Corners of each face as (top left, top right, bottom left), picking the low (0) or high (1) end of x, y, z.
@@ -145,7 +145,7 @@ def main():
     icon.alpha_composite(art, at)
     for size in (32, 64, 128, 256, 512, 1024):
         icon.resize((size, size), Image.LANCZOS).save(OUT / f"icon_{size}.png", optimize=True)
-    for path in (OUT / "arcrifle_logo.png",):
+    for path in (OUT / "arcweapons_logo.png",):
         icon.resize((512, 512), Image.LANCZOS).save(path, optimize=True)
     print("wrote", OUT)
 

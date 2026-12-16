@@ -1,11 +1,11 @@
-# Arc Rifle listing kit: CurseForge
+# Arc Weapons listing kit: CurseForge
 
 | Field | CurseForge |
 |---|---|
 | Project ID | not created yet; goes in the repository variable `CURSEFORGE_PROJECT_ID` |
-| Name | Arc Rifle |
+| Name | Arc Weapons |
 | Slug / URL | `arc-rifle` |
-| Mod id | `arcrifle` |
+| Mod id | `arcweapons` |
 | Icon / logo | `icon/icon_512.png` |
 | Class | Mods |
 | Main category | Armor, Tools, and Weapons (also: Technology) |
@@ -13,7 +13,7 @@
 | Required dependencies | Arc Driller (`arc-driller`), Barely Core (`barely-core`) |
 | License | MIT |
 | Source / Issues | https://github.com/ItMeCasey/ArcRifle and `/issues` |
-| Wiki | https://itmecasey.com/wiki/arcrifle/ (drafts in `docs/wiki/`, not published) |
+| Wiki | https://itmecasey.com/wiki/arcweapons/ (drafts in `docs/wiki/`, not published) |
 
 ### One-line description
 

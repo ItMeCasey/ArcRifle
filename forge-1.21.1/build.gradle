@@ -36,7 +36,7 @@ minecraft {
         register('server') {
             args '--nogui'
             // runServer -PdevTools -PselfTest runs the headless self test (the dev code stops the server itself)
-            if (project.hasProperty('selfTest')) { systemProperty 'arcrifle.selftest', 'true' }
+            if (project.hasProperty('selfTest')) { systemProperty 'arcweapons.selftest', 'true' }
         }
     }
 }

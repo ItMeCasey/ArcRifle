@@ -87,7 +87,7 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon
           mkdir -p ../dist
-          cp build/libs/arcrifle-*.jar ../dist/
+          cp build/libs/arcweapons-*.jar ../dist/
           rm -f ../dist/*-sources.jar ../dist/*-dev.jar
           mkdir -p run; echo "eula=true" > run/eula.txt
           timeout 480 ./gradlew $TASK -PdevTools --no-daemon 2>&1 | tee selftest.log || true
@@ -132,7 +132,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
-          gh release create "${GITHUB_REF_NAME}" dist/*.jar --title "Arc Rifle ${version}" --notes-file notes.md --prerelease
+          gh release create "${GITHUB_REF_NAME}" dist/*.jar --title "Arc Weapons ${version}" --notes-file notes.md --prerelease
       - name: Upload to CurseForge
         if: github.ref_type == 'tag' || inputs.publish || inputs.dry_run
         env:

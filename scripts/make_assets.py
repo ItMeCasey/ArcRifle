@@ -15,8 +15,8 @@ import rifle_models
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRILLER = os.path.join(os.path.dirname(ROOT), "ArcDriller", "common", "src", "main", "resources", "assets", "arcdriller", "textures", "item")
-OUT = os.path.join(ROOT, "version-26.3", "src", "main", "resources", "assets", "arcrifle")
-COMMON = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcrifle")
+OUT = os.path.join(ROOT, "version-26.3", "src", "main", "resources", "assets", "arcweapons")
+COMMON = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcweapons")
 
 PAL = {
     "A": (255, 176, 0, 255),    # amber
@@ -200,7 +200,7 @@ def rifle_model():
     tex = os.path.join(COMMON, "textures", "item")
     os.makedirs(tex, exist_ok=True)
     atlas.save(os.path.join(tex, "arc_rifle_model.png"))
-    texture = "arcrifle:item/arc_rifle_model"
+    texture = "arcweapons:item/arc_rifle_model"
     # the rifle is about twice as long as the drill, so everything is smaller than the drill's display
     hand = {"rotation": [0, 0, 0], "translation": [-1.0, 5.7, 0.5], "scale": [0.3, 0.3, 0.3]}
     other = {"rotation": [0, 0, 0], "translation": [0, 1, -3], "scale": [0.4, 0.4, 0.4]}
@@ -214,13 +214,13 @@ def rifle_model():
 
     def piece(path, elements):
         write(os.path.join(models_dir, path + ".json"), {"textures": {"atlas": texture, "particle": texture}, "elements": elements, "display": display})
-        write(os.path.join(models_dir, "preview", path + ".json"), {"parent": "arcrifle:item/" + path, "display": {"gui": preview}})
+        write(os.path.join(models_dir, "preview", path + ".json"), {"parent": "arcweapons:item/" + path, "display": {"gui": preview}})
 
     def layers(folder):
-        out = [{"type": "minecraft:model", "model": f"arcrifle:item/{folder}arc_rifle"}]
+        out = [{"type": "minecraft:model", "model": f"arcweapons:item/{folder}arc_rifle"}]
         for index, (name, tiers) in enumerate(rifle_models.AUGMENT_TIERS.items()):
             out.append({"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": index,
-                        "entries": [{"threshold": t, "model": {"type": "minecraft:model", "model": f"arcrifle:item/{folder}augment/{name}_{t}"}} for t in range(1, tiers + 1)],
+                        "entries": [{"threshold": t, "model": {"type": "minecraft:model", "model": f"arcweapons:item/{folder}augment/{name}_{t}"}} for t in range(1, tiers + 1)],
                         "fallback": {"type": "minecraft:empty"}})
         return {"type": "minecraft:composite", "models": out}
 
@@ -246,11 +246,11 @@ def main():
     if not sheet_done:
         for name in ("rifle_stock", "helix_coil"):
             part(name).save(os.path.join(tex, name + ".png"))
-    flat = lambda n: {"parent": "minecraft:item/generated", "textures": {"layer0": "arcrifle:item/" + n}}
+    flat = lambda n: {"parent": "minecraft:item/generated", "textures": {"layer0": "arcweapons:item/" + n}}
     items = ["rifle_stock", "helix_coil"] + [g + "_upgrade" for g in GLYPHS]
     for n in items:
         write(os.path.join(COMMON, "models", "item", n + ".json"), flat(n))
-        write(os.path.join(OUT, "items", n + ".json"), {"model": {"type": "minecraft:model", "model": "arcrifle:item/" + n}})
+        write(os.path.join(OUT, "items", n + ".json"), {"model": {"type": "minecraft:model", "model": "arcweapons:item/" + n}})
     rifle_model()
 
 

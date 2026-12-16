@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Uploads the Arc Rifle jars to CurseForge. The token is read from CURSEFORGE_TOKEN and never printed. Standard library only."""
+"""Uploads the Arc Weapons jars to CurseForge. The token is read from CURSEFORGE_TOKEN and never printed. Standard library only."""
 import argparse
 import json
 import os
@@ -33,8 +33,8 @@ def java_for(mc):
 
 
 def describe(jar):
-    """The loader and Minecraft version from a name like arcrifle-neoforge-mc26.3-2026.12.1.jar."""
-    match = re.match(r"arcrifle-(neoforge|forge|fabric)-mc([0-9.]+)-[0-9.]+\.jar$", jar.name)
+    """The loader and Minecraft version from a name like arcweapons-neoforge-mc26.3-2026.12.1.jar."""
+    match = re.match(r"arcweapons-(neoforge|forge|fabric)-mc([0-9.]+)-[0-9.]+\.jar$", jar.name)
     if not match:
         sys.exit(f"cannot tell the loader and Minecraft version from {jar.name}")
     return match.group(1), match.group(2)
@@ -63,7 +63,7 @@ def main():
                 sys.exit(f"CurseForge has no game version named '{name}'")
             ids.append(matches[0])
         uploads.append((jar, loader, mc, ids))
-        print(f"Arc Rifle {args.version}: {jar.name}, game version ids {ids}, {args.release_type}")
+        print(f"Arc Weapons {args.version}: {jar.name}, game version ids {ids}, {args.release_type}")
     if args.dry_run:
         print("dry run: nothing uploaded")
         return
@@ -77,7 +77,7 @@ def main():
         metadata = json.dumps({
             "changelog": args.changelog_file.read_text(encoding="utf-8"),
             "changelogType": "markdown",
-            "displayName": f"Arc Rifle {args.version} (Minecraft {mc} {LOADER_NAMES[loader]})",
+            "displayName": f"Arc Weapons {args.version} (Minecraft {mc} {LOADER_NAMES[loader]})",
             "gameVersions": ids,
             "releaseType": args.release_type,
             "relations": {"projects": projects},

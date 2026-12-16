@@ -27,7 +27,7 @@ sourceSets {
 apply from: '../version-1.20.1/common-java17.gradle'
 
 loom {
-    accessWidenerPath = file('src/main/resources/arcrifle.accesswidener')
+    accessWidenerPath = file('src/main/resources/arcweapons.accesswidener')
     runs {
         client {
             runDir 'run'
@@ -40,7 +40,7 @@ loom {
         selfTest {
             server()
             runDir 'run'
-            vmArg '-Darcrifle.selftest=true'
+            vmArg '-Darcweapons.selftest=true'
             programArg '--nogui'
         }
     }

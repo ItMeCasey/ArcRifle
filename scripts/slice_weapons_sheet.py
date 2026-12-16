@@ -6,7 +6,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "common/src/main/resources/assets/arcrifle/textures/item"
+OUT = ROOT / "common/src/main/resources/assets/arcweapons/textures/item"
 if not OUT.exists():
     OUT = ROOT / "common/src/main/resources/assets/arcweapons/textures/item"
 NAMES = ["energy_cell", "pistol_frame", "smg_receiver", "bow_limb", "blade_emitter"]

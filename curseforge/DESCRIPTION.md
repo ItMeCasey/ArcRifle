@@ -1,10 +1,10 @@
-![Arc Rifle](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/banner.png)
+![Arc Weapons](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/banner.png)
 
 **A plasma rifle for Arc Driller. One shot hits the mob in front of you, and with the right chips it keeps going: through the line behind it, then arcing from mob to mob.**
 
 Build it on the Assembly Table, charge it in the Charging Station and fit it with chips, the same way you do the drill.
 
-Docs and the numbers: [itmecasey.com/wiki/arcrifle](https://itmecasey.com/wiki/arcrifle/)
+Docs and the numbers: [itmecasey.com/wiki/arcweapons](https://itmecasey.com/wiki/arcweapons/)
 
 ## Features
 
@@ -41,7 +41,7 @@ Capacity, Efficiency and Range are the same chips the Arc Drill takes.
 
 Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller) and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core). Fabric also needs Fabric API.
 
-Optional: the rifle's recipes show in **BEI**, **JEI** and **REI** wherever Arc Driller's do, and there is an `ArcRifle` global for **ModJS** scripts. All recipes are datapack JSON.
+Optional: the rifle's recipes show in **BEI**, **JEI** and **REI** wherever Arc Driller's do, and there is an `ArcWeapons` global for **ModJS** scripts. All recipes are datapack JSON.
 
 ## FAQ
 
