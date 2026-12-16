@@ -26,7 +26,7 @@ description='''${mod_description}'''
 [[dependencies.${mod_id}]]
     modId="barelycore"
     type="required"
-    versionRange="[2026.12.3,)"
+    versionRange="[2026.12.7,)"
     ordering="AFTER"
     side="BOTH"
 
