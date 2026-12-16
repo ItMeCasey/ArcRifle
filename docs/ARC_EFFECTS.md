@@ -3,6 +3,10 @@
 Written 2026-12-15 against Arc Effects `f588ec2` (NeoForge 26.3). Arc Effects already has the rifle's beam as presets, `rifle` and
 `rifle_jump`, pixel-compared against this mod, so the move should not change how anything looks.
 
+**Status, 2026-12-15:** done for NeoForge 26.3, against Arc Effects `8f1654c` (see docs/ARC_WEAPONS.md), in 
+`version-26.3-weapons/`; the rifle calls are in `Looks.java`. The tour-frame comparison below has not been run. The rest of this
+page still applies to the other 13 builds.
+
 ## Waiting on
 
 - Arc Effects released for NeoForge 26.3, so this mod can depend on a pinned jar.
