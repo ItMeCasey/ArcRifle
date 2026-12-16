@@ -1,95 +1,11 @@
 name: build
-
-# Code changes only: documents, status and workflow edits build nothing.
 on:
   push:
     branches: [main]
-    paths: ['common/**', 'version-*/**', 'neoforge-*/**', 'forge-*/**', 'fabric-*/**']
   pull_request:
-    paths: ['common/**', 'version-*/**', 'neoforge-*/**', 'forge-*/**', 'fabric-*/**']
-  workflow_dispatch:
-
 jobs:
-  plan:
-    runs-on: ubuntu-latest
-    outputs:
-      modules: ${{ steps.plan.outputs.modules }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - id: plan
-        env:
-          BEFORE: ${{ github.event.before || github.event.pull_request.base.sha }}
-        run: |
-          all=$(ls -d neoforge-* forge-* fabric-* 2>/dev/null)
-          changed=$(git diff --name-only "$BEFORE" HEAD 2>/dev/null || echo common/)
-          if [ -z "$BEFORE" ] || echo "$changed" | grep -q '^common/'; then
-            picked="$all"
-          else
-            # NeoForge 26.3 has its own sources; every other module shares its version folder
-            picked=$(for m in $all; do
-              case $m in neoforge-26.3) src=version-26.3-weapons;; *) src=version-${m#*-};; esac
-              echo "$changed" | grep -qE "^($m|$src)/" && echo "$m"
-            done; true)
-          fi
-          echo "modules=$(printf '%s\n' $picked | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
-
-  build:
-    needs: plan
-    if: needs.plan.outputs.modules != '[]'
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        module: ${{ fromJson(needs.plan.outputs.modules) }}
-    env:
-      IMC_MAVEN_USER: ${{ secrets.IMC_MAVEN_USER }}
-      IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
-    steps:
-      - uses: actions/checkout@v5
-      - id: java
-        run: |
-          case "${{ matrix.module }}" in
-            *-1.20.1) echo "version=17" ;;
-            *-1.21.1) echo "version=21" ;;
-            *) echo "version=25" ;;
-          esac >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: ${{ steps.java.outputs.version }}
-      - run: python3 scripts/check_core_usage.py
-      - name: Get Arc Driller
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          module=${{ matrix.module }}
-          loader=${module%%-*}
-          mc=${module#*-}
-          case $mc in 26.3) driller=2026.12.6;; 1.21.1|1.20.1) driller=2026.12.8;; *) driller=2026.12.7;; esac
-          mkdir -p $module/libs
-          gh release download v$driller -R ItMeCasey/ArcDriller -p "arcdriller-$loader-mc$mc-$driller.jar" -D $module/libs
-      - name: Build Arc Effects at its pinned commit
-        if: matrix.module == 'neoforge-26.3'
-        run: |
-          # not released yet; the commit is the one recorded in docs/ARC_WEAPONS.md
-          git clone -q https://github.com/ItMeCasey/ArcEffects.git "$RUNNER_TEMP/ArcEffects"
-          git -C "$RUNNER_TEMP/ArcEffects" checkout -q 8f1654c
-          (cd "$RUNNER_TEMP/ArcEffects/neoforge-26.3" && chmod +x gradlew && ./gradlew jar --no-daemon)
-          cp "$RUNNER_TEMP"/ArcEffects/neoforge-26.3/build/libs/arceffects-*.jar neoforge-26.3/libs/
-      - name: Build, unit tests and self test
-        working-directory: ${{ matrix.module }}
-        run: |
-          chmod +x gradlew
-          ./gradlew build --no-daemon
-          mkdir -p run; echo "eula=true" > run/eula.txt
-          # 1.21.1 and 1.20.1: NeoForge and Fabric have a runSelfTest run, Forge runs the server with -PselfTest
-          case "${{ matrix.module }}" in
-            fabric-*|neoforge-1.21.1) task=runSelfTest;;
-            forge-1.21.1|forge-1.20.1) task="runServer -PselfTest";;
-            *) task=runGameTestServer;;
-          esac
-          timeout 480 ./gradlew $task -PdevTools --no-daemon 2>&1 | tee selftest.log || true
-          grep -q "SELFTEST DONE failures=0" selftest.log
-          ! grep -q "SELFTEST FAIL" selftest.log
+  ci:
+    uses: ItMeCasey/mod-ci/.github/workflows/build.yml@v2026.12.11
+    with:
+      ci_ref: v2026.12.11
+    secrets: inherit

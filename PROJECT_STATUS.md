@@ -55,7 +55,7 @@ Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Effects
 - [x] Conversion plan written, docs/ARC_EFFECTS.md (w:1)
-- [~] Move NeoForge 26.3 onto Arc Effects: done against pinned commit 8f1654c, tour frames not compared with the old beam, Arc Effects not released (w:3)
+- [~] Move NeoForge 26.3 onto Arc Effects: CI builds and self-tests against released Arc Effects 2026.12.2, tour frames not compared with the old beam (w:3)
 - [ ] Move the other 13 builds, once Arc Effects is ported to their versions (w:4)
 
 ## Release
