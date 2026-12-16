@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in Arc Weapons doesn't work the way it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: weapon
+    attributes:
+      label: Which weapon?
+      options:
+        - Arc Rifle
+        - Arc Pistol
+        - Arc SMG
+        - Arc Bow
+        - Arc Sword
+        - More than one, or none
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: chips
+    attributes:
+      label: Chips fitted to the weapon
+  - type: input
+    id: version
+    attributes:
+      label: Arc Weapons version
+      description: From the jar's file name or the mod list.
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Minecraft version and loader
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where did it happen?
+      options:
+        - Single player
+        - Multiplayer client
+        - Dedicated server
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Other mods
