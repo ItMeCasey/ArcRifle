@@ -30,7 +30,12 @@ public class ArcGunItem extends ArcWeaponItem {
 
     @Override
     public float dockScale() {
-        return weapon() == Weapon.SMG ? 0.55F : 0.75F;
+        return weapon() == Weapon.SMG ? 0.3F : 0.53F;
+    }
+
+    @Override
+    public float dockShift() {
+        return weapon() == Weapon.SMG ? 1.8F : 0.5F;
     }
 
     @Override

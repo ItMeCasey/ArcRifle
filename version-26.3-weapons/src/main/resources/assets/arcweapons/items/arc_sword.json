@@ -3,8 +3,21 @@
     "type": "minecraft:composite",
     "models": [
       {
-        "type": "minecraft:model",
-        "model": "arcweapons:item/arc_sword"
+        "type": "minecraft:select",
+        "property": "minecraft:display_context",
+        "cases": [
+          {
+            "when": "none",
+            "model": {
+              "type": "minecraft:model",
+              "model": "arcweapons:item/arc_sword_dock"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "arcweapons:item/arc_sword"
+        }
       },
       {
         "type": "minecraft:range_dispatch",

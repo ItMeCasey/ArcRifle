@@ -19,7 +19,8 @@ public class ArcBowItem extends ArcWeaponItem {
 
     @Override
     public float dockScale() {
-        return 0.5F;
+        // docked, the item definition shows a copy of the model that lies along the cradle
+        return 0.28F;
     }
 
     @Override

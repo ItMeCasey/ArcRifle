@@ -17,15 +17,26 @@ import net.minecraft.world.phys.Vec3;
 public final class Looks {
     /** How long a rifle shot shows, in ticks. */
     static final int RIFLE_LIFE = 10;
-    /** The rifle's barrel tip, from Arc Effects' usual muzzle point: right, up and forward, in blocks. Tuned by screenshot. */
-    static final Vec3 RIFLE_MUZZLE = new Vec3(-0.13, 0.26, 0.0);
+    /**
+     * Where each weapon's emitter is, from Arc Effects' usual muzzle point: right, up and forward, in blocks. The rifle's was
+     * tuned by screenshot; the others are worked out from it and from each model's emitter and hand transform.
+     */
+    static Vec3 nudge(Weapon weapon) {
+        return switch (weapon) {
+            case RIFLE -> new Vec3(-0.13, 0.26, 0.0);
+            case PISTOL -> new Vec3(-0.13, 0.32, 0.02);
+            case SMG -> new Vec3(-0.13, 0.30, 0.10);
+            case BOW -> new Vec3(-0.21, 0.21, -0.26);
+            case SWORD -> Vec3.ZERO;
+        };
+    }
 
     private Looks() {
     }
 
     /** The front of the weapon in that hand, or the eyes of a player who is not in the world to be followed. */
-    static Anchor muzzle(ServerPlayer player, InteractionHand hand, Vec3 nudge) {
-        return player.level().getEntity(player.getId()) == player ? Anchor.hand(player, hand, nudge) : Anchor.at(player.getEyePosition());
+    static Anchor muzzle(ServerPlayer player, InteractionHand hand, Weapon weapon) {
+        return player.level().getEntity(player.getId()) == player ? Anchor.hand(player, hand, nudge(weapon)) : Anchor.at(player.getEyePosition());
     }
 
     public static void sound(ServerLevel level, Vec3 at, String name, Chips chips, float pitch) {
@@ -50,7 +61,7 @@ public final class Looks {
             int color = chips.color();
             line.colors(shade(color, 0.7), color, shade(color, 1.75)).secondColor(shade(color, 0.85));
         }
-        line.power((float) chips.power()).from(muzzle(player, hand, RIFLE_MUZZLE)).to(Anchor.at(end)).life(RIFLE_LIFE).silent().play(level);
+        line.power((float) chips.power()).from(muzzle(player, hand, Weapon.RIFLE)).to(Anchor.at(end)).life(RIFLE_LIFE).silent().play(level);
     }
 
     /** One jump of chained lightning. The rifle's own jumps keep their cyan until a color is picked. */

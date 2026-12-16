@@ -31,5 +31,6 @@ Requires Arc Driller and [Barely Core](https://www.curseforge.com/minecraft/mc-m
 - The design is in [docs/ARC_WEAPONS.md](docs/ARC_WEAPONS.md); progress is in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 Art: `scripts/slice_sheet.py` cuts the rifle's chip and part textures from `art/item_sheet.png` and `scripts/slice_weapons_sheet.py`
-cuts the Energy Cell and the new parts from `art/weapons_sheet.jpg`. `scripts/make_assets.py` writes the rifle model and the models
-of its fitted chips; `scripts/weapon_assets.py` writes the other weapons' placeholder models, item definitions and recipes.
+cuts the Energy Cell and the new parts from `art/weapons_sheet.jpg`. `scripts/make_assets.py` bakes all five weapon models (the rifle
+from `scripts/rifle_models.py`, the others from `scripts/weapon_models.py`), and `scripts/weapon_assets.py` writes the new icons,
+recipes, lang and sounds. `scripts/preview_model.py` draws a quick preview.

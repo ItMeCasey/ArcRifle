@@ -74,7 +74,7 @@ public final class PlasmaArrows {
             arrow.pos = player.getEyePosition();
             float yaw = (float) (player.getYRot() + (i - (count - 1) / 2.0) * WeaponRules.FAN_DEGREES);
             arrow.speed = Vec3.directionFromRotation(player.getXRot(), yaw).scale(chips.arrowSpeed() * power);
-            arrow.tail = Looks.muzzle(player, hand, Vec3.ZERO);
+            arrow.tail = Looks.muzzle(player, hand, chips.weapon());
             arrow.volley = volley;
             FLYING.add(arrow);
         }

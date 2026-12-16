@@ -40,6 +40,10 @@ def clash(a, b):
 
 
 def main():
+    # the other weapons are checked as make_assets.py bakes them, after it has sunk the faces that would share a plane
+    import make_assets
+    for name, elements in make_assets.weapon_elements().items():
+        MODELS[name] = lambda elements=elements: elements
     bad = 0
     for name, build in MODELS.items():
         boxes = [b for b in build() if not b.get("rotate")]

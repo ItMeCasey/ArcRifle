@@ -1,4 +1,6 @@
-"""Writes the Arc Rifle's textures and the rifle model (painted with detail_models.py, ported from Arc Driller). Run from the repo root: python scripts/make_assets.py
+"""Writes the Arc Rifle's textures and the models of all five weapons (painted with detail_models.py, ported from Arc Driller):
+the rifle from rifle_models.py, and the pistol, SMG, bow and sword, which only NeoForge 26.3 has, from weapon_models.py.
+Run from the repo root: python scripts/make_assets.py
 
 Chips are drawn on the plate of Arc Driller's own chip texture (given as --driller-assets, defaults to the sibling repo),
 so they sit with the drill's chips in the Assembly Table. The art is a first pass made with this script, in amber and magenta
@@ -10,13 +12,16 @@ import os
 import sys
 from PIL import Image
 
+import check_zfight
 import detail_models
 import rifle_models
+import weapon_models
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRILLER = os.path.join(os.path.dirname(ROOT), "ArcDriller", "common", "src", "main", "resources", "assets", "arcdriller", "textures", "item")
 OUT = os.path.join(ROOT, "version-26.3", "src", "main", "resources", "assets", "arcweapons")
 COMMON = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcweapons")
+WEAPONS_OUT = os.path.join(ROOT, "version-26.3-weapons", "src", "main", "resources", "assets", "arcweapons")
 
 PAL = {
     "A": (255, 176, 0, 255),    # amber
@@ -233,6 +238,201 @@ def rifle_model():
     return models
 
 
+# ---- the pistol, SMG, bow and sword
+
+MAX_LEVEL = {"capacity": 5, "efficiency": 5, "range": 5, "targeting": 1, "chain_arc": 5, "pierce": 5, "static_stun": 5, "looting": 3,
+             "collector": 1, "life_draw": 3, "ricochet": 3, "overdrive": 5, "multishot": 3, "parry": 3}
+SHARED_TAIL = ["static_stun", "looting", "collector", "life_draw"]
+WEAPON_SLOTS = {
+    "pistol": ["capacity", "efficiency", "range", "targeting", "ricochet", "pierce"] + SHARED_TAIL,
+    "smg": ["capacity", "efficiency", "range", "targeting", "overdrive", "pierce"] + SHARED_TAIL,
+    "bow": ["capacity", "efficiency", "range", "targeting", "multishot"] + SHARED_TAIL,
+    "sword": ["capacity", "efficiency", "targeting", "chain_arc", "parry"] + SHARED_TAIL,
+}
+
+
+def matrix(rotation):
+    """A display rotation as a matrix, the way the game builds it: X, then Y, then Z."""
+    def turn(axis, degrees):
+        c, s = math.cos(math.radians(degrees)), math.sin(math.radians(degrees))
+        i, j = [(1, 2), (2, 0), (0, 1)][axis]
+        m = [[float(r == k) for k in range(3)] for r in range(3)]
+        m[i][i], m[i][j], m[j][i], m[j][j] = c, -s, s, c
+        return m
+
+    def times(a, b):
+        return [[sum(a[r][k] * b[k][c] for k in range(3)) for c in range(3)] for r in range(3)]
+
+    return times(turn(0, rotation[0]), times(turn(1, rotation[1]), turn(2, rotation[2])))
+
+
+def apply(m, v):
+    return [sum(m[r][k] * v[k] for k in range(3)) for r in range(3)]
+
+
+def corners(elements):
+    for e in elements:
+        for x in (e["from"][0], e["to"][0]):
+            for y in (e["from"][1], e["to"][1]):
+                for z in (e["from"][2], e["to"][2]):
+                    p = [x, y, z]
+                    turn = e.get("rotate")
+                    if turn:
+                        axis = "xyz".index(turn["axis"])
+                        rotation = [0, 0, 0]
+                        rotation[axis] = turn["angle"]
+                        rel = apply(matrix(rotation), [p[i] - turn["origin"][i] for i in range(3)])
+                        p = [rel[i] + turn["origin"][i] for i in range(3)]
+                    yield p
+
+
+def held(rotation, scale, grip, at):
+    """The display transform that turns and scales a model and puts its grip point at `at`."""
+    offset = apply(matrix(rotation), [(grip[i] - 8) * scale for i in range(3)])
+    return {"rotation": rotation, "translation": [round(at[i] - offset[i], 2) for i in range(3)], "scale": [scale] * 3}
+
+
+def fitted(elements, rotation, width, height):
+    """The display transform that turns a model, scales it to fit a width by height pixel box and centers it there."""
+    m = matrix(rotation)
+    points = [apply(m, [c - 8 for c in p]) for p in corners(elements)]
+    lo = [min(p[i] for p in points) for i in range(2)]
+    hi = [max(p[i] for p in points) for i in range(2)]
+    scale = round(min(4.0, width / (hi[0] - lo[0]), height / (hi[1] - lo[1])), 3)
+    center = [(lo[i] + hi[i]) / 2 for i in range(2)]
+    return {"rotation": rotation, "translation": [round(-center[0] * scale, 2), round(-center[1] * scale, 2), 0], "scale": [scale] * 3}
+
+
+def settle(elements):
+    """Sinks a face by a hair wherever two boxes' faces would share a plane and flicker against each other."""
+    out = [dict(e, **{"from": list(e["from"]), "to": list(e["to"])}) for e in elements]
+    for _ in range(40):
+        moved = False
+        flat = [e for e in out if not e.get("rotate")]
+        for i, a in enumerate(flat):
+            for b in flat[i + 1:]:
+                hit = check_zfight.clash(a, b)
+                if hit:
+                    axis, sign, _, _ = hit
+                    side = "to" if sign > 0 else "from"
+                    b[side][axis] = round(b[side][axis] - sign * 0.017, 4)
+                    moved = True
+        if not moved:
+            return out
+    raise ValueError("coplanar faces did not settle")
+
+
+def weapon_elements():
+    return {name: settle(build()) for name, build in weapon_models.WEAPONS.items()}
+
+
+def bow_drawn(elements, pull):
+    """The bow with its string pulled back by `pull` units to a nock, and a plasma arrow on it."""
+    string = weapon_models._base["bow"]()[-1]
+    out = [e for e in elements if not (e["material"] == string["material"] and abs(e["from"][1] - string["from"][1]) < 0.1
+                                       and abs(e["to"][1] - string["to"][1]) < 0.1)]
+    top, bottom = string["to"][1] - 0.6, string["from"][1] + 0.6
+    mid, z = (top + bottom) / 2, (string["from"][2] + string["to"][2]) / 2
+    nock = z + pull
+    for tip, sign in ((top, 1), (bottom, -1)):
+        length = math.hypot(tip - mid, pull)
+        angle = round(-sign * math.degrees(math.atan2(pull, abs(tip - mid))), 2)
+        lo, hi = sorted((mid, mid + sign * length))
+        out.append(detail_models.box([7.7, lo, nock - 0.3], [8.3, hi, nock + 0.3], "plasma_violet", True,
+                                     {"origin": [8, mid, nock], "axis": "x", "angle": angle}))
+    out.append(detail_models.box([4.85, mid - 0.4, nock - 24], [5.55, mid + 0.4, nock], "plasma_violet", True))
+    out.append(detail_models.box([5.55, mid - 0.25, nock - 0.6], [7.7, mid + 0.25, nock], "plasma_violet", True))
+    return out
+
+
+def docked(elements):
+    """The same model lying along z with its top end toward -z, for the Charging Station, which draws models as they are."""
+    out = []
+    for e in elements:
+        a, b = e["from"], e["to"]
+        rotate = e.get("rotate")
+        if rotate:
+            o = rotate["origin"]
+            axis, angle = {"x": ("x", rotate["angle"]), "y": ("z", -rotate["angle"]), "z": ("y", rotate["angle"])}[rotate["axis"]]
+            rotate = {"origin": [o[0], o[2], 16 - o[1]], "axis": axis, "angle": angle}
+        out.append(detail_models.box([a[0], a[2], 16 - b[1]], [b[0], b[2], 16 - a[1]], e["material"], e["glows"], rotate))
+    return out
+
+
+def weapon_displays(name, elements):
+    # the rifle's own hand transforms are the reference: each gun's grip lands where the rifle's does
+    rifle_grip = [8, 3.5, 16.1]
+    first = [-1.0 + 0.3 * (rifle_grip[0] - 8), 5.7 + 0.3 * (rifle_grip[1] - 8), 0.5 + 0.3 * (rifle_grip[2] - 8)]
+    third = [0.4 * (rifle_grip[0] - 8), 1 + 0.4 * (rifle_grip[1] - 8), -3 + 0.4 * (rifle_grip[2] - 8)]
+    if name == "pistol":
+        grip = [8, 3.45, 17.5]
+        fp, tp = held([0, 0, 0], 0.34, grip, first), held([0, 0, 0], 0.42, grip, third)
+        icon, fixed, bay, ground = gui_rotation(-65, 15, 38), gui_rotation(-90, 0, 35), [20, -65, 0], 0.34
+    elif name == "smg":
+        grip = [8, 3.7, 17.45]
+        fp, tp = held([0, 0, 0], 0.29, grip, first), held([0, 0, 0], 0.38, grip, third)
+        icon, fixed, bay, ground = gui_rotation(-65, 15, 38), gui_rotation(-90, 0, 35), [20, -65, 0], 0.27
+    elif name == "bow":
+        grip = [8, 4.7, 5.5]
+        fp, tp = held([0, 8, 0], 0.27, grip, [-1.5, 4.0, 1.0]), held([0, 0, 0], 0.36, grip, third)
+        icon, fixed, bay, ground = gui_rotation(-90, 0, -45), gui_rotation(-90, 0, -45), gui_rotation(-72, 12, -90), 0.26
+    else:
+        grip = [8, -6.5, 8]
+        fp, tp = held([-20, -80, 8], 0.3, grip, [0.5, 2.6, 1.5]), held([-55, 90, 0], 0.42, grip, third)
+        icon, fixed, bay, ground = gui_rotation(0, 0, -45), gui_rotation(0, 0, -45), gui_rotation(-18, 12, -90), 0.25
+    display = {"gui": fitted(elements, icon, 15.5, 15.5), "fixed": fitted(elements, fixed, 15, 15),
+               "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [ground] * 3},
+               "firstperson_righthand": fp, "firstperson_lefthand": fp, "thirdperson_righthand": tp, "thirdperson_lefthand": tp}
+    return display, fitted(elements, bay, 62, 46)
+
+
+def weapon_item(name, base):
+    """Laid out like the rifle's: the base model, then one range dispatch per chip slot. No chip has parts of its own yet."""
+    parts = [base]
+    for index, chip_name in enumerate(WEAPON_SLOTS[name]):
+        parts.append({"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": index,
+                      "entries": [{"threshold": t, "model": {"type": "minecraft:empty"}} for t in range(1, MAX_LEVEL[chip_name] + 1)],
+                      "fallback": {"type": "minecraft:empty"}})
+    return {"type": "minecraft:composite", "models": parts}
+
+
+def weapon_assets():
+    def ref(path):
+        return {"type": "minecraft:model", "model": "arcweapons:item/" + path}
+
+    models_dir = os.path.join(WEAPONS_OUT, "models", "item")
+    for name, elements in weapon_elements().items():
+        item = "arc_" + name
+        variants = {item: elements}
+        if name == "bow":
+            for i, pull in enumerate((5, 9, 13)):
+                variants[f"arc_bow_pulling_{i}"] = settle(bow_drawn(elements, pull))
+        if name in ("bow", "sword"):
+            variants[item + "_dock"] = settle(docked(elements))
+        for key, list_ in variants.items():
+            for p in [v for e in list_ for v in e["from"] + e["to"]]:
+                assert -16 <= p <= 32, (key, p)
+        atlas, baked = detail_models.bake(variants)
+        os.makedirs(os.path.join(WEAPONS_OUT, "textures", "item"), exist_ok=True)
+        atlas.save(os.path.join(WEAPONS_OUT, "textures", "item", item + "_model.png"))
+        texture = f"arcweapons:item/{item}_model"
+        display, bay = weapon_displays(name, elements)
+        for key, list_ in baked.items():
+            write(os.path.join(models_dir, key + ".json"), {"textures": {"atlas": texture, "particle": texture}, "elements": list_, "display": display})
+        write(os.path.join(models_dir, "preview", item + ".json"), {"parent": "arcweapons:item/" + item, "display": {"gui": bay}})
+        base = ref(item)
+        if name == "bow":
+            base = {"type": "minecraft:condition", "property": "minecraft:using_item", "on_false": ref(item),
+                    "on_true": {"type": "minecraft:range_dispatch", "property": "minecraft:use_duration", "scale": 0.05,
+                                "entries": [{"threshold": 0.65, "model": ref("arc_bow_pulling_1")}, {"threshold": 0.9, "model": ref("arc_bow_pulling_2")}],
+                                "fallback": ref("arc_bow_pulling_0")}}
+        if name in ("bow", "sword"):
+            base = {"type": "minecraft:select", "property": "minecraft:display_context",
+                    "cases": [{"when": "none", "model": ref(item + "_dock")}], "fallback": base}
+        write(os.path.join(WEAPONS_OUT, "items", item + ".json"), {"model": weapon_item(name, base)})
+        write(os.path.join(WEAPONS_OUT, "items", item + "_preview.json"), {"oversized_in_gui": True, "model": weapon_item(name, ref("preview/" + item))})
+
+
 def main():
     tex = os.path.join(COMMON, "textures", "item")
     os.makedirs(tex, exist_ok=True)
@@ -252,6 +452,7 @@ def main():
         write(os.path.join(COMMON, "models", "item", n + ".json"), flat(n))
         write(os.path.join(OUT, "items", n + ".json"), {"model": {"type": "minecraft:model", "model": "arcweapons:item/" + n}})
     rifle_model()
+    weapon_assets()
 
 
 if __name__ == "__main__":

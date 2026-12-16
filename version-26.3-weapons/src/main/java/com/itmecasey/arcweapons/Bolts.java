@@ -54,7 +54,7 @@ public final class Bolts {
         bolt.left = chips.range();
         bolt.bounces = chips.ricochets();
         FLYING.add(bolt);
-        Looks.bolt(bolt.level, Looks.muzzle(player, hand, Vec3.ZERO), bolt.pos, end(bolt), chips);
+        Looks.bolt(bolt.level, Looks.muzzle(player, hand, chips.weapon()), bolt.pos, end(bolt), chips);
     }
 
     /** Where the bolt will stop if nothing moves: the wall, the last mob it can pass through, or the end of its range. */
