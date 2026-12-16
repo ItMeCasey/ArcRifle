@@ -1,0 +1,45 @@
+name: Crash report
+description: The game crashed or won't start, and Arc Weapons may be involved.
+title: "[Crash] "
+labels: ["crash"]
+body:
+  - type: input
+    id: crash
+    attributes:
+      label: Crash report link
+      description: Upload the crash report to https://mclo.gs or a GitHub gist and paste the link.
+    validations:
+      required: true
+  - type: textarea
+    id: when
+    attributes:
+      label: When does it crash?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Arc Weapons version
+      description: From the jar's file name or the mod list.
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Minecraft version and loader
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: Where did it happen?
+      options:
+        - Single player
+        - Multiplayer client
+        - Dedicated server
+    validations:
+      required: true
+  - type: textarea
+    id: other
+    attributes:
+      label: Other mods
