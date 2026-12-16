@@ -27,7 +27,11 @@ jobs:
           if [ -z "$BEFORE" ] || echo "$changed" | grep -q '^common/'; then
             picked="$all"
           else
-            picked=$(for m in $all; do echo "$changed" | grep -qE "^($m|version-${m#*-})/" && echo "$m"; done; true)
+            # NeoForge 26.3 has its own sources; every other module shares its version folder
+            picked=$(for m in $all; do
+              case $m in neoforge-26.3) src=version-26.3-weapons;; *) src=version-${m#*-};; esac
+              echo "$changed" | grep -qE "^($m|$src)/" && echo "$m"
+            done; true)
           fi
           echo "modules=$(printf '%s\n' $picked | jq -R . | jq -sc 'map(select(. != ""))')" >> "$GITHUB_OUTPUT"
 
@@ -66,6 +70,14 @@ jobs:
           case $mc in 26.3) driller=2026.12.6;; 1.21.1|1.20.1) driller=2026.12.8;; *) driller=2026.12.7;; esac
           mkdir -p $module/libs
           gh release download v$driller -R ItMeCasey/ArcDriller -p "arcdriller-$loader-mc$mc-$driller.jar" -D $module/libs
+      - name: Build Arc Effects at its pinned commit
+        if: matrix.module == 'neoforge-26.3'
+        run: |
+          # not released yet; the commit is the one recorded in docs/ARC_WEAPONS.md
+          git clone -q https://github.com/ItMeCasey/ArcEffects.git "$RUNNER_TEMP/ArcEffects"
+          git -C "$RUNNER_TEMP/ArcEffects" checkout -q 8f1654c
+          (cd "$RUNNER_TEMP/ArcEffects/neoforge-26.3" && chmod +x gradlew && ./gradlew jar --no-daemon)
+          cp "$RUNNER_TEMP"/ArcEffects/neoforge-26.3/build/libs/arceffects-*.jar neoforge-26.3/libs/
       - name: Build, unit tests and self test
         working-directory: ${{ matrix.module }}
         run: |

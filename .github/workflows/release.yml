@@ -81,6 +81,14 @@ jobs:
         run: |
           mkdir -p ${{ matrix.module }}/libs
           gh release download "v$DRILLER" -R ItMeCasey/ArcDriller -p "arcdriller-$LOADER-mc$MC-$DRILLER.jar" -D ${{ matrix.module }}/libs
+      - name: Build Arc Effects at its pinned commit
+        if: matrix.module == 'neoforge-26.3'
+        run: |
+          # not released yet; the commit is the one recorded in docs/ARC_WEAPONS.md
+          git clone -q https://github.com/ItMeCasey/ArcEffects.git "$RUNNER_TEMP/ArcEffects"
+          git -C "$RUNNER_TEMP/ArcEffects" checkout -q 8f1654c
+          (cd "$RUNNER_TEMP/ArcEffects/neoforge-26.3" && chmod +x gradlew && ./gradlew jar --no-daemon)
+          cp "$RUNNER_TEMP"/ArcEffects/neoforge-26.3/build/libs/arceffects-*.jar neoforge-26.3/libs/
       - name: Build, unit tests and self test
         working-directory: ${{ matrix.module }}
         run: |
@@ -119,7 +127,7 @@ jobs:
         run: |
           previous=$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)
           {
-            echo "A plasma rifle for Arc Driller. Needs Arc Driller and Barely Core."
+            echo "Energy weapons for Arc Driller. Needs Arc Driller and Barely Core; NeoForge 26.3 also needs Arc Effects."
             echo
             echo "Changes:"
             if [ -n "$previous" ]; then git log --no-merges --pretty='format:- %s' "$previous..${GITHUB_SHA}"; else echo "- First release"; fi

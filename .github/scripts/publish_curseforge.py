@@ -72,6 +72,8 @@ def main():
 
     for jar, loader, mc, ids in uploads:
         projects = [{"slug": "arc-driller", "type": "requiredDependency"}, {"slug": "barely-core", "type": "requiredDependency"}]
+        if (loader, mc) == ("neoforge", "26.3"):
+            projects.append({"slug": "arc-effects", "type": "requiredDependency"})
         if loader == "fabric":
             projects.append({"slug": "fabric-api", "type": "requiredDependency"})
         metadata = json.dumps({
