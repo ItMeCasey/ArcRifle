@@ -1,0 +1,40 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:quartz_lens"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:spider_eye"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:gunpowder"
+      },
+      "count": 4
+    }
+  ],
+  "result": {
+    "item": "arcrifle:hostile_lock_upgrade",
+    "count": 1
+  }
+}

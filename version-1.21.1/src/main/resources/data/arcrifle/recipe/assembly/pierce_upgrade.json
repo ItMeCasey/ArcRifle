@@ -1,0 +1,40 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:singularity_lens"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:spyglass"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:amethyst_shard"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcrifle:pierce_upgrade",
+    "count": 1
+  }
+}

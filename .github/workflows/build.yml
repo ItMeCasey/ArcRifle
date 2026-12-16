@@ -44,10 +44,17 @@ jobs:
       IMC_MAVEN_PASSWORD: ${{ secrets.IMC_MAVEN_PASSWORD }}
     steps:
       - uses: actions/checkout@v5
+      - id: java
+        run: |
+          case "${{ matrix.module }}" in
+            *-1.20.1) echo "version=17" ;;
+            *-1.21.1) echo "version=21" ;;
+            *) echo "version=25" ;;
+          esac >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 25
+          java-version: ${{ steps.java.outputs.version }}
       - run: python3 scripts/check_core_usage.py
       - name: Get Arc Driller
         env:
@@ -56,7 +63,7 @@ jobs:
           module=${{ matrix.module }}
           loader=${module%%-*}
           mc=${module#*-}
-          case $mc in 26.3) driller=2026.12.6;; *) driller=2026.12.7;; esac
+          case $mc in 26.3) driller=2026.12.6;; 1.21.1|1.20.1) driller=2026.12.8;; *) driller=2026.12.7;; esac
           mkdir -p $module/libs
           gh release download v$driller -R ItMeCasey/ArcDriller -p "arcdriller-$loader-mc$mc-$driller.jar" -D $module/libs
       - name: Build, unit tests and self test
@@ -65,8 +72,12 @@ jobs:
           chmod +x gradlew
           ./gradlew build --no-daemon
           mkdir -p run; echo "eula=true" > run/eula.txt
-          task=runGameTestServer
-          case "${{ matrix.module }}" in fabric-*) task=runSelfTest;; esac
+          # 1.21.1 and 1.20.1: NeoForge and Fabric have a runSelfTest run, Forge runs the server with -PselfTest
+          case "${{ matrix.module }}" in
+            fabric-*|neoforge-1.21.1) task=runSelfTest;;
+            forge-1.21.1|forge-1.20.1) task="runServer -PselfTest";;
+            *) task=runGameTestServer;;
+          esac
           timeout 480 ./gradlew $task -PdevTools --no-daemon 2>&1 | tee selftest.log || true
           grep -q "SELFTEST DONE failures=0" selftest.log
           ! grep -q "SELFTEST FAIL" selftest.log
