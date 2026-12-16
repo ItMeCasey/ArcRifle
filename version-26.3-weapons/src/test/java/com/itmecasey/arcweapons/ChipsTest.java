@@ -203,6 +203,23 @@ class ChipsTest {
     }
 
     @Test
+    void bowZeroes() {
+        for (double[] target : new double[][] {{0, 0, 6}, {3, -1, 25}, {0, 5, 18}}) {
+            double[] v = WeaponRules.zero(target[0], target[1], target[2], WeaponRules.BOW_SPEED);
+            double x = 0, y = 0, z = 0, vx = v[0], vy = v[1], vz = v[2], closest = 1e9;
+            for (int tick = 0; tick < WeaponRules.ARROW_LIFE; tick++) {
+                for (int part = 0; part <= 200; part++) {
+                    double f = part / 200.0;
+                    closest = Math.min(closest, Math.hypot(Math.hypot(x + vx * f - target[0], y + vy * f - target[1]), z + vz * f - target[2]));
+                }
+                x += vx; y += vy; z += vz;
+                vx *= WeaponRules.ARROW_DRAG; vy = vy * WeaponRules.ARROW_DRAG - WeaponRules.ARROW_GRAVITY; vz *= WeaponRules.ARROW_DRAG;
+            }
+            assertEquals(0.0, closest, 0.05);
+        }
+    }
+
+    @Test
     void colors() {
         assertEquals(0xFFA21F, Chips.bare(Weapon.RIFLE).color());
         assertEquals(0x4FC9F2, new Chips(Weapon.RIFLE, Map.of(), Map.of("color", 0x4FC9F2)).color());

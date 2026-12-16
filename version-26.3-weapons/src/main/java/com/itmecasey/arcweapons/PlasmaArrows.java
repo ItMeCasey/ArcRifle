@@ -64,6 +64,7 @@ public final class PlasmaArrows {
             ArcDrillItem.setEnergy(stack, ArcDrillItem.energy(stack) - cost);
         }
         int count = chips.arrows();
+        Vec3 launch = zeroed(player, chips, chips.arrowSpeed() * power);
         Set<LivingEntity> volley = new HashSet<>();
         for (int i = 0; i < count; i++) {
             Arrow arrow = new Arrow();
@@ -72,8 +73,7 @@ public final class PlasmaArrows {
             arrow.chips = chips;
             arrow.power = power;
             arrow.pos = player.getEyePosition();
-            float yaw = (float) (player.getYRot() + (i - (count - 1) / 2.0) * WeaponRules.FAN_DEGREES);
-            arrow.speed = Vec3.directionFromRotation(player.getXRot(), yaw).scale(chips.arrowSpeed() * power);
+            arrow.speed = launch.yRot((float) -Math.toRadians((i - (count - 1) / 2.0) * WeaponRules.FAN_DEGREES));
             arrow.tail = Looks.muzzle(player, hand, chips.weapon());
             arrow.volley = volley;
             FLYING.add(arrow);
@@ -81,6 +81,25 @@ public final class PlasmaArrows {
         Looks.sound(player.level(), player.position(), "bow_shot", chips, 0.9F + 0.2F * (float) power);
         Hits.fired(player, chips, "", count, chips.damage() * power);
         return true;
+    }
+
+    /** The velocity that lands an arrow on whatever is under the crosshair, or a straight release if that is out of reach. */
+    private static Vec3 zeroed(ServerPlayer player, Chips chips, double speed) {
+        Vec3 eye = player.getEyePosition();
+        Vec3 look = player.getLookAngle();
+        Vec3 far = eye.add(look.scale(128));
+        BlockHitResult wall = player.level().clip(new ClipContext(eye, far, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player));
+        boolean block = wall.getType() != HitResult.Type.MISS;
+        if (block) {
+            far = wall.getLocation();
+        }
+        List<LivingEntity> under = RifleShot.along(player, chips, eye, far);
+        if (under.isEmpty() && !block) {
+            return look.scale(speed);
+        }
+        Vec3 to = (under.isEmpty() ? far : RifleShot.on(under.get(0), eye, far)).subtract(eye);
+        double[] v = WeaponRules.zero(to.x, to.y, to.z, speed);
+        return v == null ? look.scale(speed) : new Vec3(v[0], v[1], v[2]);
     }
 
     public static int inFlight() {

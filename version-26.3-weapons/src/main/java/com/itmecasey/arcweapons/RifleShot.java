@@ -1,6 +1,7 @@
 package com.itmecasey.arcweapons;
 
 import com.itmecasey.arcdriller.item.ArcDrillItem;
+import com.itmecasey.arceffects.api.Anchor;
 import com.itmecasey.arcdriller.item.DrillMining;
 import com.itmecasey.arcweapons.item.ArcRifleItem;
 import java.util.ArrayList;
@@ -57,7 +58,15 @@ public final class RifleShot {
         List<LivingEntity> line = along(player, chips, eye, end);
         List<LivingEntity> struck = line.subList(0, Math.min(line.size(), 1 + chips.pierceTargets()));
         // the line stops at the last mob it passes through, or at the wall
-        Looks.rifleLine(level, player, hand, chips, struck.isEmpty() ? end : struck.get(struck.size() - 1).getBoundingBox().getCenter());
+        if (struck.isEmpty()) {
+            Looks.rifleLine(level, Looks.muzzle(player, hand, Weapon.RIFLE), chips, end);
+        } else {
+            Vec3 first = on(struck.get(0), eye, end);
+            Looks.rifleLine(level, Looks.muzzle(player, hand, Weapon.RIFLE), chips, first);
+            if (struck.size() > 1) {
+                Looks.rifleLine(level, Anchor.at(first), chips, on(struck.get(struck.size() - 1), eye, end));
+            }
+        }
 
         int hits = struck.size();
         for (int passed = 0; passed < struck.size(); passed++) {
@@ -72,6 +81,11 @@ public final class RifleShot {
         Looks.sound(level, player.position(), "rifle_shot", chips, 0.95F + level.getRandom().nextFloat() * 0.1F);
         Hits.fired(player, chips, struck.isEmpty() ? "" : Hits.type(struck.get(0)), hits, chips.damage());
         return hits;
+    }
+
+    /** Where the line from {@code from} to {@code to} meets the mob. */
+    static Vec3 on(LivingEntity mob, Vec3 from, Vec3 to) {
+        return mob.getBoundingBox().inflate(0.2).clip(from, to).orElse(mob.getBoundingBox().getCenter());
     }
 
     /** The valid mobs on the line, nearest first. */

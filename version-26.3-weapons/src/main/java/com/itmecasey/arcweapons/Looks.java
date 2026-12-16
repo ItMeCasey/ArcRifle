@@ -67,13 +67,13 @@ public final class Looks {
         return out;
     }
 
-    static void rifleLine(ServerLevel level, ServerPlayer player, InteractionHand hand, Chips chips, Vec3 end) {
+    static void rifleLine(ServerLevel level, Anchor from, Chips chips, Vec3 end) {
         ArcEffects.Builder line = ArcEffects.preset("rifle");
         if (chips.picked() >= 0) {
             int color = chips.color();
             line.colors(shade(color, 0.7), color, shade(color, 1.75)).secondColor(shade(color, 0.85));
         }
-        line.power((float) chips.power()).from(muzzle(player, hand, Weapon.RIFLE)).to(Anchor.at(end)).life(RIFLE_LIFE).silent().play(level);
+        line.power((float) chips.power()).from(from).to(Anchor.at(end)).life(RIFLE_LIFE).silent().play(level);
     }
 
     /** One jump of chained lightning. The rifle's own jumps keep their cyan until a color is picked. */

@@ -67,7 +67,8 @@ public final class Bolts {
         bolt.dir = look;
         bolt.bounces = chips.ricochets();
         FLYING.add(bolt);
-        Looks.bolt(bolt.level, Looks.muzzle(player, hand, chips.weapon()), bolt.pos, end(bolt), chips);
+        Looks.bolt(bolt.level, Looks.muzzle(player, hand, chips.weapon()), bolt.pos,
+                bolt.aimed == null ? end(bolt) : RifleShot.on(bolt.aimed, bolt.pos, reach), chips);
     }
 
     /** Where the bolt will stop if nothing moves: the wall, the last mob it can pass through, or the end of its range. */
@@ -135,6 +136,10 @@ public final class Bolts {
             Hits.damage(bolt.owner, bolt.chips, mob, bolt.chips.pierceDamage(bolt.passed), 0, true);
             if (++bolt.passed > bolt.chips.pierceTargets()) {
                 return false;
+            }
+            if (bolt.passed == 1) {
+                Vec3 through = RifleShot.on(mob, from, to);
+                Looks.bolt(bolt.level, Anchor.at(through), through, end(bolt), bolt.chips);
             }
         }
         if (blocked) {

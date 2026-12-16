@@ -88,6 +88,30 @@ public final class WeaponRules {
     }
 
     /**
+     * The velocity, no faster than {@code speed}, whose arrow arc passes through the point (x, y, z) from where it starts, taking
+     * the flattest such arc; null if the point is out of reach.
+     */
+    public static double[] zero(double x, double y, double z, double speed) {
+        // after whole ticks the arrow is at v * run - fall; between two ticks it flies straight
+        double run = 0, fall = 0, step = 1, drop = 0;
+        for (int tick = 0; tick < ARROW_LIFE; tick++) {
+            for (int part = 1; part <= 20; part++) {
+                double f = part / 20.0;
+                double s = run + step * f, up = y + fall + drop * f;
+                double vx = x / s, vy = up / s, vz = z / s;
+                if (vx * vx + vy * vy + vz * vz <= speed * speed) {
+                    return new double[] {vx, vy, vz};
+                }
+            }
+            run += step;
+            fall += drop;
+            step *= ARROW_DRAG;
+            drop = drop * ARROW_DRAG + ARROW_GRAVITY;
+        }
+        return null;
+    }
+
+    /**
      * Shots an SMG has earned after its trigger was held for {@code ticks}, not counting the first. The rate starts at one shot
      * every {@link #SMG_INTERVAL} ticks and climbs evenly over {@link #OVERDRIVE_RAMP} ticks to its Overdrive top.
      */
