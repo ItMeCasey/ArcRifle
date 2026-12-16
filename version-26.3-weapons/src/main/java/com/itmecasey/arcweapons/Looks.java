@@ -57,7 +57,7 @@ public final class Looks {
 
     static void rifleLine(ServerLevel level, ServerPlayer player, InteractionHand hand, Chips chips, Vec3 end) {
         ArcEffects.Builder line = ArcEffects.preset("rifle");
-        if (chips.swatch() >= 0) {
+        if (chips.picked() >= 0) {
             int color = chips.color();
             line.colors(shade(color, 0.7), color, shade(color, 1.75)).secondColor(shade(color, 0.85));
         }
@@ -67,7 +67,7 @@ public final class Looks {
     /** One jump of chained lightning. The rifle's own jumps keep their cyan until a color is picked. */
     static void jump(ServerLevel level, Chips chips, Entity from, Entity to, int hop) {
         ArcEffects.Builder jump = ArcEffects.preset("rifle_jump");
-        if (chips.weapon() != Weapon.RIFLE || chips.swatch() >= 0) {
+        if (chips.weapon() != Weapon.RIFLE || chips.picked() >= 0) {
             jump.arcColors(chips.color(), shade(chips.color(), 1.8));
         }
         jump.count(hop).strength((float) Math.pow(0.8, hop)).power((float) chips.power())
@@ -101,19 +101,20 @@ public final class Looks {
 
     /** One frame of the sword's crescent: a curved blade of plasma, its horns trailing behind its middle. */
     static void crescent(ServerLevel level, Chips chips, Vec3 center, Vec3 forward, Vec3 right, double halfWidth) {
-        ArcEffects.Builder wave = ArcEffects.beam("chain", "plasma").color(chips.color()).width(0.9F);
-        int points = 7;
-        // from() puts its anchor first and to() appends, so the first point goes in with from()
-        for (int i = 0; i < points; i++) {
-            double t = i / (points - 1.0) * 2 - 1;
-            Vec3 point = center.add(right.scale(t * halfWidth)).add(forward.scale(-0.9 * t * t));
-            if (i == 0) {
-                wave.from(Anchor.at(point));
-            } else {
-                wave.to(Anchor.at(point));
+        // drawn from its middle out to each horn, so it does not sweep in from one side
+        for (int side = -1; side <= 1; side += 2) {
+            ArcEffects.Builder wave = ArcEffects.beam("chain", "plasma").color(chips.color()).width(0.9F);
+            for (int i = 0; i < 4; i++) {
+                double t = i / 3.0 * side;
+                Vec3 point = center.add(right.scale(t * halfWidth)).add(forward.scale(-0.9 * t * t));
+                if (i == 0) {
+                    wave.from(Anchor.at(point));
+                } else {
+                    wave.to(Anchor.at(point));
+                }
             }
+            wave.life(4).silent().play(level);
         }
-        wave.life(4).silent().play(level);
     }
 
     static void parry(ServerLevel level, Vec3 at, Chips chips) {

@@ -334,9 +334,9 @@ public final class SelfTest {
             var menu = new WeaponSettingsMenu(2, player.getInventory());
             check(key + "_starts_in_its_own_color", item(weapon).chips(held).color() == weapon.defaultColor);
             menu.clickMenuButton(player, WeaponSettingsMenu.button("volume", 40));
-            menu.clickMenuButton(player, WeaponSettingsMenu.button("color", 11));
+            menu.clickMenuButton(player, WeaponSettingsMenu.button("color", 0x4A58E8));
             check(key + "_volume_setting", Math.abs(item(weapon).chips(held).volume() - 0.4F) < 0.01F);
-            check(key + "_color_setting", item(weapon).chips(held).color() == WeaponRules.COLORS[11]);
+            check(key + "_color_setting", item(weapon).chips(held).color() == 0x4A58E8);
             menu.clickMenuButton(player, WeaponSettingsMenu.button("color", WeaponSettingsMenu.OWN_COLOR));
             check(key + "_color_goes_back", item(weapon).chips(held).color() == weapon.defaultColor);
             menu.clickMenuButton(player, WeaponSettingsMenu.button("targeting", 0));

@@ -92,7 +92,7 @@ public final class Blade {
         wave.owner = player;
         wave.level = player.level();
         wave.chips = chips;
-        wave.forward = player.getViewVector(1.0F);
+        wave.forward = player.getLookAngle();
         float yaw = player.getYRot() * ((float) Math.PI / 180.0F);
         wave.right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
         wave.pos = player.getEyePosition().add(0, -0.35, 0);
@@ -135,7 +135,9 @@ public final class Blade {
         wave.pos = next;
         wave.traveled++;
         double half = WeaponRules.WAVE_HALF_WIDTH + WeaponRules.WAVE_WIDEN * wave.traveled;
-        Looks.crescent(wave.level, wave.chips, next, wave.forward, wave.right, half);
+        // it leaves the blade, in the right hand, and comes to the middle over its first blocks
+        double out = Math.max(0, 1 - (wave.traveled - 1) / 3.0);
+        Looks.crescent(wave.level, wave.chips, next.add(wave.right.scale(0.7 * out)), wave.forward, wave.right, half * (1 - 0.6 * out));
         AABB box = new AABB(from, next).inflate(half + 1, WeaponRules.WAVE_HALF_HEIGHT + 2, half + 1);
         for (LivingEntity mob : wave.level.getEntitiesOfClass(LivingEntity.class, box,
                 e -> !wave.hit.contains(e) && Targets.valid(e, wave.owner, wave.chips))) {
@@ -162,7 +164,7 @@ public final class Blade {
         ServerPlayer player = guard.player();
         double reach = guard.chips().parryReach();
         Vec3 eye = player.getEyePosition();
-        Vec3 look = player.getViewVector(1.0F);
+        Vec3 look = player.getLookAngle();
         for (Projectile shot : player.level().getEntitiesOfClass(Projectile.class, player.getBoundingBox().inflate(reach),
                 p -> p.isAlive() && p.getOwner() != player)) {
             Vec3 velocity = shot.getDeltaMovement();

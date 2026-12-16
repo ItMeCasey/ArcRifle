@@ -131,7 +131,7 @@ dependencies {
     }
 }
 dependencies {
-    implementation 'com.itmecasey:barelycore:26.3-neoforge-2026.12.3'
+    implementation 'com.itmecasey:barelycore:26.3-neoforge-2026.12.6'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
     // Arc Effects (required), pinned to the commit recorded in docs/ARC_WEAPONS.md until it is released
     implementation fileTree('libs').matching { include 'arceffects-*.jar' }

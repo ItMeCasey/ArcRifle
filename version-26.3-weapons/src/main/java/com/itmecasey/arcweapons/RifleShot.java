@@ -47,7 +47,7 @@ public final class RifleShot {
     public static int shoot(ServerPlayer player, InteractionHand hand, Chips chips) {
         ServerLevel level = player.level();
         Vec3 eye = player.getEyePosition();
-        Vec3 look = player.getViewVector(1.0F);
+        Vec3 look = player.getLookAngle();
         double range = chips.range();
         BlockHitResult wall = level.clip(new ClipContext(eye, eye.add(look.scale(range)), ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, player));

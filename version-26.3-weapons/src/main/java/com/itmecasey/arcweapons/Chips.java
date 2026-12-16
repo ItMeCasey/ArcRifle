@@ -39,15 +39,15 @@ public record Chips(Weapon weapon, Map<String, Integer> fitted, Map<String, Inte
         return Math.clamp(settings.getOrDefault("volume", 100), 0, 100) / 100.0F;
     }
 
-    /** The swatch picked on the settings page, or -1 for the weapon's own color. */
-    public int swatch() {
+    /** The color picked on the settings page as 0xRRGGBB, or -1 for the weapon's own color. */
+    public int picked() {
         int picked = settings.getOrDefault("color", -1);
-        return picked >= 0 && picked < COLORS.length ? picked : -1;
+        return picked >= 0 && picked <= 0xFFFFFF ? picked : -1;
     }
 
     /** The color of the weapon's effects, as 0xRRGGBB. */
     public int color() {
-        return swatch() < 0 ? weapon.defaultColor : COLORS[swatch()];
+        return picked() < 0 ? weapon.defaultColor : picked();
     }
 
     /** FE the weapon holds. */

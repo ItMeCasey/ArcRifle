@@ -84,10 +84,6 @@ public final class WeaponRules {
     public static final int[] PARRY_TICKS = {0, 6, 9, 12};
     public static final double[] PARRY_REACH = {0, 3.5, 4.0, 5.0};
 
-    /** Effect colors for the sixteen swatches of the color picker, in dye order: the dye colors, brightened enough to glow. */
-    public static final int[] COLORS = {0xF0F6FF, 0xFF8A1E, 0xE55CDA, 0x4FC9F2, 0xFFE03D, 0x9BEB24, 0xFF8FB0, 0x7E8C92,
-            0xC4C4BC, 0x1FD6D6, 0xA53DE0, 0x4A58E8, 0xB06E3C, 0x7FB016, 0xF0332A, 0x5A5A72};
-
     private WeaponRules() {
     }
 

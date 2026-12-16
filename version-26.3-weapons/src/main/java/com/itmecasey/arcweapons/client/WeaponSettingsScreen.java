@@ -5,7 +5,7 @@ import com.itmecasey.arcweapons.Chips;
 import com.itmecasey.arcweapons.menu.WeaponSettingsMenu;
 import com.itmecasey.barelycore.api.client.Canvas;
 import com.itmecasey.barelycore.api.client.screen.CoreContainerScreen;
-import com.itmecasey.barelycore.api.client.widget.ColorPicker;
+import com.itmecasey.barelycore.api.client.widget.ColorWheel;
 import com.itmecasey.barelycore.api.client.widget.TextButton;
 import com.itmecasey.barelycore.api.client.widget.ValueSlider;
 import com.itmecasey.barelycore.api.theme.Theme.Color;
@@ -22,10 +22,12 @@ import net.minecraft.world.item.ItemStack;
  * weapon, and the fitted chips.
  */
 public class WeaponSettingsScreen extends CoreContainerScreen<WeaponSettingsMenu> {
-    private static final int WIDTH = 176;
+    private static final int WIDTH = 262;
     private static final int HEIGHT = 268;
     private static final int LABEL = 8;
     private static final int CONTROL = 64;
+    private static final int WHEEL = 64;
+    private static final int WHEEL_X = 176;
 
     private record Label(String setting, int y) {
     }
@@ -58,12 +60,11 @@ public class WeaponSettingsScreen extends CoreContainerScreen<WeaponSettingsMenu
             return;
         }
         int y = panelTop() + 18;
-        addRenderableWidget(new ColorPicker(panelLeft() + CONTROL, y, () -> now() == null ? -1 : now().swatch(),
-                index -> send("color", index), name("color")));
-        labels.add(new Label("color", y + 2));
-        addRenderableWidget(new TextButton(panelLeft() + LABEL, y + 13, CONTROL - LABEL - 4, name("color.default"),
-                () -> send("color", WeaponSettingsMenu.OWN_COLOR)));
-        y += 29;
+        // the color has a column of its own on the right
+        addRenderableWidget(new ColorWheel(panelLeft() + WHEEL_X, y + 12, WHEEL, () -> now() == null ? 0 : now().color(),
+                rgb -> send("color", rgb), name("color")));
+        addRenderableWidget(new TextButton(panelLeft() + WHEEL_X, y + 16 + ColorWheel.heightFor(WHEEL), ColorWheel.widthFor(WHEEL),
+                name("color.default"), () -> send("color", WeaponSettingsMenu.OWN_COLOR)));
         if (now().fitted().getOrDefault("targeting", 0) > 0) {
             targeting = addRenderableWidget(new TextButton(panelLeft() + CONTROL, y, 104, Component.empty(), () -> send("targeting", 0)));
             labels.add(new Label("targeting", y + 2));
@@ -100,10 +101,35 @@ public class WeaponSettingsScreen extends CoreContainerScreen<WeaponSettingsMenu
         }
     }
 
+    /** The name and level of the fitted chip under the mouse. */
+    @Override
+    protected void drawLabels(Canvas canvas, int mouseX, int mouseY) {
+        super.drawLabels(canvas, mouseX, mouseY);
+        Chips now = now();
+        if (now == null) {
+            return;
+        }
+        int index = 0;
+        for (String augment : now.weapon().slots) {
+            int level = now.fitted().getOrDefault(augment, 0);
+            if (level <= 0) {
+                continue;
+            }
+            int left = panelLeft() + LABEL + index % 9 * 18;
+            int top = panelTop() + 146 + index / 9 * 18;
+            if (mouseX >= left && mouseX < left + 18 && mouseY >= top && mouseY < top + 18) {
+                Component chip = new ItemStack(Augments.chip(augment)).getHoverName();
+                canvas.tooltip(List.of(level > 1 ? chip.copy().append(" " + level) : chip), mouseX, mouseY);
+            }
+            index++;
+        }
+    }
+
     @Override
     protected void drawBackground(Canvas canvas, int mouseX, int mouseY, float partialTick) {
         super.drawBackground(canvas, mouseX, mouseY, partialTick);
         int x = panelLeft() + LABEL;
+        canvas.text(name("color"), panelLeft() + WHEEL_X, panelTop() + 20, canvas.color(Color.TEXT));
         for (Label label : labels) {
             canvas.text(name(label.setting()), x, label.y(), canvas.color(Color.TEXT));
         }

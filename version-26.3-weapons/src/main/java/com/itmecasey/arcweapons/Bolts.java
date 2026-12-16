@@ -30,6 +30,10 @@ public final class Bolts {
         double left;
         int bounces;
         int passed;
+        double traveled;
+        /** The mob that was under the crosshair when the trigger was pulled, and how far off it was. */
+        LivingEntity aimed;
+        double aimedAt;
         final Set<LivingEntity> hit = new HashSet<>();
     }
 
@@ -44,14 +48,23 @@ public final class Bolts {
         bolt.level = player.level();
         bolt.chips = chips;
         bolt.pos = player.getEyePosition();
-        Vec3 look = player.getViewVector(1.0F);
-        if (spread > 0) {
+        Vec3 look = player.getLookAngle();
+        bolt.left = chips.range();
+        Vec3 reach = bolt.pos.add(look.scale(bolt.left));
+        BlockHitResult sight = wall(bolt, bolt.pos, reach);
+        if (sight.getType() != HitResult.Type.MISS) {
+            reach = sight.getLocation();
+        }
+        List<LivingEntity> under = RifleShot.along(player, chips, bolt.pos, reach);
+        if (!under.isEmpty()) {
+            bolt.aimed = under.get(0);
+            bolt.aimedAt = bolt.aimed.getBoundingBox().getCenter().distanceTo(bolt.pos);
+        } else if (spread > 0) {
             var random = player.getRandom();
             double size = Math.tan(Math.toRadians(spread));
             look = look.add(random.triangle(0, size), random.triangle(0, size), random.triangle(0, size)).normalize();
         }
         bolt.dir = look;
-        bolt.left = chips.range();
         bolt.bounces = chips.ricochets();
         FLYING.add(bolt);
         Looks.bolt(bolt.level, Looks.muzzle(player, hand, chips.weapon()), bolt.pos, end(bolt), chips);
@@ -103,7 +116,18 @@ public final class Bolts {
         if (blocked) {
             to = wall.getLocation();
         }
-        for (LivingEntity mob : RifleShot.along(bolt.owner, bolt.chips, from, to)) {
+        List<LivingEntity> line = new ArrayList<>(RifleShot.along(bolt.owner, bolt.chips, from, to));
+        // the mob that was aimed at is hit when the bolt gets to it, even if it has stepped off the line since
+        LivingEntity aimed = bolt.aimed;
+        if (aimed != null && bolt.traveled + length >= bolt.aimedAt) {
+            bolt.aimed = null;
+            if (!line.contains(aimed) && !bolt.hit.contains(aimed) && Targets.valid(aimed, bolt.owner, bolt.chips)
+                    && wall(bolt, from, aimed.getBoundingBox().getCenter()).getType() == HitResult.Type.MISS) {
+                line.add(0, aimed);
+            }
+        }
+        bolt.traveled += length;
+        for (LivingEntity mob : line) {
             if (!bolt.hit.add(mob)) {
                 continue;
             }
@@ -136,6 +160,7 @@ public final class Bolts {
             return false;
         }
         bolt.bounces--;
+        bolt.aimed = null;
         bolt.pos = point;
         bolt.dir = next.getBoundingBox().getCenter().subtract(point).normalize();
         bolt.left = reach + 1;

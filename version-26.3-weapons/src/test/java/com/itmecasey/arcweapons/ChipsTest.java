@@ -205,8 +205,7 @@ class ChipsTest {
     @Test
     void colors() {
         assertEquals(0xFFA21F, Chips.bare(Weapon.RIFLE).color());
-        assertEquals(WeaponRules.COLORS[3], new Chips(Weapon.RIFLE, Map.of(), Map.of("color", 3)).color());
-        assertEquals(0x9B5CFF, new Chips(Weapon.BOW, Map.of(), Map.of("color", 99)).color());
-        assertEquals(16, WeaponRules.COLORS.length);
+        assertEquals(0x4FC9F2, new Chips(Weapon.RIFLE, Map.of(), Map.of("color", 0x4FC9F2)).color());
+        assertEquals(0x9B5CFF, new Chips(Weapon.BOW, Map.of(), Map.of("color", 0x1000000)).color());
     }
 }

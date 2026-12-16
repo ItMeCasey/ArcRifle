@@ -3,7 +3,6 @@ package com.itmecasey.arcweapons.menu;
 import com.itmecasey.arcweapons.Chips;
 import com.itmecasey.arcweapons.Menus;
 import com.itmecasey.arcweapons.ModContent;
-import com.itmecasey.arcweapons.WeaponRules;
 import com.itmecasey.arcweapons.item.ArcWeaponItem;
 import java.util.HashMap;
 import java.util.List;
@@ -22,8 +21,8 @@ public class WeaponSettingsMenu extends AbstractContainerMenu {
     /** The settings, in button order. Targeting cycles through its modes; the rest are set to the value sent. */
     public static final List<String> SETTINGS = List.of("targeting", "volume", "range", "jumps", "pierce", "ricochet", "overdrive", "arrows", "color");
     /** The color value that goes back to the weapon's own color. */
-    public static final int OWN_COLOR = WeaponRules.COLORS.length;
-    private static final int SHIFT = 20;
+    public static final int OWN_COLOR = 1 << 24;
+    private static final int SHIFT = 25;
 
     private final InteractionHand hand;
 
