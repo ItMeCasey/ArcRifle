@@ -11,6 +11,11 @@
       "fabric": [
         "fabric-api"
       ]
+    },
+    "requires_by_build": {
+      "neoforge-26.3": [
+        "arc-effects"
+      ]
     }
   },
   "selftest": {
