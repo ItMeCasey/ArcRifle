@@ -245,8 +245,96 @@ public final class RifleTour {
         });
     }
 
+    /** Puts each weapon into the Assembly Table the way a player does: open the table, pick the weapon up, click the bay. */
+    private static void tablePlan() {
+        int g = ground;
+        then(20, () -> {
+            server("time set noon", "weather clear", "gamemode creative", "kill @e[type=!player]", "clear @p",
+                    "setblock 0 " + g + " 2 arcdriller:assembly_table[facing=north]");
+            stand(0.0F, 45.0F);
+            Minecraft.getInstance().player.getInventory().setSelectedSlot(0);
+        });
+        for (Weapon weapon : Weapon.values()) {
+            then(30, () -> server("clear @p", "item replace entity @p hotbar.0 with " + fitted(weapon)));
+            then(30, () -> {
+                Minecraft minecraft = Minecraft.getInstance();
+                var pos = new net.minecraft.core.BlockPos(0, g, 2);
+                var result = minecraft.gameMode.useItemOn(minecraft.player, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(
+                        net.minecraft.world.phys.Vec3.atCenterOf(pos), net.minecraft.core.Direction.UP, pos, false));
+                LOGGER.info("ARCWEAPONS-TABLE {} open {}", weapon.key(), result);
+            });
+            then(30, () -> {
+                var screen = Minecraft.getInstance().gui.screen();
+                LOGGER.info("ARCWEAPONS-TABLE {} screen {}", weapon.key(), screen);
+                if (screen instanceof com.itmecasey.arcdriller.client.AssemblyTableScreen table) {
+                    table.show(true);
+                }
+            });
+            then(10, () -> drag(weapon));
+            then(20, () -> input(weapon, "after place", -2, null));
+            shot(5, "table_" + weapon.key());
+            then(5, () -> Minecraft.getInstance().player.closeContainer());
+        }
+        then(30, () -> {
+            LOGGER.info("ARCWEAPONS-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
+    /** A left click on the weapon in the hotbar (-1) or on the middle of the bay (0), through the screen's own handlers. */
+    private static void click(Weapon weapon, int where) {
+        var screen = Minecraft.getInstance().gui.screen();
+        if (!(screen instanceof com.itmecasey.arcdriller.client.AssemblyTableScreen table)) {
+            return;
+        }
+        var menu = table.getMenu();
+        var slot = menu.slots.get(menu.slots.size() - 9);
+        double x = table.panelLeft() + (where < 0 ? slot.x + 8 : 88);
+        double y = table.panelTop() + (where < 0 ? slot.y + 8 : 77);
+        var event = new net.minecraft.client.input.MouseButtonEvent(x, y, new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0));
+        LOGGER.info("ARCWEAPONS-TABLE {} at {},{} panel {},{} {}x{} screen {}x{} child {} children {}", weapon.key(), x, y,
+                table.panelLeft(), table.panelTop(), table.panelWidth(), table.panelHeight(), table.width, table.height,
+                table.getChildAt(x, y), table.children());
+        boolean down = table.mouseClicked(event, false);
+        boolean up = table.mouseReleased(event);
+        LOGGER.info("ARCWEAPONS-TABLE {} click {} down={} up={} carried={} bay={}", weapon.key(), where, down, up,
+                menu.getCarried(), menu.slots.get(0).getItem());
+    }
+
+    private static void input(Weapon weapon, String what, int where, net.minecraft.world.inventory.ContainerInput kind) {
+        Minecraft minecraft = Minecraft.getInstance();
+        var menu = minecraft.player.containerMenu;
+        int index = where == -1 ? menu.slots.size() - 9 : 0;
+        String before = "slot=" + menu.slots.get(index).getItem();
+        if (kind != null) {
+            minecraft.gameMode.handleContainerInput(menu.containerId, index, 0, kind, minecraft.player);
+        }
+        LOGGER.info("ARCWEAPONS-TABLE {} {} {} {} carried={} bay={} menu={}", weapon.key(), what, index, before,
+                menu.getCarried(), menu.slots.get(0).getItem(), menu.getClass().getSimpleName());
+    }
+
+    /** Press on the weapon in the hotbar, move to the middle of the bay, let go. */
+    private static void drag(Weapon weapon) {
+        if (!(Minecraft.getInstance().gui.screen() instanceof com.itmecasey.arcdriller.client.AssemblyTableScreen table)) {
+            return;
+        }
+        var menu = table.getMenu();
+        var slot = menu.slots.get(menu.slots.size() - 9);
+        var info = new net.minecraft.client.input.MouseButtonInfo(com.mojang.blaze3d.platform.InputConstants.MOUSE_BUTTON_LEFT, 0);
+        var from = new net.minecraft.client.input.MouseButtonEvent(table.panelLeft() + slot.x + 8, table.panelTop() + slot.y + 8, info);
+        var to = new net.minecraft.client.input.MouseButtonEvent(table.panelLeft() + 88, table.panelTop() + 77, info);
+        table.mouseClicked(from, false);
+        table.mouseDragged(to, to.x() - from.x(), to.y() - from.y());
+        table.mouseReleased(to);
+        LOGGER.info("ARCWEAPONS-TABLE {} after drag carried={} bay={}", weapon.key(), menu.getCarried(), menu.slots.get(0).getItem());
+    }
+
     private static void plan() {
         String viewer = System.getenv("ARCWEAPONS_VIEWER");
+        if ("table".equals(viewer)) {
+            tablePlan();
+            return;
+        }
         if ("weapons".equals(viewer)) {
             weaponsPlan();
             return;

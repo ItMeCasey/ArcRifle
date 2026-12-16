@@ -59,7 +59,7 @@ finally:
     launcher("-Kill")
 text = LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
 for line in text.splitlines():
-    if any(key in line for key in ("ARCWEAPONS-SHOTS done", "ARCWEAPONS-VIEWER-RESULT", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
+    if any(key in line for key in ("ARCWEAPONS-SHOTS done", "ARCWEAPONS-VIEWER-RESULT", "ARCWEAPONS-TABLE", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
         print(line[:220])
 print("frames:", len(list((FOLDER / "run" / "screenshots").glob("arcweapons_*.png"))), "exit", result)
 sys.exit(result)
