@@ -36,6 +36,9 @@ setting = f"ARCWEAPONS_VIEWER={VIEWER}" if VIEWER else "ARCWEAPONS_SHOTS=1"
 # a second argument adds mods to the run, e.g. "ui smwti"
 MODS = sys.argv[2] if len(sys.argv) > 2 else VIEWER
 mods = f" -PdevMods={MODS}" if MODS else ""
+# a Gradle init script for the run, e.g. to try an unreleased Barely Core
+if os.environ.get("ARCWEAPONS_INIT"):
+    mods += f' -I "{os.environ["ARCWEAPONS_INIT"]}"'
 command = f'cd /d "{FOLDER}" && set "{setting}"&& {GRADLE} runClient -PdevTools{mods} --no-daemon'
 if LOG.exists():
     LOG.unlink()

@@ -215,6 +215,30 @@ public final class RifleTour {
             }
         });
         shot(40, "weapon_icons");
+        // each weapon firing, to see that its effect leaves its tip
+        for (Weapon weapon : Weapon.values()) {
+            then(30, () -> server("kill @e[type=!player]", "item replace entity @p weapon.mainhand with " + fitted(weapon)));
+            then(40, () -> onServer(server -> {
+                var player = server.getPlayerList().getPlayers().get(0);
+                ItemStack stack = player.getMainHandItem();
+                var chips = ((com.itmecasey.arcweapons.item.ArcWeaponItem) stack.getItem()).chips(stack);
+                switch (weapon) {
+                    case RIFLE -> RifleShot.shoot(player, InteractionHand.MAIN_HAND, chips);
+                    case PISTOL, SMG -> com.itmecasey.arcweapons.Guns.fire(player, InteractionHand.MAIN_HAND);
+                    case BOW -> com.itmecasey.arcweapons.PlasmaArrows.release(player, InteractionHand.MAIN_HAND, 40);
+                    case SWORD -> com.itmecasey.arcweapons.Blade.wave(player, stack, chips);
+                }
+            }));
+            shot(3, "fire_" + weapon.key() + "_a");
+            shot(2, "fire_" + weapon.key() + "_b");
+        }
+        then(30, () -> {
+            server("item replace entity @p weapon.mainhand with " + fitted(Weapon.PISTOL));
+        });
+        then(10, () -> onServer(server -> com.itmecasey.arcweapons.Menus.SETTINGS.open(server.getPlayerList().getPlayers().get(0),
+                net.minecraft.network.chat.Component.translatable("gui.arcweapons.settings.pistol"), true,
+                (id, inventory, who) -> new com.itmecasey.arcweapons.menu.WeaponSettingsMenu(id, inventory))));
+        shot(60, "settings_wheel");
         then(30, () -> {
             LOGGER.info("ARCWEAPONS-SHOTS done");
             Minecraft.getInstance().stop();

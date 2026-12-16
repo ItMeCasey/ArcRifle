@@ -365,6 +365,8 @@ def weapon_displays(name, elements):
     rifle_grip = [8, 3.5, 16.1]
     first = [-1.0 + 0.3 * (rifle_grip[0] - 8), 5.7 + 0.3 * (rifle_grip[1] - 8), 0.5 + 0.3 * (rifle_grip[2] - 8)]
     third = [0.4 * (rifle_grip[0] - 8), 1 + 0.4 * (rifle_grip[1] - 8), -3 + 0.4 * (rifle_grip[2] - 8)]
+    # the other four sit lower and nearer the screen than the rifle
+    first = [first[0], first[1] - 1.3, first[2] + 1.8]
     if name == "pistol":
         grip = [8, 3.45, 17.5]
         fp, tp = held([0, 0, 0], 0.34, grip, first), held([0, 0, 0], 0.42, grip, third)
@@ -375,11 +377,11 @@ def weapon_displays(name, elements):
         icon, fixed, bay, ground = gui_rotation(-65, 15, 38), gui_rotation(-90, 0, 35), [20, -65, 0], 0.27
     elif name == "bow":
         grip = [8, 4.7, 5.5]
-        fp, tp = held([0, 8, 0], 0.27, grip, [-1.5, 4.0, 1.0]), held([0, 0, 0], 0.36, grip, third)
+        fp, tp = held([15, 8, 0], 0.27, grip, [-1.5, 2.7, 2.8]), held([0, 0, 0], 0.36, grip, third)
         icon, fixed, bay, ground = gui_rotation(-90, 0, -45), gui_rotation(-90, 0, -45), gui_rotation(-72, 12, -90), 0.26
     else:
         grip = [8, -6.5, 8]
-        fp, tp = held([-20, -80, 8], 0.3, grip, [0.5, 2.6, 1.5]), held([-55, 90, 0], 0.42, grip, third)
+        fp, tp = held([-20, -80, 8], 0.3, grip, [0.5, 1.3, 3.3]), held([-55, 90, 0], 0.42, grip, third)
         icon, fixed, bay, ground = gui_rotation(0, 0, -45), gui_rotation(0, 0, -45), gui_rotation(-18, 12, -90), 0.25
     display = {"gui": fitted(elements, icon, 15.5, 15.5), "fixed": fitted(elements, fixed, 15, 15),
                "ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [ground] * 3},

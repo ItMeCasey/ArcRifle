@@ -18,17 +18,29 @@ public final class Looks {
     /** How long a rifle shot shows, in ticks. */
     static final int RIFLE_LIFE = 10;
     /**
-     * Where each weapon's emitter is, from Arc Effects' usual muzzle point: right, up and forward, in blocks. The rifle's was
-     * tuned by screenshot; the others are worked out from it and from each model's emitter and hand transform.
+     * The tip of each weapon as its holder sees it: right, up and forward of the eyes, in blocks. Worked out from the model's
+     * emitter and its first person display transform; change them together.
      */
-    static Vec3 nudge(Weapon weapon) {
+    static Vec3 tip(Weapon weapon) {
         return switch (weapon) {
+            case RIFLE -> new Vec3(0.498, -0.164, 0.951);
+            case PISTOL -> new Vec3(0.498, -0.182, 0.86);
+            case SMG -> new Vec3(0.498, -0.208, 0.94);
+            case BOW -> new Vec3(0.411, -0.283, 0.584);
+            case SWORD -> new Vec3(0.55, -0.3, 0.7);
+        };
+    }
+
+    /** The same point as everybody else sees it. */
+    static Vec3 tipFromOutside(Weapon weapon) {
+        Vec3 usual = new Vec3(0.34, -0.42, 0.75);
+        return usual.add(switch (weapon) {
             case RIFLE -> new Vec3(-0.13, 0.26, 0.0);
             case PISTOL -> new Vec3(-0.13, 0.32, 0.02);
             case SMG -> new Vec3(-0.13, 0.30, 0.10);
             case BOW -> new Vec3(-0.21, 0.21, -0.26);
             case SWORD -> Vec3.ZERO;
-        };
+        });
     }
 
     private Looks() {
@@ -36,7 +48,7 @@ public final class Looks {
 
     /** The front of the weapon in that hand, or the eyes of a player who is not in the world to be followed. */
     static Anchor muzzle(ServerPlayer player, InteractionHand hand, Weapon weapon) {
-        return player.level().getEntity(player.getId()) == player ? Anchor.hand(player, hand, nudge(weapon)) : Anchor.at(player.getEyePosition());
+        return player.level().getEntity(player.getId()) == player ? Anchor.hand(player, hand, tip(weapon), tipFromOutside(weapon)) : Anchor.at(player.getEyePosition());
     }
 
     public static void sound(ServerLevel level, Vec3 at, String name, Chips chips, float pitch) {
