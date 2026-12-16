@@ -1,54 +1,74 @@
-![Arc Rifle](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/banner.png)
+![Arc Weapons](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/banner.png)
 
-**A plasma rifle for Arc Driller. One shot hits the mob in front of you, and with the right chips it keeps going: through the line behind it, then arcing from mob to mob.**
+**Five plasma weapons for Arc Driller: a rifle, a pistol, an SMG, a bow and a sword.**
 
-Build it on the Assembly Table, charge it in the Charging Station and fit it with chips, the same way you do the drill.
+Build them from parts on the Assembly Table, power them, and fit them with upgrade chips the same way you upgrade the drill.
 
-Docs and the numbers: [itmecasey.com/wiki/arcrifle](https://itmecasey.com/wiki/arcrifle/)
+![The weapons](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/h_weapons.png)
 
-## Features
+![Five weapons](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/gallery/weapons.png)
 
-- **The rifle:** right-click fires an amber plasma beam. It runs on FE: charge it in Arc Driller's Charging Station or carry a Battery Pack.
-- **Chips on the Assembly Table:** ten slots around the rifle. Every fitted chip shows on the model, in your hand and in the dock.
-- **Rifle settings** (sneak and use): targeting, volume, and sliders for range, jumps and pierce.
+- **Arc Rifle:** an instant plasma beam. With Pierce it carries on through the line, and with Chain Arc it jumps from mob to mob as lightning.
+- **Arc Pistol:** fast plasma bolts from a magazine. With Ricochet a bolt bounces off a wall toward the next mob.
+- **Arc SMG:** full auto. With Overdrive it fires faster the longer you hold the trigger.
+- **Arc Bow:** draw and release. The plasma arrow lands where you aim and bursts into lightning, without damaging blocks.
+- **Arc Sword:** melee hits chain lightning, and a fully charged swing throws a plasma wave. With Parry it sends projectiles back.
 
-## Chips
+![Features](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/h_features.png)
 
-| Chip | What it does | Highest level |
+- **Zeroed to your crosshair:** beams, bolts and arrows go to whatever you are aiming at.
+- **FE or Energy Cells:** the rifle, bow and sword charge in Arc Driller's Charging Station. The pistol and SMG reload from Energy Cells.
+- **Chips you can see:** every fitted chip adds its own parts to the weapon, in your hand, in the dock and on the table.
+- **Weapon settings** (sneak and use): targeting, volume, sliders for the fitted chips, and a color wheel for the plasma.
+
+![How it works](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/h_how.png)
+
+![Parts](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/gallery/parts.png)
+
+1. Build the parts on Arc Driller's Assembly Table, then the weapon.
+2. Charge it in the Charging Station, or carry Energy Cells for the pistol and SMG.
+3. Build upgrade chips and fit them on the Upgrade tab. A stack of chips in a slot is that chip's level.
+4. Sneak and use the weapon to set it up.
+
+![Fully upgraded](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/gallery/weapons_upgraded.png)
+
+![Chips](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/h_chips.png)
+
+![Upgrade chips](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/gallery/chips.png)
+
+| Chip | What it does | Fits |
 |---|---|---|
-| Chain Arc | Lightning jumps to the next mob, losing damage each jump | 6 jumps, 5 blocks |
-| Pierce | The beam passes through mobs on the line | 6 more mobs |
-| Static Stun | Hit mobs are stopped in place | 3 seconds |
-| Life Draw | Kills give you back part of the mob's health | 30% |
-| Looting | Looting on everything the rifle kills | Looting III |
-| Collector | Drops and experience go straight to you | one level |
-| Targeting | Spare friends, hit only hostiles, or hit everything | one level |
-| Range | Shoots farther | 64 blocks |
-| Capacity | Holds more energy | 50,000,000 FE |
-| Efficiency | Uses less energy | 50% less |
+| Chain Arc | Lightning jumps on to the next mob, weaker each jump | Rifle, Sword |
+| Pierce | Shots pass through mobs on the line | Rifle, Pistol, SMG |
+| Ricochet | Bolts bounce off walls toward another mob | Pistol |
+| Overdrive | Fire rate climbs while the trigger is held | SMG |
+| Multishot | One draw looses several arrows | Bow |
+| Parry | A swing sends incoming projectiles back | Sword |
+| Static Stun | Hit mobs are stopped in place | All |
+| Life Draw | Kills give you back part of the mob's health | All |
+| Looting | Looting on everything the weapon kills | All |
+| Collector | Drops and experience go straight to you | All |
+| Targeting | Spare friends, hit only hostiles, or hit everything | All |
+| Capacity | Holds more energy or rounds | All |
+| Efficiency | Uses less energy, or reloads faster | All |
+| Range | Shots reach farther | Rifle, Pistol, SMG, Bow |
 
-Capacity, Efficiency and Range are the same chips the Arc Drill takes.
+![Compatibility](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/h_compat.png)
 
-## Compatibility
+| Minecraft | NeoForge |
+|---|---|
+| 26.3 | yes |
 
-| Minecraft | NeoForge | Forge | Fabric |
-|---|---|---|---|
-| 26.3 | yes | yes | yes |
-| 26.2 | yes | yes | yes |
-| 26.1.2 | yes | yes | yes |
-| 1.21.1 | yes | yes | yes |
-| 1.20.1 | | yes | yes |
+Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller), Arc Effects and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core).
 
-Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller) and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core). Fabric also needs Fabric API.
+Optional: recipes show in **BEI**, **JEI** and **REI**, and there is an `ArcWeapons` global for **ModJS** scripts. All recipes are datapack JSON.
 
-Optional: the rifle's recipes show in **BEI**, **JEI** and **REI** wherever Arc Driller's do, and there is an `ArcRifle` global for **ModJS** scripts. All recipes are datapack JSON.
-
-## FAQ
+![FAQ](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/h_faq.png)
 
 **Does it hit my pets or villagers?** Fit the Targeting chip. Its default spares pets, villagers, golems, players and anything with a name tag.
 
-**Does it damage blocks?** No. Walls stop the shot.
+**Do the weapons damage blocks?** No.
 
-**Can I turn a chip down without removing it?** Range, jumps and pierce have sliders on the settings page.
+**Can I turn a chip down without removing it?** Yes, on the weapon's settings page.
 
 **Source and issues:** [github.com/ItMeCasey/ArcRifle](https://github.com/ItMeCasey/ArcRifle)

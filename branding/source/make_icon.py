@@ -1,7 +1,7 @@
-"""The logo: the Arc Rifle item as the game shows it, rendered large from its own model and set on the studio's night tile.
+"""The logo: the Arc Rifle as the game shows it, rendered large from its own model and set on the studio's night tile.
 
 Run from the repository root after scripts/make_assets.py: python branding/source/make_icon.py
-Writes branding/icon/rifle.png (the rifle alone), icon_<size>.png and the logo.
+Writes branding/icon/<weapon>.png (each weapon alone), icon_<size>.png and the logo.
 """
 import json
 import math
@@ -10,7 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSETS = ROOT / "common/src/main/resources/assets/arcrifle"
+ASSETS = ROOT / "common/src/main/resources/assets/arcweapons"
 OUT = ROOT / "branding/icon"
 
 # Corners of each face as (top left, top right, bottom left), picking the low (0) or high (1) end of x, y, z.
@@ -126,27 +126,35 @@ def tile(size):
     return edge.resize((size, size), Image.NEAREST)
 
 
+WEAPONS_DIR = ROOT / "version-26.3-weapons/src/main/resources/assets/arcweapons"
+
+
+def weapon(name, size=1024):
+    """One weapon, cropped, from its own model and atlas in the pose of its inventory icon."""
+    global ASSETS
+    ASSETS = ROOT / "common/src/main/resources/assets/arcweapons" if name == "rifle" else WEAPONS_DIR
+    art = render(size, f"models/item/arc_{name}.json", f"textures/item/arc_{name}_model.png")
+    return art.crop(art.getbbox())
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    drill = render(1024)
-    drill = drill.crop(drill.getbbox())
-    square = Image.new("RGBA", (max(drill.size),) * 2)
-    square.paste(drill, ((square.width - drill.width) // 2, (square.height - drill.height) // 2))
-    square.save(OUT / "rifle.png", optimize=True)
+    renders = {name: weapon(name) for name in ("rifle", "pistol", "smg", "bow", "sword")}
+    for name, art in renders.items():
+        square = Image.new("RGBA", (max(art.size),) * 2)
+        square.paste(art, ((square.width - art.width) // 2, (square.height - art.height) // 2))
+        square.save(OUT / f"{name}.png", optimize=True)
+    art = Image.new("RGBA", (1024, 1024))
+    rifle = renders["rifle"].copy()
+    rifle.thumbnail((940, 940), Image.LANCZOS)
+    art.alpha_composite(rifle, ((1024 - rifle.width) // 2, (1024 - rifle.height) // 2))
     icon = tile(1024)
-    art = drill.copy()
-    art.thumbnail((900, 900), Image.LANCZOS)
-    at = ((1024 - art.width) // 2, (1024 - art.height) // 2)
-    mask = Image.new("L", (1024, 1024))
-    mask.paste(art.getchannel("A"), at)
-    # a dark rim so the rifle stands off the tile
-    rim = mask.filter(ImageFilter.MaxFilter(17))
+    rim = art.getchannel("A").filter(ImageFilter.MaxFilter(17))
     icon.paste(Image.new("RGBA", icon.size, (8, 7, 14, 255)), (0, 0), ImageChops.multiply(rim, icon.getchannel("A")))
-    icon.alpha_composite(art, at)
+    icon.alpha_composite(art)
     for size in (32, 64, 128, 256, 512, 1024):
         icon.resize((size, size), Image.LANCZOS).save(OUT / f"icon_{size}.png", optimize=True)
-    for path in (OUT / "arcrifle_logo.png",):
-        icon.resize((512, 512), Image.LANCZOS).save(path, optimize=True)
+    icon.resize((512, 512), Image.LANCZOS).save(OUT / "arcweapons_logo.png", optimize=True)
     print("wrote", OUT)
 
 
