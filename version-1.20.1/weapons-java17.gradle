@@ -1,0 +1,89 @@
+// What the 1.20.1 builds take from the five-weapon 26.3 sources, made for this version in the build folder so that nothing is
+// kept twice and the other versions' folders stay untouched:
+//  - the plain-Java code (chips, numbers, scripting) and its unit tests. It is written for Java 21 (Math.clamp); 1.20.1 runs on
+//    Java 17, so that call is swapped for Arc Driller's helper of the same shape.
+//  - the models, textures, lang and sounds. This version's model format only takes element rotations of 0, 22.5 and 45 degrees,
+//    so any other rotation is taken out of the model, listed in assets/arcweapons/arc_rotations.json and put back on the baked
+//    quads by client/WeaponModel; a face names its rotation by tint index.
+//  - the assembly recipes, rewritten in this version's recipe format.
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+def weapons = file('../version-26.3-weapons/src')
+def java17 = { String line -> line.replaceAll(/Math\.clamp\(/, 'com.itmecasey.arcdriller.Java17.clamp(') }
+
+def shared = layout.buildDirectory.dir('weapons-java17/main')
+def sharedJava = tasks.register('sharedJava', Sync) {
+    from(new File(weapons, 'main/java')) {
+        include 'com/itmecasey/arcweapons/Weapon.java', 'com/itmecasey/arcweapons/Chips.java',
+                'com/itmecasey/arcweapons/WeaponRules.java', 'com/itmecasey/arcweapons/WeaponNames.java',
+                'com/itmecasey/arcweapons/script/*.java'
+        filter(java17)
+    }
+    into shared
+}
+def sharedTests = layout.buildDirectory.dir('weapons-java17/test')
+def sharedTestJava = tasks.register('sharedTestJava', Sync) {
+    from(new File(weapons, 'test/java')) {
+        filter(java17)
+    }
+    into sharedTests
+}
+
+def generated = layout.buildDirectory.dir('weapons-resources')
+def commonAssets = file('../common/src/main/resources')
+def sharedResources = tasks.register('sharedResources') {
+    inputs.dir(new File(weapons, 'main/resources'))
+    inputs.dir(commonAssets)
+    outputs.dir(generated)
+    doLast {
+        File out = generated.get().asFile
+        project.delete(out)
+        out.mkdirs()
+        // the five-weapon folder's lang and sounds replace the rifle-only ones in common
+        Map<String, File> sources = [:]
+        [commonAssets, new File(weapons, 'main/resources')].each { root ->
+            fileTree(root).visit { entry ->
+                if (!entry.directory) sources[entry.relativePath.pathString] = entry.file
+            }
+        }
+        def rotations = []
+        def numbers = { value -> (value as BigDecimal).stripTrailingZeros().toPlainString() }
+        sources.keySet().sort().each { String path ->
+            File from = sources[path]
+            if (path.startsWith('assets/arcweapons/items/')) return
+            File to = new File(out, path.replace('data/arcweapons/recipe/', 'data/arcweapons/recipes/'))
+            to.parentFile.mkdirs()
+            if (path.startsWith('assets/arcweapons/models/') && path.endsWith('.json')) {
+                def model = new JsonSlurper().parse(from, 'UTF-8')
+                model.elements?.each { element ->
+                    def r = element.rotation
+                    if (r != null && !([0, 22.5, -22.5, 45, -45].any { (it as BigDecimal) == (r.angle as BigDecimal) })) {
+                        def entry = [r.axis as String, numbers(r.angle), numbers(r.origin[0]), numbers(r.origin[1]), numbers(r.origin[2])]
+                        int index = rotations.indexOf(entry)
+                        if (index < 0) {
+                            index = rotations.size()
+                            rotations << entry
+                        }
+                        element.remove('rotation')
+                        element.faces.each { side, face -> face.tintindex = 1000 + index }
+                    }
+                }
+                to.setText(JsonOutput.toJson(model), 'UTF-8')
+            } else if (path.startsWith('data/arcweapons/recipe/')) {
+                def recipe = new JsonSlurper().parse(from, 'UTF-8')
+                recipe.ingredients.each { it.ingredient = [item: it.ingredient] }
+                recipe.result = [item: recipe.result.id, count: recipe.result.count]
+                to.setText(JsonOutput.prettyPrint(JsonOutput.toJson(recipe)), 'UTF-8')
+            } else {
+                to.bytes = from.bytes
+            }
+        }
+        new File(out, 'assets/arcweapons/arc_rotations.json').setText(
+                JsonOutput.toJson(rotations.collect { [it[0]] + it.drop(1).collect { n -> new BigDecimal(n as String) } }), 'UTF-8')
+    }
+}
+
+sourceSets.main.java.srcDir sharedJava
+sourceSets.test.java.srcDir sharedTestJava
+sourceSets.main.resources.srcDir sharedResources
