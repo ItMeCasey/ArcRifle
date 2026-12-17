@@ -1,0 +1,34 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcweapons:bow_limb"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:power_pack"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:emitter_head"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcweapons:arc_bow",
+    "count": 1
+  }
+}

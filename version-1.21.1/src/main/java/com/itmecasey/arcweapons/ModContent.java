@@ -1,7 +1,11 @@
 package com.itmecasey.arcweapons;
 
 import com.itmecasey.arcdriller.item.UpgradeChipItem;
+import com.itmecasey.arcweapons.item.ArcBowItem;
+import com.itmecasey.arcweapons.item.ArcGunItem;
 import com.itmecasey.arcweapons.item.ArcRifleItem;
+import com.itmecasey.arcweapons.item.ArcSwordItem;
+import com.itmecasey.arcweapons.item.ArcWeaponItem;
 import com.mojang.serialization.Codec;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -16,46 +20,68 @@ import net.minecraft.world.item.Item;
 public final class ModContent {
     public static final String MODID = "arcweapons";
 
-    /** What the player chose on the rifle's settings page: setting name to value. */
+    /** What the player chose on a weapon's settings page: setting name to value. */
     public static final DataComponentType<Map<String, Integer>> SETTINGS = DataComponentType.<Map<String, Integer>>builder()
             .persistent(Codec.unboundedMap(Codec.STRING, Codec.INT))
             .networkSynchronized(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.VAR_INT)).build();
+    /** Shots left in a pistol's or an SMG's magazine; none while absent. */
+    public static final DataComponentType<Integer> AMMO = DataComponentType.<Integer>builder()
+            .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build();
+    /** Ticks left of the reload a gun is doing; absent while it is not reloading. */
+    public static final DataComponentType<Integer> RELOAD = DataComponentType.<Integer>builder()
+            .persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT).build();
 
     private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
-
     private static final Map<String, SoundEvent> SOUNDS = new LinkedHashMap<>();
 
-    public static final SoundEvent SHOT = sound("rifle_shot");
-    public static final SoundEvent JUMP = sound("chain_jump");
-    public static final SoundEvent EMPTY = sound("rifle_empty");
-    public static final SoundEvent LIFE_DRAW = sound("life_draw");
+    static {
+        WeaponNames.SOUNDS.forEach(name -> SOUNDS.put(name, SoundEvent.createVariableRangeEvent(id(name))));
+    }
 
     public static final ArcRifleItem RIFLE;
+    public static final ArcGunItem PISTOL;
+    public static final ArcGunItem SMG;
+    public static final ArcBowItem BOW;
+    public static final ArcSwordItem SWORD;
+    public static final Item ENERGY_CELL;
 
     static {
-        RIFLE = LoaderHooks.rifleFactory.apply(new Item.Properties().stacksTo(1));
-        ITEMS.put(RifleNames.RIFLE, RIFLE);
-        for (String name : RifleNames.PARTS) {
-            ITEMS.put(name, new Item(new Item.Properties()));
+        RIFLE = new ArcRifleItem(weaponProps(Weapon.RIFLE));
+        PISTOL = LoaderHooks.gunFactory.apply(weaponProps(Weapon.PISTOL), Weapon.PISTOL);
+        SMG = LoaderHooks.gunFactory.apply(weaponProps(Weapon.SMG), Weapon.SMG);
+        BOW = new ArcBowItem(weaponProps(Weapon.BOW));
+        SWORD = new ArcSwordItem(weaponProps(Weapon.SWORD).attributes(ArcSwordItem.attributes()));
+        for (ArcWeaponItem weapon : new ArcWeaponItem[] {RIFLE, PISTOL, SMG, BOW, SWORD}) {
+            ITEMS.put(weapon.weapon().item, weapon);
         }
+        for (String name : WeaponNames.PARTS) {
+            ITEMS.put(name, new Item(itemProps(name)));
+        }
+        ENERGY_CELL = ITEMS.get("energy_cell");
         // a stack of chips is one level a chip
-        RifleNames.OWN.forEach((augment, levels) -> {
+        WeaponNames.OWN.forEach((augment, levels) -> {
             String name = augment + "_upgrade";
-            ITEMS.put(name, new UpgradeChipItem(new Item.Properties().stacksTo(levels), augment));
+            ITEMS.put(name, new UpgradeChipItem(itemProps(name).stacksTo(levels), augment));
         });
     }
 
     private ModContent() {
     }
 
-    private static SoundEvent sound(String name) {
-        SoundEvent event = SoundEvent.createVariableRangeEvent(id(name));
-        SOUNDS.put(name, event);
-        return event;
+    public static SoundEvent sound(String name) {
+        return SOUNDS.get(name);
     }
 
     public static Map<String, SoundEvent> sounds() {
         return SOUNDS;
+    }
+
+    private static Item.Properties weaponProps(Weapon weapon) {
+        return itemProps(weapon.item).stacksTo(1);
+    }
+
+    private static Item.Properties itemProps(String name) {
+        return new Item.Properties();
     }
 
     public static ResourceLocation id(String path) {

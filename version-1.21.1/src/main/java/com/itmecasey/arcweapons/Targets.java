@@ -17,7 +17,7 @@ public final class Targets {
     }
 
     /** True if the rifle may hit this entity. */
-    public static boolean valid(LivingEntity target, ServerPlayer shooter, RifleUpgrades chips) {
+    public static boolean valid(LivingEntity target, ServerPlayer shooter, Chips chips) {
         if (target == shooter || !target.isAlive() || target.isSpectator() || target instanceof ArmorStand || !target.isAttackable()) {
             return false;
         }

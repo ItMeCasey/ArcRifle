@@ -5,8 +5,8 @@ import com.itmecasey.arcweapons.ArcWeapons;
 import com.itmecasey.arcweapons.DevHook;
 import com.itmecasey.arcweapons.LoaderHooks;
 import com.itmecasey.arcweapons.ModContent;
-import com.itmecasey.arcweapons.client.ArcRifleClient;
-import com.itmecasey.arcweapons.item.ArcRifleItem;
+import com.itmecasey.arcweapons.client.ArcWeaponsClient;
+import com.itmecasey.arcweapons.item.ArcWeaponItem;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -25,25 +25,25 @@ import net.minecraftforge.energy.IEnergyStorage;
 // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
 import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraftforge.fml.loading.FMLPaths;
 
 /**
- * Forge entry point. Everything goes through Barely Core in {@link ArcWeapons} except what Core has no counterpart for: the
- * rifle's energy, whose capacity follows its chips, and the baked model hooks.
+ * Forge entry point. Registration, menus, events and the creative tab go through Barely Core in {@link ArcWeapons}; what is left
+ * here has no Core counterpart: the energy of the FE weapons, whose capacity changes with their chips (Core's held storage has a
+ * fixed size), and the client hooks ({@link ForgeArcGunItem} and {@link ForgeClientEvents}).
  */
 @Mod(ModContent.MODID)
-public final class ForgeArcRifle {
-    public ForgeArcRifle() {
-        LoaderHooks.rifleFactory = ForgeArcRifleItem::new;
+public final class ForgeArcWeapons {
+    public ForgeArcWeapons() {
+        LoaderHooks.gunFactory = ForgeArcGunItem::new;
         ArcWeapons.init(FMLPaths.GAMEDIR.get());
         // core-bypass: held energy whose capacity follows the chips; attached the way Forge attaches it
-        MinecraftForge.EVENT_BUS.addGenericListener(ItemStack.class, ForgeArcRifle::attach);
+        MinecraftForge.EVENT_BUS.addGenericListener(ItemStack.class, ForgeArcWeapons::attach);
         if (FMLEnvironment.dist == Dist.CLIENT) {
-            ArcRifleClient.init();
-            var modBus = net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus();
-            modBus.addListener(ForgeClientEvents::pieces);
-            modBus.addListener(ForgeClientEvents::rifle);
+            ArcWeaponsClient.init();
+            ForgeClientEvents.init(FMLJavaModLoadingContext.get().getModEventBus());
         }
         DevHook.install(FMLEnvironment.dist == Dist.CLIENT);
     }
@@ -51,9 +51,9 @@ public final class ForgeArcRifle {
     // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
     private static void attach(AttachCapabilitiesEvent<ItemStack> event) {
         ItemStack stack = event.getObject();
-        if (stack.getItem() instanceof ArcRifleItem) {
+        if (stack.getItem() instanceof ArcWeaponItem weapon && !weapon.weapon().usesCells()) {
             // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
-            LazyOptional<IEnergyStorage> value = LazyOptional.of(() -> energy(stack));
+            LazyOptional<IEnergyStorage> value = LazyOptional.of(() -> energy(stack, weapon));
             event.addCapability(ResourceLocation.fromNamespaceAndPath(ModContent.MODID, "energy"), new ICapabilityProvider() {
                 @Override
                 // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
@@ -66,7 +66,7 @@ public final class ForgeArcRifle {
     }
 
     // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
-    private static IEnergyStorage energy(ItemStack stack) {
+    private static IEnergyStorage energy(ItemStack stack, ArcWeaponItem weapon) {
         // core-bypass: held energy whose capacity follows the chips; BarelyCoreHeld only takes a fixed size
         return new IEnergyStorage() {
             @Override
@@ -91,7 +91,7 @@ public final class ForgeArcRifle {
 
             @Override
             public int getMaxEnergyStored() {
-                return ArcRifleItem.upgrades(stack).capacity();
+                return weapon.chips(stack).capacity();
             }
 
             @Override
