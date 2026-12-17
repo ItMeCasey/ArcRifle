@@ -13,17 +13,8 @@ base {
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
-sourceSets {
-    main {
-        java.srcDir '../common/src/main/java'
-        java.srcDir '../version-1.21.1/src/main/java'
-        resources.srcDir '../version-1.21.1/src/main/resources'
-        resources.srcDir '../common/src/main/resources'
-    }
-    test {
-        java.srcDir '../common/src/test/java'
-    }
-}
+// All five weapons, from the sources and assets the three 1.21.1 builds share.
+apply from: '../version-1.21.1/weapons.gradle'
 
 neoForge {
     version = neo_version
@@ -114,5 +105,4 @@ dependencies {
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 
-tasks.named('processResources') { duplicatesStrategy = DuplicatesStrategy.EXCLUDE }
 tasks.matching { it.name == 'runSelfTest' }.configureEach { doFirst { delete layout.projectDirectory.dir('run/world') } }

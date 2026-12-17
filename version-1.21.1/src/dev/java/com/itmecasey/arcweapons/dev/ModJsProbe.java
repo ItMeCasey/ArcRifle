@@ -1,6 +1,6 @@
 package com.itmecasey.arcweapons.dev;
 
-import com.itmecasey.arcweapons.script.RifleScriptEvents;
+import com.itmecasey.arcweapons.script.WeaponScriptEvents;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.List;
@@ -49,14 +49,14 @@ final class ModJsProbe {
                 }
                 Object first = eval.invoke(cx, scope, "var got = '';"
                         + "ArcWeapons.on('shot', function (e) { got = e.player() + ':' + e.count(); });"
-                        + "ArcWeapons.augments().size() + ':' + ArcWeapons.statsFor({chain_arc: 3}).get('chainHops');", "probe", 1, null);
-                RifleScriptEvents.fire(new RifleScriptEvents.Event("shot", "Steve", "minecraft:overworld", 0, 0, 0, "", 7, 6.0));
+                        + "ArcWeapons.weapons().size() + ':' + ArcWeapons.augments().size() + ':' + ArcWeapons.statsFor({chain_arc: 3}).get('chainHops') + ':' + ArcWeapons.statsFor('pistol', {}).get('magazine');", "probe", 1, null);
+                WeaponScriptEvents.fire(new WeaponScriptEvents.Event("shot", "Steve", "minecraft:overworld", 0, 0, 0, "", 7, 6.0, "rifle"));
                 Object got = eval.invoke(cx, scope, "got", "probe", 1, null);
-                return String.valueOf(first).equals("10:3") && String.valueOf(got).equals("Steve:7") ? ""
+                return String.valueOf(first).equals("5:10:3:12") && String.valueOf(got).equals("Steve:7") ? ""
                         : "unexpected script results " + first + " / " + got;
             } finally {
                 ctxClass.getMethod("exit").invoke(null);
-                RifleScriptEvents.clear("SERVER");
+                WeaponScriptEvents.clear("SERVER");
             }
         } catch (Throwable t) {
             return "probe failed: " + t;

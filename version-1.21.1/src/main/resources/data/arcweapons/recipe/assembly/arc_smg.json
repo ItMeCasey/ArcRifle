@@ -1,0 +1,40 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcweapons:smg_receiver"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:grip_assembly"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:emitter_head"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:copper_coil"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcweapons:arc_smg",
+    "count": 1
+  }
+}
