@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Weapons (Arc Driller addon, was Arc Rifle) has all five weapons on NeoForge 26.3 and the rifle alone on the other 13 builds, all 14 on Arc Effects 2026.12.2 and passing their headless self tests; nothing released.
+Summary: Arc Weapons (Arc Driller addon, was Arc Rifle) has all five weapons on NeoForge 26.3 and the rifle alone on the other 13 builds, all 14 on Barely Core 2026.12.8 and Arc Effects 2026.12.2 and passing their headless self tests; nothing released.
 Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Driller changes

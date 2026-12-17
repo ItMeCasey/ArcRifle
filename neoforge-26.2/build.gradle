@@ -125,7 +125,7 @@ dependencies {
     }
 }
 dependencies {
-    implementation 'com.itmecasey:barelycore:26.2-neoforge-2026.12.3'
+    implementation 'com.itmecasey:barelycore:26.2-neoforge-2026.12.8'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
     implementation fileTree('libs').matching { include 'arceffects-*.jar' }
     // ModJS in the dev runs: -PmodjsJar=<path>
