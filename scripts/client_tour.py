@@ -30,7 +30,8 @@ def launcher(*args):
                    stdout=subprocess.DEVNULL, check=False)
 
 
-# "python client_tour.py jei" (or bei, rei) pictures the recipe viewer pages instead of running the tour
+# "python client_tour.py jei" (or bei, rei) pictures the recipe viewer pages instead of running the tour; "python client_tour.py
+# show" measures the frame rate with fully chipped weapons on item displays and pictures them displayed and dropped
 VIEWER = sys.argv[1] if len(sys.argv) > 1 else ""
 setting = f"ARCWEAPONS_VIEWER={VIEWER}" if VIEWER else "ARCWEAPONS_SHOTS=1"
 # a second argument adds mods to the run, e.g. "ui smwti"
@@ -59,7 +60,7 @@ finally:
     launcher("-Kill")
 text = LOG.read_text(encoding="utf-8", errors="replace") if LOG.exists() else ""
 for line in text.splitlines():
-    if any(key in line for key in ("ARCWEAPONS-SHOTS done", "ARCWEAPONS-VIEWER-RESULT", "ARCWEAPONS-TABLE", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
+    if any(key in line for key in ("ARCWEAPONS-SHOTS done", "ARCWEAPONS-SHOTS bench", "ARCWEAPONS-VIEWER-RESULT", "ARCWEAPONS-TABLE", "could not open", "Missing", "Unable to load", "FAILED", "error:")):
         print(line[:220])
 print("frames:", len(list((FOLDER / "run" / "screenshots").glob("arcweapons_*.png"))), "exit", result)
 sys.exit(result)

@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
+import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
@@ -31,6 +32,9 @@ import org.joml.Vector3f;
  * A weapon's model with its chips on it. This version has no item definition files, so the item's model is wrapped, and for each
  * stack it returns the base model (a drawn bow has its own) joined with the piece of every fitted chip at its level.
  *
+ * <p>Dropped or framed, where the full model is too heavy to draw many times, a weapon is drawn as its flat icon with one sheet
+ * per fitted chip; see {@link #forContext}.
+ *
  * <p>The rifle's parts are ordinary model files: each loader adds {@link #riflePieces()} to the models it bakes and hands them
  * back through {@link #rifle}. The other four weapons' parts turn elements by angles this version's model loader refuses, so
  * they are baked here by {@link WeaponParts}. Each loader wraps the other four with {@link #wrap}.
@@ -53,6 +57,12 @@ public final class WeaponModel implements BakedModel {
             }
         }
         return ids;
+    }
+
+    /** The model to draw in this display context; Forge and NeoForge ask the model itself, Fabric asks from a mixin. */
+    public static BakedModel forContext(BakedModel model, ItemDisplayContext context) {
+        boolean world = context == ItemDisplayContext.GROUND || context == ItemDisplayContext.FIXED;
+        return world && model instanceof Joined joined && joined.flat != null ? joined.flat : model;
     }
 
     static String base(Weapon weapon, boolean preview) {
@@ -80,6 +90,7 @@ public final class WeaponModel implements BakedModel {
     private final BakedModel base;
     private final Function<String, BakedModel> source;
     private final Map<String, BakedModel> cache = new HashMap<>();
+    private final WeaponParts icons = new WeaponParts();
     private final ItemOverrides overrides = new ItemOverrides() {
         @Nullable
         @Override
@@ -130,8 +141,20 @@ public final class WeaponModel implements BakedModel {
                     }
                 };
             }
-            return new Joined(parts, transforms);
+            return new Joined(parts, transforms, preview ? null : flat(fitted));
         });
+    }
+
+    private Joined flat(Map<String, Integer> fitted) {
+        List<BakedModel> sheets = new ArrayList<>();
+        sheets.add(icons.get("item/icon/" + weapon.item));
+        for (String name : weapon.slots) {
+            int tier = tier(fitted, name);
+            if (tier > 0) {
+                sheets.add(icons.get("item/icon/" + weapon.item + "/" + name + "_" + tier));
+            }
+        }
+        return new Joined(sheets, sheets.get(0).getTransforms(), null);
     }
 
     private static int tier(Map<String, Integer> fitted, String chip) {
@@ -142,10 +165,23 @@ public final class WeaponModel implements BakedModel {
     private static final class Joined implements BakedModel {
         private final List<BakedModel> parts;
         private final ItemTransforms transforms;
+        final Joined flat;
 
-        Joined(List<BakedModel> parts, ItemTransforms transforms) {
+        Joined(List<BakedModel> parts, ItemTransforms transforms, @Nullable Joined flat) {
             this.parts = parts;
             this.transforms = transforms;
+            this.flat = flat;
+        }
+
+        /**
+         * Forge and NeoForge ask the model for its transform and draw what comes back. Declared without @Override: the method
+         * does not exist on Fabric.
+         */
+        // core-bypass: the loaders' per-context baked model hook; Core has no model hook
+        public BakedModel applyTransform(ItemDisplayContext context, PoseStack pose, boolean leftHand) {
+            BakedModel drawn = forContext(this, context);
+            drawn.getTransforms().getTransform(context).apply(leftHand, pose);
+            return drawn;
         }
 
         @Override

@@ -2,6 +2,9 @@
 the rifle from rifle_models.py, and the pistol, SMG, bow and sword, which only NeoForge 26.3 has, from weapon_models.py.
 Run from the repo root: python scripts/make_assets.py
 
+Item definitions, weapon models and their textures are written into the NeoForge 26.3 folder and copied from there to the 26.2 and
+26.1.2 folders; the 1.21.1 and 1.20.1 builds read the 26.3 folder when they are built.
+
 Chips are drawn on the plate of Arc Driller's own chip texture (given as --driller-assets, defaults to the sibling repo),
 so they sit with the drill's chips in the Assembly Table. The art is a first pass made with this script, in amber and magenta
 to match the helix beam.
@@ -9,6 +12,7 @@ to match the helix beam.
 import json
 import math
 import os
+import shutil
 import sys
 from PIL import Image
 
@@ -23,6 +27,7 @@ DRILLER = os.path.join(os.path.dirname(ROOT), "ArcDriller", "common", "src", "ma
 OUT = os.path.join(ROOT, "version-26.3-weapons", "src", "main", "resources", "assets", "arcweapons")
 COMMON = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcweapons")
 WEAPONS_OUT = os.path.join(ROOT, "version-26.3-weapons", "src", "main", "resources", "assets", "arcweapons")
+COPIES = [os.path.join(ROOT, f"version-{v}-weapons", "src", "main", "resources", "assets", "arcweapons") for v in ("26.2", "26.1.2")]
 
 PAL = {
     "A": (255, 176, 0, 255),    # amber
@@ -199,10 +204,118 @@ def write(path, data):
     json.dump(data, open(path, "w"), indent=2)
 
 
+# ---- the flat picture a weapon is drawn as when dropped or framed, where the full model is too heavy to draw many times
+
+# each face as origin, across and down, in fractions of the box
+FACE_QUADS = {
+    "north": ((1, 1, 0), (-1, 0, 0), (0, -1, 0)), "south": ((0, 1, 1), (1, 0, 0), (0, -1, 0)),
+    "west": ((0, 1, 0), (0, 0, 1), (0, -1, 0)), "east": ((1, 1, 1), (0, 0, -1), (0, -1, 0)),
+    "up": ((0, 1, 0), (1, 0, 0), (0, 0, 1)), "down": ((0, 0, 1), (1, 0, 0), (0, 0, -1)),
+}
+
+
+def picture(atlas, elements, view, behind=(), size=128, over=3):
+    """Renders baked elements the way the inventory shows them (orthographic, through a gui display transform). Elements in
+    `behind` hide what is behind them but are not drawn, which leaves a chip's parts alone as a layer over the weapon."""
+    big = size * over
+    image = Image.new("RGBA", (big, big))
+    pixels, texels = image.load(), atlas.load()
+    depth = [-1e9] * (big * big)
+    m = matrix(view["rotation"])
+    scale, shift = view["scale"][0], view["translation"]
+    solid = [(e, False) for e in behind] + [(e, True) for e in elements]
+    for e, drawn in solid:
+        turn = e.get("rotation")
+        spin = None
+        if turn:
+            angles = [0, 0, 0]
+            angles["xyz".index(turn["axis"])] = turn["angle"]
+            spin = matrix(angles)
+
+        def place(f):
+            p = [e["from"][i] + f[i] * (e["to"][i] - e["from"][i]) for i in range(3)]
+            if spin:
+                rel = apply(spin, [p[i] - turn["origin"][i] for i in range(3)])
+                p = [rel[i] + turn["origin"][i] for i in range(3)]
+            v = apply(m, [c - 8 for c in p])
+            x, y, z = (v[i] * scale + shift[i] for i in range(3))
+            return ((x + 8) * big / 16, (8 - y) * big / 16, z)
+
+        for name, face in e["faces"].items():
+            o, du, dv = FACE_QUADS[name]
+            a = place(o)
+            b = place([o[i] + du[i] for i in range(3)])
+            c = place([o[i] + dv[i] for i in range(3)])
+            ux, uy, uz = (b[i] - a[i] for i in range(3))
+            vx, vy, vz = (c[i] - a[i] for i in range(3))
+            det = ux * vy - uy * vx
+            if abs(det) < 1e-9:
+                continue
+            nx, ny, nz = uy * vz - uz * vy, uz * vx - ux * vz, det
+            length = math.sqrt(nx * nx + ny * ny + nz * nz * (big / 16) ** 2)
+            light = 1.0 if e.get("light_emission") else 0.6 + 0.4 * abs(nz * big / 16) / length
+            u0, v0, u1, v1 = (t * atlas.width / 16 for t in face["uv"])
+            xs = (a[0], b[0], c[0], b[0] + vx)
+            ys = (a[1], b[1], c[1], b[1] + vy)
+            for py in range(max(0, int(min(ys))), min(big, int(max(ys)) + 1)):
+                for px in range(max(0, int(min(xs))), min(big, int(max(xs)) + 1)):
+                    rx, ry = px + 0.5 - a[0], py + 0.5 - a[1]
+                    u = (rx * vy - ry * vx) / det
+                    v = (ux * ry - uy * rx) / det
+                    if not (0 <= u <= 1 and 0 <= v <= 1):
+                        continue
+                    z = a[2] + u * uz + v * vz
+                    if z <= depth[py * big + px]:
+                        continue
+                    r, g, blue, alpha = texels[min(int(u0 + u * (u1 - u0)), int(u1) - 1), min(int(v0 + v * (v1 - v0)), int(v1) - 1)]
+                    if alpha < 128:
+                        continue
+                    depth[py * big + px] = z
+                    pixels[px, py] = (int(r * light), int(g * light), int(blue * light), 255) if drawn else (0, 0, 0, 0)
+    small = image.resize((size, size), Image.BOX)
+    small.putalpha(small.getchannel("A").point(lambda x: 255 if x >= 110 else 0))
+    return small
+
+
+def icons(item, atlas, base, baked_parts, slots, view):
+    """Writes the flat icon of one weapon: the weapon itself and one transparent sheet per chip level, all in one view. Later
+    chips' sheets are a little thicker, so they sit on top from either side. `baked_parts` is keyed by `<chip>_<level>`."""
+    sheets = [(item, base, (), 0)]
+    for index, (chip_name, levels) in enumerate(slots):
+        for t in range(1, levels + 1):
+            sheets.append((f"{item}/{chip_name}_{t}", baked_parts[f"{chip_name}_{t}"], base, index + 1))
+    for key, elements, behind, layer in sheets:
+        path = os.path.join(WEAPONS_OUT, "textures", "item", "icon", *key.split("/")) + ".png"
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        picture(atlas, elements, view, behind).save(path)
+        d = round(0.02 * (layer + 1), 2)
+        face = {"uv": [0, 0, 16, 16], "texture": "#icon"}
+        write(os.path.join(WEAPONS_OUT, "models", "item", "icon", key + ".json"), {
+            "textures": {"icon": f"arcweapons:item/icon/{key}", "particle": f"arcweapons:item/icon/{key}"},
+            "elements": [{"from": [0, 0, round(8 - d, 2)], "to": [16, 16, round(8 + d, 2)], "faces": {"south": face, "north": face}}],
+            "display": {"ground": {"rotation": [0, 0, 0], "translation": [0, 2, 0], "scale": [0.5] * 3},
+                        "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1] * 3}}})
+
+
+def flat_in_the_world(item, slots, full):
+    """The item's model: its flat icon when dropped or framed, `full` everywhere else (hands, inventory, the Charging Station)."""
+    def ref(path):
+        return {"type": "minecraft:model", "model": "arcweapons:item/icon/" + path}
+
+    parts = [ref(item)]
+    for index, (chip_name, levels) in enumerate(slots):
+        parts.append({"type": "minecraft:range_dispatch", "property": "minecraft:custom_model_data", "index": index,
+                      "entries": [{"threshold": t, "model": ref(f"{item}/{chip_name}_{t}")} for t in range(1, levels + 1)],
+                      "fallback": {"type": "minecraft:empty"}})
+    return {"type": "minecraft:select", "property": "minecraft:display_context",
+            "cases": [{"when": ["ground", "fixed"], "model": {"type": "minecraft:composite", "models": parts}}], "fallback": full}
+
+
 def rifle_model():
     """The rifle and every chip's parts, painted into one atlas, with the item definitions that switch the parts on."""
     pieces = rifle_models.augments()
-    atlas, models = detail_models.bake({"rifle": rifle_models.rifle(), **pieces})
+    body = rifle_models.rifle()
+    atlas, models = detail_models.bake({"rifle": body, **pieces})
     tex = os.path.join(COMMON, "textures", "item")
     os.makedirs(tex, exist_ok=True)
     atlas.save(os.path.join(tex, "arc_rifle_model.png"))
@@ -234,7 +347,11 @@ def rifle_model():
     for name, tiers in rifle_models.AUGMENT_TIERS.items():
         for t in range(1, tiers + 1):
             piece(f"augment/{name}_{t}", models[f"{name}_{t}"])
-    write(os.path.join(OUT, "items", "arc_rifle.json"), {"model": layers("")})
+    slots = list(rifle_models.AUGMENT_TIERS.items())
+    # framed wide enough for the biggest chip parts, so every sheet shares one frame
+    most = [e for name, tiers in slots for e in pieces[f"{name}_{tiers}"]]
+    icons("arc_rifle", atlas, models["rifle"], models, slots, fitted(body + most, icon["rotation"], 15.5, 15.5))
+    write(os.path.join(OUT, "items", "arc_rifle.json"), {"model": flat_in_the_world("arc_rifle", slots, layers(""))})
     write(os.path.join(OUT, "items", "arc_rifle_preview.json"), {"oversized_in_gui": True, "model": layers("preview/")})
     return models
 
@@ -459,8 +576,12 @@ def weapon_assets():
         if dockable:
             base = {"type": "minecraft:select", "property": "minecraft:display_context",
                     "cases": [{"when": "none", "model": ref(item + "_dock")}], "fallback": base}
-        write(os.path.join(WEAPONS_OUT, "items", item + ".json"),
-              {"model": weapon_item(name, base, lambda key: posed(f"augment/{item}/{key}", f"augment/{item}_dock/{key}"))})
+        slots = [(chip_name, MAX_LEVEL[chip_name]) for chip_name in WEAPON_SLOTS[name]]
+        most = [e for chip_name, levels in slots for e in parts[f"{chip_name}_{levels}"]]
+        icons(item, atlas, baked[item], {key: baked[f"augment/{item}/{key}"] for key in parts}, slots,
+              fitted(elements + most, display["gui"]["rotation"], 15.5, 15.5))
+        full = weapon_item(name, base, lambda key: posed(f"augment/{item}/{key}", f"augment/{item}_dock/{key}"))
+        write(os.path.join(WEAPONS_OUT, "items", item + ".json"), {"model": flat_in_the_world(item, slots, full)})
         write(os.path.join(WEAPONS_OUT, "items", item + "_preview.json"),
               {"oversized_in_gui": True, "model": weapon_item(name, ref("preview/" + item), lambda key: ref(f"preview/augment/{item}/{key}"))})
 
@@ -483,8 +604,14 @@ def main():
     for n in items:
         write(os.path.join(COMMON, "models", "item", n + ".json"), flat(n))
         write(os.path.join(OUT, "items", n + ".json"), {"model": {"type": "minecraft:model", "model": "arcweapons:item/" + n}})
+    shutil.rmtree(os.path.join(WEAPONS_OUT, "models", "item", "icon"), ignore_errors=True)
+    shutil.rmtree(os.path.join(WEAPONS_OUT, "textures", "item", "icon"), ignore_errors=True)
     rifle_model()
     weapon_assets()
+    for copy in COPIES:
+        for folder in ("items", "models", "textures"):
+            shutil.rmtree(os.path.join(copy, folder), ignore_errors=True)
+            shutil.copytree(os.path.join(WEAPONS_OUT, folder), os.path.join(copy, folder))
 
 
 if __name__ == "__main__":
