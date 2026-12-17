@@ -260,7 +260,10 @@ public final class SelfTest {
         player.getInventory().clearContent();
     }
 
-    /** With every chip fitted at its top level the stack carries each level in slot order, and the item model has parts for every level of every slot. */
+    /**
+     * With every chip fitted at its top level the stack carries each level in slot order, and the item model has parts for every
+     * level of every slot: in 3D, in the Assembly Table's preview, and as sheets of the flat icon it is dropped or framed as.
+     */
     private static boolean everyChipShows(ServerLevel level, Weapon weapon) {
         Map<String, Integer> all = new java.util.HashMap<>();
         weapon.slots.forEach(name -> all.put(name, WeaponNames.maxLevel(name)));
@@ -270,32 +273,42 @@ public final class SelfTest {
         if (numbers == null || !numbers.floats().equals(weapon.slots.stream().map(name -> (float) all.get(name)).toList())) {
             return false;
         }
-        String assets = "/assets/arcweapons/";
-        for (String suffix : List.of("", "_preview")) {
-            try (var in = SelfTest.class.getResourceAsStream(assets + "items/" + weapon.item + suffix + ".json")) {
-                if (in == null) {
+        var held = definition(weapon.item);
+        var preview = definition(weapon.item + "_preview");
+        if (held == null || preview == null || !"minecraft:display_context".equals(held.get("property").getAsString())) {
+            return false;
+        }
+        var world = held.getAsJsonArray("cases").get(0).getAsJsonObject();
+        return world.get("when").toString().equals("[\"ground\",\"fixed\"]")
+                && hasEveryPart(weapon, held.getAsJsonObject("fallback"), "augment/" + weapon.item + "/")
+                && hasEveryPart(weapon, preview, "preview/augment/" + weapon.item + "/")
+                && hasEveryPart(weapon, world.getAsJsonObject("model"), "icon/" + weapon.item + "/");
+    }
+
+    private static com.google.gson.JsonObject definition(String name) {
+        try (var in = SelfTest.class.getResourceAsStream("/assets/arcweapons/items/" + name + ".json")) {
+            return in == null ? null : com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
+                    .getAsJsonObject().getAsJsonObject("model");
+        } catch (java.io.IOException e) {
+            return null;
+        }
+    }
+
+    private static boolean hasEveryPart(Weapon weapon, com.google.gson.JsonObject composite, String folder) {
+        var models = composite.getAsJsonArray("models");
+        for (int i = 0; i < weapon.slots.size(); i++) {
+            String name = weapon.slots.get(i);
+            var dispatch = models.get(i + 1).getAsJsonObject();
+            var entries = dispatch.getAsJsonArray("entries");
+            if (dispatch.get("index").getAsInt() != i || entries.size() != WeaponNames.maxLevel(name)) {
+                return false;
+            }
+            for (int t = 1; t <= entries.size(); t++) {
+                String model = entries.get(t - 1).getAsJsonObject().get("model").toString();
+                String path = folder + name + "_" + t;
+                if (!model.contains("\"arcweapons:item/" + path + "\"") || SelfTest.class.getResource("/assets/arcweapons/models/item/" + path + ".json") == null) {
                     return false;
                 }
-                var models = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8))
-                        .getAsJsonObject().getAsJsonObject("model").getAsJsonArray("models");
-                for (int i = 0; i < weapon.slots.size(); i++) {
-                    String name = weapon.slots.get(i);
-                    var dispatch = models.get(i + 1).getAsJsonObject();
-                    var entries = dispatch.getAsJsonArray("entries");
-                    if (dispatch.get("index").getAsInt() != i || entries.size() != WeaponNames.maxLevel(name)) {
-                        return false;
-                    }
-                    for (int t = 1; t <= entries.size(); t++) {
-                        String model = entries.get(t - 1).getAsJsonObject().get("model").toString();
-                        String folder = suffix.isEmpty() ? "augment/" : "preview/augment/";
-                        String path = folder + weapon.item + "/" + name + "_" + t;
-                        if (!model.contains("\"arcweapons:item/" + path + "\"") || SelfTest.class.getResource(assets + "models/item/" + path + ".json") == null) {
-                            return false;
-                        }
-                    }
-                }
-            } catch (java.io.IOException e) {
-                return false;
             }
         }
         return true;

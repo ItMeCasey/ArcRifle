@@ -1,363 +1,736 @@
 {
   "model": {
-    "type": "minecraft:composite",
-    "models": [
+    "type": "minecraft:select",
+    "property": "minecraft:display_context",
+    "cases": [
       {
-        "type": "minecraft:model",
-        "model": "arcweapons:item/arc_pistol"
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 0,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/capacity_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/capacity_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/capacity_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/capacity_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/capacity_5"
-            }
-          }
+        "when": [
+          "ground",
+          "fixed"
         ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 1,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
+        "model": {
+          "type": "minecraft:composite",
+          "models": [
+            {
               "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/efficiency_1"
+              "model": "arcweapons:item/icon/arc_pistol"
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 0,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/capacity_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/capacity_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/capacity_3"
+                  }
+                },
+                {
+                  "threshold": 4,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/capacity_4"
+                  }
+                },
+                {
+                  "threshold": 5,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/capacity_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 1,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/efficiency_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/efficiency_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/efficiency_3"
+                  }
+                },
+                {
+                  "threshold": 4,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/efficiency_4"
+                  }
+                },
+                {
+                  "threshold": 5,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/efficiency_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 2,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/range_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/range_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/range_3"
+                  }
+                },
+                {
+                  "threshold": 4,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/range_4"
+                  }
+                },
+                {
+                  "threshold": 5,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/range_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 3,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/targeting_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 4,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/ricochet_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/ricochet_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/ricochet_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 5,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/pierce_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/pierce_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/pierce_3"
+                  }
+                },
+                {
+                  "threshold": 4,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/pierce_4"
+                  }
+                },
+                {
+                  "threshold": 5,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/pierce_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 6,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/static_stun_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/static_stun_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/static_stun_3"
+                  }
+                },
+                {
+                  "threshold": 4,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/static_stun_4"
+                  }
+                },
+                {
+                  "threshold": 5,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/static_stun_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 7,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/looting_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/looting_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/looting_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 8,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/collector_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
+            },
+            {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:custom_model_data",
+              "index": 9,
+              "entries": [
+                {
+                  "threshold": 1,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/life_draw_1"
+                  }
+                },
+                {
+                  "threshold": 2,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/life_draw_2"
+                  }
+                },
+                {
+                  "threshold": 3,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/icon/arc_pistol/life_draw_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:empty"
+              }
             }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/efficiency_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/efficiency_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/efficiency_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/efficiency_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 2,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/range_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/range_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/range_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/range_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/range_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 3,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/targeting_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 4,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/ricochet_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/ricochet_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/ricochet_3"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 5,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/pierce_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/pierce_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/pierce_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/pierce_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/pierce_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 6,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/static_stun_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/static_stun_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/static_stun_3"
-            }
-          },
-          {
-            "threshold": 4,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/static_stun_4"
-            }
-          },
-          {
-            "threshold": 5,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/static_stun_5"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 7,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/looting_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/looting_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/looting_3"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 8,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/collector_1"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
-        }
-      },
-      {
-        "type": "minecraft:range_dispatch",
-        "property": "minecraft:custom_model_data",
-        "index": 9,
-        "entries": [
-          {
-            "threshold": 1,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/life_draw_1"
-            }
-          },
-          {
-            "threshold": 2,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/life_draw_2"
-            }
-          },
-          {
-            "threshold": 3,
-            "model": {
-              "type": "minecraft:model",
-              "model": "arcweapons:item/augment/arc_pistol/life_draw_3"
-            }
-          }
-        ],
-        "fallback": {
-          "type": "minecraft:empty"
+          ]
         }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "arcweapons:item/arc_pistol"
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 0,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/capacity_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/capacity_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/capacity_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/capacity_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/capacity_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 1,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/efficiency_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/efficiency_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/efficiency_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/efficiency_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/efficiency_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 2,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/range_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/range_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/range_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/range_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/range_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 3,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/targeting_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 4,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/ricochet_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/ricochet_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/ricochet_3"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 5,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/pierce_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/pierce_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/pierce_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/pierce_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/pierce_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 6,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/static_stun_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/static_stun_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/static_stun_3"
+              }
+            },
+            {
+              "threshold": 4,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/static_stun_4"
+              }
+            },
+            {
+              "threshold": 5,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/static_stun_5"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 7,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/looting_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/looting_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/looting_3"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 8,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/collector_1"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        },
+        {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:custom_model_data",
+          "index": 9,
+          "entries": [
+            {
+              "threshold": 1,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/life_draw_1"
+              }
+            },
+            {
+              "threshold": 2,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/life_draw_2"
+              }
+            },
+            {
+              "threshold": 3,
+              "model": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_pistol/life_draw_3"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:empty"
+          }
+        }
+      ]
+    }
   }
 }

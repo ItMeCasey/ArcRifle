@@ -35,7 +35,8 @@ import org.jetbrains.annotations.Nullable;
  * A weapon's model with its chips on it. This version has no item definition files, so the item's model is wrapped: for each
  * stack it returns the base model (for the bow, the one for how far it is drawn) joined with the piece of every fitted chip at
  * its level, and for the Charging Station's cradle the bow and the sword switch to the copies that lie along it. Each loader
- * adds {@link #pieces()} to the models it bakes and wraps every weapon's model with {@link #wrap}.
+ * adds {@link #pieces()} to the models it bakes and wraps every weapon's model with {@link #wrap}. Dropped or framed, where the
+ * full model is too heavy to draw many times, a weapon is drawn as its flat icon with one sheet per fitted chip.
  */
 public final class WeaponModel implements BakedModel {
     /** Tint indexes from here up name a rotation in {@code arc_rotations.json}; written by the build. */
@@ -47,6 +48,7 @@ public final class WeaponModel implements BakedModel {
         List<ResourceLocation> ids = new ArrayList<>();
         for (Weapon weapon : Weapon.values()) {
             ids.add(ModContent.id("item/preview/" + weapon.item));
+            ids.add(ModContent.id("item/icon/" + weapon.item));
             if (weapon == Weapon.BOW) {
                 for (int stage = 0; stage < 3; stage++) {
                     ids.add(pulling(stage));
@@ -59,6 +61,7 @@ public final class WeaponModel implements BakedModel {
                 for (int tier = 1; tier <= WeaponNames.maxLevel(chip); tier++) {
                     ids.add(piece(weapon, chip, tier, ""));
                     ids.add(piece(weapon, chip, tier, "preview"));
+                    ids.add(sheet(weapon, chip, tier));
                     if (docks(weapon)) {
                         ids.add(piece(weapon, chip, tier, "dock"));
                     }
@@ -83,6 +86,11 @@ public final class WeaponModel implements BakedModel {
         return ModContent.id("item/" + (kind.equals("preview") ? "preview/" : "") + "augment/" + folder + chip + "_" + tier);
     }
 
+    /** A chip's sheet of the flat icon. */
+    private static ResourceLocation sheet(Weapon weapon, String chip, int tier) {
+        return ModContent.id("item/icon/" + weapon.item + "/" + chip + "_" + tier);
+    }
+
     /** The weapon whose item model has this path, or null. */
     public static Weapon byItem(String path) {
         for (Weapon weapon : Weapon.values()) {
@@ -100,7 +108,14 @@ public final class WeaponModel implements BakedModel {
 
     /** The model to draw in this display context; Forge asks the model itself, Fabric asks from a mixin. */
     public static BakedModel forContext(BakedModel model, ItemDisplayContext context) {
-        return context == ItemDisplayContext.NONE && model instanceof Joined joined && joined.dock != null ? joined.dock : model;
+        if (!(model instanceof Joined joined)) {
+            return model;
+        }
+        return switch (context) {
+            case NONE -> joined.dock != null ? joined.dock : model;
+            case GROUND, FIXED -> joined.flat != null ? joined.flat : model;
+            default -> model;
+        };
     }
 
     private static synchronized List<QuadRotation> rotations() {
@@ -189,14 +204,26 @@ public final class WeaponModel implements BakedModel {
         }
         return cache.computeIfAbsent(key.toString(), k -> {
             if (preview) {
-                return joined(lookup.apply(ModContent.id("item/preview/" + weapon.item)), fitted, "preview", null);
+                return joined(lookup.apply(ModContent.id("item/preview/" + weapon.item)), fitted, "preview", null, null);
             }
-            Joined dock = docks(weapon) ? joined(lookup.apply(ModContent.id("item/" + weapon.item + "_dock")), fitted, "dock", null) : null;
-            return joined(stage < 0 ? base : lookup.apply(pulling(stage)), fitted, "", dock);
+            Joined dock = docks(weapon) ? joined(lookup.apply(ModContent.id("item/" + weapon.item + "_dock")), fitted, "dock", null, null) : null;
+            return joined(stage < 0 ? base : lookup.apply(pulling(stage)), fitted, "", dock, flat(fitted));
         });
     }
 
-    private Joined joined(BakedModel first, Map<String, Integer> fitted, String kind, @Nullable Joined dock) {
+    private Joined flat(Map<String, Integer> fitted) {
+        List<BakedModel> sheets = new ArrayList<>();
+        sheets.add(lookup.apply(ModContent.id("item/icon/" + weapon.item)));
+        for (String chip : weapon.slots) {
+            int tier = tier(fitted, chip);
+            if (tier > 0) {
+                sheets.add(lookup.apply(sheet(weapon, chip, tier)));
+            }
+        }
+        return new Joined(sheets, null, null);
+    }
+
+    private Joined joined(BakedModel first, Map<String, Integer> fitted, String kind, @Nullable Joined dock, @Nullable Joined flat) {
         List<BakedModel> parts = new ArrayList<>();
         parts.add(first);
         for (String chip : weapon.slots) {
@@ -205,7 +232,7 @@ public final class WeaponModel implements BakedModel {
                 parts.add(lookup.apply(piece(weapon, chip, tier, kind)));
             }
         }
-        return new Joined(parts, dock);
+        return new Joined(parts, dock, flat);
     }
 
     private static int tier(Map<String, Integer> fitted, String chip) {
@@ -216,11 +243,13 @@ public final class WeaponModel implements BakedModel {
     private static final class Joined implements BakedModel {
         private final List<BakedModel> parts;
         final Joined dock;
+        final Joined flat;
         private List<BakedQuad> quads;
 
-        Joined(List<BakedModel> parts, @Nullable Joined dock) {
+        Joined(List<BakedModel> parts, @Nullable Joined dock, @Nullable Joined flat) {
             this.parts = parts;
             this.dock = dock;
+            this.flat = flat;
         }
 
         @Override

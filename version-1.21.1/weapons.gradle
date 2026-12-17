@@ -3,7 +3,8 @@
 // this folder (recipes in this version's format, and the stub item models).
 //
 // The four new weapons' models turn elements by angles this version's model loader refuses, so their model files are put in
-// weapon_models/, which the game does not read by itself; client/WeaponModel bakes them. The docked copies are not needed here.
+// weapon_models/, which the game does not read by itself; client/WeaponModel bakes them, and all five weapons' flat icons with
+// them. The docked copies are not needed here.
 sourceSets {
     main {
         java.srcDir '../version-1.21.1/src/main/java'
@@ -17,7 +18,8 @@ sourceSets {
 def baked = ['arc_pistol.json', 'arc_smg.json', 'arc_bow.json', 'arc_bow_pulling_*.json', 'arc_sword.json',
         'preview/arc_pistol.json', 'preview/arc_smg.json', 'preview/arc_bow.json', 'preview/arc_sword.json',
         'augment/arc_pistol/**', 'augment/arc_smg/**', 'augment/arc_bow/**', 'augment/arc_sword/**',
-        'preview/augment/arc_pistol/**', 'preview/augment/arc_smg/**', 'preview/augment/arc_bow/**', 'preview/augment/arc_sword/**']
+        'preview/augment/arc_pistol/**', 'preview/augment/arc_smg/**', 'preview/augment/arc_bow/**', 'preview/augment/arc_sword/**',
+        'icon/**']
 def weaponAssets = '../version-26.3-weapons/src/main/resources/assets/arcweapons'
 
 tasks.named('processResources') {

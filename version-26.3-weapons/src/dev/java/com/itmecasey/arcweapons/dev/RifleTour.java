@@ -319,8 +319,83 @@ public final class RifleTour {
         });
     }
 
+    private static final int[] FPS = new int[2];
+
+    /** One phase of the benchmark: the average of the game's own FPS count over eight seconds, after six to settle. */
+    private static void measure(String name) {
+        then(120, () -> FPS[0] = FPS[1] = 0);
+        for (int i = 0; i < 8; i++) {
+            then(20, () -> {
+                FPS[0] += Minecraft.getInstance().getFps();
+                FPS[1]++;
+            });
+        }
+        then(1, () -> {
+            var window = Minecraft.getInstance().getWindow();
+            LOGGER.info("ARCWEAPONS-SHOTS bench {} fps {} at {}x{}", name, FPS[0] / FPS[1], window.getWidth(), window.getHeight());
+        });
+    }
+
+    /** Fifteen item displays in view, five columns of three; {@code item} gives what the one in each column holds. */
+    private static void displays(java.util.function.IntFunction<String> item) {
+        server("kill @e[type=!player]");
+        for (int column = 0; column < 5; column++) {
+            for (int row = 0; row < 3; row++) {
+                String tag = "d" + column + row;
+                server("summon minecraft:item_display " + (4.1 - column * 1.8) + " " + (ground + 0.85 + row * 1.25) + " 5.5 {Tags:[\"" + tag
+                        + "\"],item_display:\"fixed\",billboard:\"vertical\",brightness:{sky:15,block:15},"
+                        + "transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],translation:[0f,0f,0f],scale:[1.5f,1.5f,1.5f]}}",
+                        "item replace entity @e[type=minecraft:item_display,tag=" + tag + ",limit=1] contents with " + item.apply(column));
+            }
+        }
+    }
+
+    /**
+     * "python scripts/client_tour.py show": the frame rate with fifteen fully chipped weapons on item displays in view, against
+     * the same view empty and with vanilla swords, and a frame of the weapons displayed and dropped.
+     */
+    private static void showPlan() {
+        Weapon[] weapons = Weapon.values();
+        then(1, () -> {
+            Minecraft minecraft = Minecraft.getInstance();
+            minecraft.options.framerateLimit().set(260);
+            minecraft.options.enableVsync().set(false);
+            minecraft.options.inactivityFpsLimit().set(net.minecraft.client.InactivityFpsLimit.MINIMIZED);
+            server("time set noon", "weather clear", "gamemode creative", "clear @p");
+            stand(0.0F, 0.0F);
+            minecraft.player.getInventory().setSelectedSlot(0);
+            hud(false);
+            displays(column -> fitted(weapons[column]));
+        });
+        then(200, () -> { });
+        measure("15 weapons on displays");
+        then(1, () -> server("kill @e[type=!player]"));
+        measure("no displays");
+        then(1, () -> displays(column -> "minecraft:iron_sword"));
+        measure("15 vanilla swords on displays");
+        then(1, () -> displays(column -> fitted(weapons[column])));
+        measure("15 weapons on displays again");
+        then(1, () -> {
+            stand(0.0F, 14.0F);
+            for (int i = 0; i < weapons.length; i++) {
+                server("summon minecraft:item " + (2.3 - i * 0.9) + " " + ground + " 2.9 {Tags:[\"drop" + i
+                        + "\"],PickupDelay:32767,Item:{id:\"minecraft:stone\"}}",
+                        "item replace entity @e[type=minecraft:item,tag=drop" + i + ",limit=1] contents with " + fitted(weapons[i]));
+            }
+        });
+        shot(80, "show");
+        then(20, () -> {
+            LOGGER.info("ARCWEAPONS-SHOTS done");
+            Minecraft.getInstance().stop();
+        });
+    }
+
     private static void plan() {
         String viewer = System.getenv("ARCWEAPONS_VIEWER");
+        if ("show".equals(viewer)) {
+            showPlan();
+            return;
+        }
         if ("table".equals(viewer)) {
             tablePlan();
             return;
