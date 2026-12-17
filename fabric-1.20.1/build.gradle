@@ -14,17 +14,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 sourceSets {
     main {
-        java.srcDir '../common/src/main/java'
         java.srcDir '../version-1.20.1/src/main/java'
-        resources.srcDir '../version-1.20.1/src/main/resources'
-        resources.srcDir '../common/src/main/resources'
     }
     test {
-        java.srcDir '../common/src/test/java'
     }
 }
 
-apply from: '../version-1.20.1/common-java17.gradle'
+apply from: '../version-1.20.1/weapons-java17.gradle'
 
 loom {
     accessWidenerPath = file('src/main/resources/arcweapons.accesswidener')

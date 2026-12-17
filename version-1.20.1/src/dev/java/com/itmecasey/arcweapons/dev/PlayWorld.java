@@ -127,7 +127,7 @@ public final class PlayWorld {
             inventory.setItem(1, rifle(server, Map.of()));
             inventory.selected = 0;
             int slot = 2;
-            for (String name : new String[] {"chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade", "looting_upgrade", "targeting_upgrade",
+            for (String name : new String[] {"arc_pistol", "arc_smg", "arc_bow", "arc_sword", "energy_cell", "chain_arc_upgrade", "pierce_upgrade", "static_stun_upgrade", "looting_upgrade", "targeting_upgrade",
                     "collector_upgrade", "life_draw_upgrade"}) {
                 inventory.setItem(slot++, new ItemStack(ModContent.items().get(name)));
             }
