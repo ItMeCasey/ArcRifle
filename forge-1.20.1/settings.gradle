@@ -10,4 +10,4 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'arcrifle-forge-1.20.1'
+rootProject.name = 'arcweapons-forge-1.20.1'

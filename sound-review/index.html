@@ -1,6 +1,6 @@
 <!doctype html>
 <meta charset="utf-8">
-<title>Arc Rifle sounds</title>
+<title>Arc Weapons sounds</title>
 <style>
 body{background:#15161a;color:#e8e6e0;font:16px system-ui;max-width:640px;margin:32px auto;padding:0 16px}
 h1{font-size:20px} h2{font-size:15px;color:#ffb62e;margin:28px 0 8px}
@@ -10,7 +10,7 @@ h1{font-size:20px} h2{font-size:15px;color:#ffb62e;margin:28px 0 8px}
 button{background:#2e3038;color:inherit;border:0;border-radius:5px;padding:7px 16px;cursor:pointer}
 button:hover{background:#3b3e49} .on .use{background:#ffb62e;color:#15161a}
 </style>
-<h1>Arc Rifle sounds</h1>
+<h1>Arc Weapons sounds</h1>
 <div id="list"></div>
 <script>
 const audio = new Audio();
@@ -26,17 +26,17 @@ function draw(state) {
   list.textContent = '';
   for (const s of state) {
     el('h2', s.label, list);
-    s.takes.forEach((take, i) => {
-      const on = s.chosen === take;
+    for (const take of s.takes) {
+      const on = s.chosen === take, n = take.match(/__(\d+)/)[1];
       const row = el('div', '', list, 'take' + (on ? ' on' : ''));
-      el('button', '▶', row).onclick = () => { audio.src = take + '.mp3'; audio.play(); };
-      el('span', 'Take ' + (i + 1), row);
+      el('button', '▶', row).onclick = () => { audio.src = 'weapons/' + take; audio.play(); };
+      el('span', n === '0' ? 'Arc Effects' : 'New take ' + n, row);
       el('button', on ? 'Chosen' : 'Use this', row, 'use').onclick = async () => {
         const r = await fetch('/choose', {method: 'POST', headers: {'Content-Type': 'application/json'},
           body: JSON.stringify({sound: s.id, take})});
         if (r.ok) draw(await r.json());
       };
-    });
+    }
   }
 }
 fetch('/state').then(r => r.json()).then(draw);

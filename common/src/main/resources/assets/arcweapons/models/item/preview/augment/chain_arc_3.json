@@ -1,0 +1,22 @@
+{
+  "parent": "arcweapons:item/augment/chain_arc_3",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -65,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        2.0,
+        2.0,
+        2.0
+      ]
+    }
+  }
+}

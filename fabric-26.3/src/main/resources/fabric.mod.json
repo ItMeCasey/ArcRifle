@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "arcrifle",
+  "id": "arcweapons",
   "version": "${version}",
   "name": "${mod_name}",
   "description": "${mod_description}",
@@ -9,16 +9,17 @@
   "contact": {"sources": "https://github.com/ItMeCasey/ArcRifle"},
   "environment": "*",
   "entrypoints": {
-    "main": ["com.itmecasey.arcrifle.fabric.FabricArcRifle"],
-    "client": ["com.itmecasey.arcrifle.fabric.FabricArcRifleClient"]
+    "main": ["com.itmecasey.arcweapons.fabric.FabricArcRifle"],
+    "client": ["com.itmecasey.arcweapons.fabric.FabricArcRifleClient"]
   },
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~${minecraft}",
     "java": ">=25",
     "fabric-api": "*",
-    "barelycore": ">=2026.12.3",
-    "arcdriller": ">=2026.12.6"
+    "barelycore": ">=2026.12.8",
+    "arcdriller": ">=2026.12.6",
+    "arceffects": ">=2026.12.2"
   },
   "suggests": {
     "modjs": ">=2026.12.12"

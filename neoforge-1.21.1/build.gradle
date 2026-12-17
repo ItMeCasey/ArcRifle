@@ -42,7 +42,7 @@ neoForge {
         // Headless self test: runSelfTest -PdevTools (the dev code stops the server itself)
         selfTest {
             server()
-            systemProperty 'arcrifle.selftest', 'true'
+            systemProperty 'arcweapons.selftest', 'true'
             programArgument '--nogui'
         }
     }
@@ -107,8 +107,9 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 dependencies {
-    implementation 'com.itmecasey:barelycore:1.21.1-neoforge-2026.12.3'
+    implementation 'com.itmecasey:barelycore:1.21.1-neoforge-2026.12.8'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
     // ModJS in the dev runs: -PmodjsJar=<path>
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }

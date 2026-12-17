@@ -39,7 +39,7 @@ minecraft {
             args '--nogui'
         }
         register('gameTestServer') {
-            systemProperty 'arcrifle.selftest', 'true'
+            systemProperty 'arcweapons.selftest', 'true'
         }
     }
 }
@@ -97,6 +97,7 @@ repositories {
     }
 }
 dependencies {
-    implementation 'com.itmecasey:barelycore:26.3-forge-2026.12.3'
+    implementation 'com.itmecasey:barelycore:26.3-forge-2026.12.8'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
 }

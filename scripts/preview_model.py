@@ -3,7 +3,7 @@ import json, math, os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcrifle")
+ASSETS = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcweapons")
 model = json.load(open(os.path.join(ASSETS, "models", "item", "arc_rifle.json")))
 import glob
 top = {}

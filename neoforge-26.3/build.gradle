@@ -15,13 +15,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 sourceSets {
     main {
-        java.srcDir '../common/src/main/java'
-        java.srcDir '../version-26.3/src/main/java'
-        resources.srcDir '../common/src/main/resources'
-        resources.srcDir '../version-26.3/src/main/resources'
+        // NeoForge 26.3 is Arc Weapons with all five weapons, on Arc Effects. Its code is its own; from common it takes only the
+        // rifle's assets and the shared chips' art (processResources below). The other builds are the rifle alone.
+        java.srcDir '../version-26.3-weapons/src/main/java'
+        resources.srcDir '../version-26.3-weapons/src/main/resources'
     }
     test {
-        java.srcDir '../common/src/test/java'
+        java.srcDir '../version-26.3-weapons/src/test/java'
     }
 }
 
@@ -45,7 +45,7 @@ neoForge {
         // Headless self test (no EULA needed): runGameTestServer -PdevTools
         gameTestServer {
             type = 'gameTestServer'
-            systemProperty 'arcrifle.selftest', 'true'
+            systemProperty 'arcweapons.selftest', 'true'
             systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
         }
     }
@@ -74,6 +74,12 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+processResources {
+    from('../common/src/main/resources') {
+        // this build has its own, with the other four weapons in them
+        exclude 'assets/arcweapons/lang/en_us.json', 'assets/arcweapons/sounds.json'
+    }
+}
 
 dependencies {
     testImplementation platform("org.junit:junit-bom:5.11.4")
@@ -87,7 +93,7 @@ tasks.withType(Test).configureEach {
 
 // The server self test lives in src/dev and is only built with -PdevTools, so release jars never contain it.
 if (project.hasProperty('devTools')) {
-    sourceSets.main.java.srcDir '../version-26.3/src/dev/java'
+    sourceSets.main.java.srcDir '../version-26.3-weapons/src/dev/java'
 }
 
 // --- Barely Core (required) comes from the private Maven (IMC_MAVEN_USER and IMC_MAVEN_PASSWORD, or imcMavenUser and
@@ -125,8 +131,10 @@ dependencies {
     }
 }
 dependencies {
-    implementation 'com.itmecasey:barelycore:26.3-neoforge-2026.12.3'
+    implementation 'com.itmecasey:barelycore:26.3-neoforge-2026.12.8'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    // Arc Effects (required), pinned to the commit recorded in docs/ARC_WEAPONS.md until it is released
+    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
     // ModJS in the dev runs: -PmodjsJar=<path>
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }

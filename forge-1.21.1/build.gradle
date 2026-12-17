@@ -36,7 +36,7 @@ minecraft {
         register('server') {
             args '--nogui'
             // runServer -PdevTools -PselfTest runs the headless self test (the dev code stops the server itself)
-            if (project.hasProperty('selfTest')) { systemProperty 'arcrifle.selftest', 'true' }
+            if (project.hasProperty('selfTest')) { systemProperty 'arcweapons.selftest', 'true' }
         }
     }
 }
@@ -105,8 +105,9 @@ configurations {
     runtimeClasspath.extendsFrom localRuntime
 }
 dependencies {
-    implementation 'com.itmecasey:barelycore:1.21.1-forge-2026.12.3'
+    implementation 'com.itmecasey:barelycore:1.21.1-forge-2026.12.8'
     implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 

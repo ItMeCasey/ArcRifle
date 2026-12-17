@@ -1,10 +1,11 @@
 {
-  "id": "arcrifle",
-  "name": "Arc Rifle",
+  "id": "arcweapons",
+  "name": "Arc Weapons",
   "curseforge": {
     "project_id": 1878907,
     "requires": [
       "arc-driller",
+      "arc-effects",
       "barely-core"
     ],
     "requires_by_loader": {
@@ -57,6 +58,10 @@
     }
   },
   "before_build": [
-    "case $MC in 26.3) d=2026.12.6;; 1.21.1|1.20.1) d=2026.12.8;; *) d=2026.12.7;; esac; mkdir -p libs; gh release download v$d -R ItMeCasey/ArcDriller -p \"arcdriller-$LOADER-mc$MC-$d.jar\" -D libs --clobber"
+    "case $MC in 26.3) d=2026.12.6;; 1.21.1|1.20.1) d=2026.12.8;; *) d=2026.12.7;; esac; mkdir -p libs; gh release download v$d -R ItMeCasey/ArcDriller -p \"arcdriller-$LOADER-mc$MC-$d.jar\" -D libs --clobber",
+    "gh release download v2026.12.2 -R ItMeCasey/ArcEffects -p \"arceffects-$LOADER-mc$MC-2026.12.2.jar\" -D libs --clobber"
+  ],
+  "checks": [
+    "python3 scripts/check_core_usage.py"
   ]
 }

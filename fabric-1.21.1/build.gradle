@@ -25,7 +25,7 @@ sourceSets {
 }
 
 loom {
-    accessWidenerPath = file('src/main/resources/arcrifle.accesswidener')
+    accessWidenerPath = file('src/main/resources/arcweapons.accesswidener')
     runs {
         client {
             runDir 'run'
@@ -38,7 +38,7 @@ loom {
         selfTest {
             server()
             runDir 'run'
-            vmArg '-Darcrifle.selftest=true'
+            vmArg '-Darcweapons.selftest=true'
             programArg '--nogui'
         }
     }
@@ -103,8 +103,9 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
     // the energy API Arc Driller bundles
     modImplementation "teamreborn:energy:4.1.0"
-    modImplementation 'com.itmecasey:barelycore:1.21.1-fabric-2026.12.3'
+    modImplementation 'com.itmecasey:barelycore:1.21.1-fabric-2026.12.8'
     modImplementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    modImplementation fileTree('libs').matching { include 'arceffects-*.jar' }
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 

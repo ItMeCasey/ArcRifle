@@ -40,6 +40,16 @@ def clash(a, b):
 
 
 def main():
+    # the other weapons are checked as make_assets.py bakes them, after it has sunk the faces that would share a plane
+    import make_assets
+    for name, elements in make_assets.weapon_elements().items():
+        MODELS[name] = lambda elements=elements: elements
+        # and again with every chip fitted at its top level
+        parts = make_assets.weapon_parts(name, elements)
+        fitted = list(elements)
+        for chip in make_assets.WEAPON_SLOTS[name]:
+            fitted += parts[f"{chip}_{make_assets.MAX_LEVEL[chip]}"]
+        MODELS[name + " with chips"] = lambda fitted=fitted: fitted
     bad = 0
     for name, build in MODELS.items():
         boxes = [b for b in build() if not b.get("rotate")]

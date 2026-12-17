@@ -1,0 +1,22 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:leather",
+      "count": 2
+    },
+    {
+      "ingredient": "arcdriller:insulated_casing",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcweapons:rifle_stock",
+    "count": 1
+  }
+}

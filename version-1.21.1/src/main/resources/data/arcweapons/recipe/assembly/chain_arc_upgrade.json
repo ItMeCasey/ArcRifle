@@ -1,0 +1,40 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "upgrade",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:redstone"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:singularity_lens"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:copper_coil"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:lightning_rod"
+      },
+      "count": 2
+    }
+  ],
+  "result": {
+    "id": "arcweapons:chain_arc_upgrade",
+    "count": 1
+  }
+}

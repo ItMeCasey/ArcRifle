@@ -10,4 +10,4 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'arcrifle-fabric-26.2'
+rootProject.name = 'arcweapons-fabric-26.2'
