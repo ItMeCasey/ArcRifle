@@ -1,8 +1,8 @@
 package com.itmecasey.arcweapons;
 
 import com.itmecasey.arcdriller.item.ArcDrillItem;
-import com.itmecasey.arcweapons.item.ArcRifleItem;
-import com.itmecasey.arcweapons.script.RifleApi;
+import com.itmecasey.arcweapons.item.ArcWeaponItem;
+import com.itmecasey.arcweapons.script.WeaponApi;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.server.MinecraftServer;
@@ -10,7 +10,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 /** Lets scripts read the running world. */
-public final class ScriptReads implements RifleApi.Reader {
+public final class ScriptReads implements WeaponApi.Reader {
     private final MinecraftServer server;
 
     public ScriptReads(MinecraftServer server) {
@@ -18,18 +18,25 @@ public final class ScriptReads implements RifleApi.Reader {
     }
 
     @Override
-    public Map<String, Object> heldRifle(String player) {
+    public Map<String, Object> heldWeapon(String player) {
         ServerPlayer who = server.getPlayerList().getPlayerByName(player);
-        if (who == null) {
+        return who == null ? null : read(who);
+    }
+
+    /** What the player holds, main hand first. */
+    public static Map<String, Object> read(ServerPlayer who) {
+        ItemStack stack = who.getMainHandItem().getItem() instanceof ArcWeaponItem ? who.getMainHandItem() : who.getOffhandItem();
+        if (!(stack.getItem() instanceof ArcWeaponItem weapon)) {
             return null;
         }
-        ItemStack stack = who.getMainHandItem().getItem() instanceof ArcRifleItem ? who.getMainHandItem() : who.getOffhandItem();
-        if (!(stack.getItem() instanceof ArcRifleItem)) {
-            return null;
+        Map<String, Object> out = new LinkedHashMap<>(WeaponApi.stats(weapon.chips(stack)));
+        if (weapon.weapon().usesCells()) {
+            out.put("ammo", stack.getOrDefault(ModContent.AMMO, 0));
+            out.put("reloading", stack.has(ModContent.RELOAD));
+        } else {
+            out.put("energy", ArcDrillItem.energy(stack));
         }
-        Map<String, Object> out = new LinkedHashMap<>(RifleApi.stats(ArcRifleItem.upgrades(stack)));
-        out.put("energy", ArcDrillItem.energy(stack));
-        out.put("augments", stack.getOrDefault(com.itmecasey.arcdriller.ModContent.AUGMENTS, Map.of()));
+        out.put("augments", weapon.fittedAugments(stack));
         return out;
     }
 }

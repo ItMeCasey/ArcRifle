@@ -1,0 +1,141 @@
+{
+  "rifle_shot": {
+    "subtitle": "subtitles.arcweapons.rifle_shot",
+    "sounds": [
+      {
+        "name": "arcweapons:rifle_shot",
+        "volume": 0.6
+      }
+    ]
+  },
+  "chain_jump": {
+    "subtitle": "subtitles.arcweapons.chain_jump",
+    "sounds": [
+      {
+        "name": "arcweapons:chain_jump",
+        "volume": 0.5
+      }
+    ]
+  },
+  "rifle_empty": {
+    "subtitle": "subtitles.arcweapons.rifle_empty",
+    "sounds": [
+      {
+        "name": "arcweapons:rifle_empty",
+        "volume": 0.6
+      }
+    ]
+  },
+  "life_draw": {
+    "subtitle": "subtitles.arcweapons.life_draw",
+    "sounds": [
+      {
+        "name": "arcweapons:life_draw",
+        "volume": 0.7
+      }
+    ]
+  },
+  "pistol_shot": {
+    "subtitle": "subtitles.arcweapons.pistol_shot",
+    "sounds": [
+      {
+        "name": "arceffects:bullet",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "smg_shot": {
+    "subtitle": "subtitles.arcweapons.smg_shot",
+    "sounds": [
+      {
+        "name": "arceffects:bullet",
+        "type": "event",
+        "volume": 0.45
+      }
+    ]
+  },
+  "gun_empty": {
+    "subtitle": "subtitles.arcweapons.gun_empty",
+    "sounds": [
+      {
+        "name": "arcweapons:gun_empty",
+        "volume": 0.6
+      }
+    ]
+  },
+  "reload_start": {
+    "subtitle": "subtitles.arcweapons.reload_start",
+    "sounds": [
+      {
+        "name": "arcweapons:reload_start",
+        "volume": 0.6
+      }
+    ]
+  },
+  "reload_done": {
+    "subtitle": "subtitles.arcweapons.reload_done",
+    "sounds": [
+      {
+        "name": "arcweapons:reload_done",
+        "volume": 0.6
+      }
+    ]
+  },
+  "ricochet": {
+    "subtitle": "subtitles.arcweapons.ricochet",
+    "sounds": [
+      {
+        "name": "arceffects:ricochet",
+        "type": "event",
+        "volume": 0.6
+      }
+    ]
+  },
+  "bow_shot": {
+    "subtitle": "subtitles.arcweapons.bow_shot",
+    "sounds": [
+      {
+        "name": "arceffects:pulse",
+        "type": "event",
+        "volume": 0.7
+      }
+    ]
+  },
+  "bow_burst": {
+    "subtitle": "subtitles.arcweapons.bow_burst",
+    "sounds": [
+      {
+        "name": "arcweapons:bow_burst",
+        "volume": 0.6
+      }
+    ]
+  },
+  "sword_hit": {
+    "subtitle": "subtitles.arcweapons.sword_hit",
+    "sounds": [
+      {
+        "name": "arcweapons:sword_hit",
+        "volume": 0.6
+      }
+    ]
+  },
+  "sword_wave": {
+    "subtitle": "subtitles.arcweapons.sword_wave",
+    "sounds": [
+      {
+        "name": "arcweapons:sword_wave",
+        "volume": 0.6
+      }
+    ]
+  },
+  "parry": {
+    "subtitle": "subtitles.arcweapons.parry",
+    "sounds": [
+      {
+        "name": "arcweapons:parry",
+        "volume": 0.6
+      }
+    ]
+  }
+}

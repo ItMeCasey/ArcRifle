@@ -14,17 +14,13 @@ java {
 
 sourceSets {
     main {
-        java.srcDir '../common/src/main/java'
         java.srcDir '../version-1.20.1/src/main/java'
-        resources.srcDir '../version-1.20.1/src/main/resources'
-        resources.srcDir '../common/src/main/resources'
     }
     test {
-        java.srcDir '../common/src/test/java'
     }
 }
 
-apply from: '../version-1.20.1/common-java17.gradle'
+apply from: '../version-1.20.1/weapons-java17.gradle'
 
 // Dev runs find the mod in one directory, so keep resources next to the compiled classes.
 sourceSets.main.output.resourcesDir = sourceSets.main.java.destinationDirectory.get().asFile

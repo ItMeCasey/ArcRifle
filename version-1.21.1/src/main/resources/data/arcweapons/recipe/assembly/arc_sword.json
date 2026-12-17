@@ -1,0 +1,40 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": {
+        "item": "arcweapons:blade_emitter"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:grip_assembly"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:power_pack"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:control_board"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "arcdriller:singularity_lens"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcweapons:arc_sword",
+    "count": 1
+  }
+}

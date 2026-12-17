@@ -1,0 +1,39 @@
+// What the three 1.21.1 builds share: the five-weapon code and tests in this folder, and the assets. Assets come from three
+// places: common (the rifle and the shared chips), the 26.3 folder (the other four weapons, their sounds, the language file) and
+// this folder (recipes in this version's format, and the stub item models).
+//
+// The four new weapons' models turn elements by angles this version's model loader refuses, so their model files are put in
+// weapon_models/, which the game does not read by itself; client/WeaponModel bakes them. The docked copies are not needed here.
+sourceSets {
+    main {
+        java.srcDir '../version-1.21.1/src/main/java'
+        resources.srcDir '../version-1.21.1/src/main/resources'
+    }
+    test {
+        java.srcDir '../version-1.21.1/src/test/java'
+    }
+}
+
+def baked = ['arc_pistol.json', 'arc_smg.json', 'arc_bow.json', 'arc_bow_pulling_*.json', 'arc_sword.json',
+        'preview/arc_pistol.json', 'preview/arc_smg.json', 'preview/arc_bow.json', 'preview/arc_sword.json',
+        'augment/arc_pistol/**', 'augment/arc_smg/**', 'augment/arc_bow/**', 'augment/arc_sword/**',
+        'preview/augment/arc_pistol/**', 'preview/augment/arc_smg/**', 'preview/augment/arc_bow/**', 'preview/augment/arc_sword/**']
+def weaponAssets = '../version-26.3-weapons/src/main/resources/assets/arcweapons'
+
+tasks.named('processResources') {
+    from('../common/src/main/resources') {
+        // the five-weapon language file and sounds come from the 26.3 folder
+        exclude 'assets/arcweapons/lang/en_us.json', 'assets/arcweapons/sounds.json'
+    }
+    from(weaponAssets) {
+        into 'assets/arcweapons'
+        exclude 'items/**'
+        exclude baked.collect { "models/item/$it".toString() }
+        exclude 'models/item/*_dock.json', 'models/item/augment/*_dock/**'
+    }
+    from("$weaponAssets/models/item") {
+        into 'assets/arcweapons/weapon_models/item'
+        include baked
+    }
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}

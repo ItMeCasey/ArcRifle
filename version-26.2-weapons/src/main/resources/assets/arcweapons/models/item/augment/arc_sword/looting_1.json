@@ -1,0 +1,267 @@
+{
+  "textures": {
+    "atlas": "arcweapons:item/arc_sword_model",
+    "particle": "arcweapons:item/arc_sword_model"
+  },
+  "elements": [
+    {
+      "from": [
+        6.55,
+        -2.55,
+        5.75
+      ],
+      "to": [
+        7.43,
+        -1.6,
+        6.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "south": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "east": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "west": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "up": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "down": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        }
+      },
+      "light_emission": 15
+    },
+    {
+      "from": [
+        6.55,
+        -2.55,
+        9.3
+      ],
+      "to": [
+        7.43,
+        -1.6,
+        10.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "south": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "east": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "west": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "up": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        },
+        "down": {
+          "uv": [
+            9.625,
+            8.3125,
+            9.875,
+            8.5625
+          ],
+          "texture": "#atlas"
+        }
+      },
+      "light_emission": 15
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        -0.0,
+        0.0,
+        -45.0
+      ],
+      "translation": [
+        0.22,
+        0.22,
+        0
+      ],
+      "scale": [
+        0.435,
+        0.435,
+        0.435
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        -0.0,
+        0.0,
+        -45.0
+      ],
+      "translation": [
+        0.22,
+        0.22,
+        0
+      ],
+      "scale": [
+        0.421,
+        0.421,
+        0.421
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        -20,
+        -80,
+        8
+      ],
+      "translation": [
+        0.39,
+        5.14,
+        1.27
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        -20,
+        -80,
+        8
+      ],
+      "translation": [
+        0.39,
+        5.14,
+        1.27
+      ],
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        -55,
+        90,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.69,
+        -4.75
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -55,
+        90,
+        0
+      ],
+      "translation": [
+        0.0,
+        2.69,
+        -4.75
+      ],
+      "scale": [
+        0.42,
+        0.42,
+        0.42
+      ]
+    }
+  }
+}

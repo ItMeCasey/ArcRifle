@@ -10,9 +10,10 @@
   "environment": "*",
   "accessWidener": "arcweapons.accesswidener",
   "entrypoints": {
-    "main": ["com.itmecasey.arcweapons.fabric.FabricArcRifle"],
-    "client": ["com.itmecasey.arcweapons.fabric.FabricArcRifleClient"]
+    "main": ["com.itmecasey.arcweapons.fabric.FabricArcWeapons"],
+    "client": ["com.itmecasey.arcweapons.fabric.FabricArcWeaponsClient"]
   },
+  "mixins": ["arcweapons.mixins.json"],
   "depends": {
     "fabricloader": ">=0.15.11",
     "minecraft": "~${minecraft}",

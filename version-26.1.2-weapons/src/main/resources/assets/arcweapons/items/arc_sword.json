@@ -1,0 +1,734 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:select",
+        "property": "minecraft:display_context",
+        "cases": [
+          {
+            "when": "none",
+            "model": {
+              "type": "minecraft:model",
+              "model": "arcweapons:item/arc_sword_dock"
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:model",
+          "model": "arcweapons:item/arc_sword"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 0,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/capacity_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/capacity_1"
+              }
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/capacity_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/capacity_2"
+              }
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/capacity_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/capacity_3"
+              }
+            }
+          },
+          {
+            "threshold": 4,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/capacity_4"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/capacity_4"
+              }
+            }
+          },
+          {
+            "threshold": 5,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/capacity_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/capacity_5"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 1,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/efficiency_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/efficiency_1"
+              }
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/efficiency_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/efficiency_2"
+              }
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/efficiency_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/efficiency_3"
+              }
+            }
+          },
+          {
+            "threshold": 4,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/efficiency_4"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/efficiency_4"
+              }
+            }
+          },
+          {
+            "threshold": 5,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/efficiency_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/efficiency_5"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 2,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/targeting_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/targeting_1"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 3,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/chain_arc_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/chain_arc_1"
+              }
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/chain_arc_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/chain_arc_2"
+              }
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/chain_arc_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/chain_arc_3"
+              }
+            }
+          },
+          {
+            "threshold": 4,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/chain_arc_4"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/chain_arc_4"
+              }
+            }
+          },
+          {
+            "threshold": 5,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/chain_arc_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/chain_arc_5"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 4,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/parry_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/parry_1"
+              }
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/parry_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/parry_2"
+              }
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/parry_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/parry_3"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 5,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/static_stun_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/static_stun_1"
+              }
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/static_stun_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/static_stun_2"
+              }
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/static_stun_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/static_stun_3"
+              }
+            }
+          },
+          {
+            "threshold": 4,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/static_stun_4"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/static_stun_4"
+              }
+            }
+          },
+          {
+            "threshold": 5,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/static_stun_5"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/static_stun_5"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 6,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/looting_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/looting_1"
+              }
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/looting_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/looting_2"
+              }
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/looting_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/looting_3"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 7,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/collector_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/collector_1"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      },
+      {
+        "type": "minecraft:range_dispatch",
+        "property": "minecraft:custom_model_data",
+        "index": 8,
+        "entries": [
+          {
+            "threshold": 1,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/life_draw_1"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/life_draw_1"
+              }
+            }
+          },
+          {
+            "threshold": 2,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/life_draw_2"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/life_draw_2"
+              }
+            }
+          },
+          {
+            "threshold": 3,
+            "model": {
+              "type": "minecraft:select",
+              "property": "minecraft:display_context",
+              "cases": [
+                {
+                  "when": "none",
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "arcweapons:item/augment/arc_sword_dock/life_draw_3"
+                  }
+                }
+              ],
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "arcweapons:item/augment/arc_sword/life_draw_3"
+              }
+            }
+          }
+        ],
+        "fallback": {
+          "type": "minecraft:empty"
+        }
+      }
+    ]
+  }
+}

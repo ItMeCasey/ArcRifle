@@ -20,7 +20,7 @@ import weapon_models
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DRILLER = os.path.join(os.path.dirname(ROOT), "ArcDriller", "common", "src", "main", "resources", "assets", "arcdriller", "textures", "item")
-OUT = os.path.join(ROOT, "version-26.3", "src", "main", "resources", "assets", "arcweapons")
+OUT = os.path.join(ROOT, "version-26.3-weapons", "src", "main", "resources", "assets", "arcweapons")
 COMMON = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "arcweapons")
 WEAPONS_OUT = os.path.join(ROOT, "version-26.3-weapons", "src", "main", "resources", "assets", "arcweapons")
 

@@ -3,6 +3,9 @@ package com.itmecasey.arcweapons.item;
 import com.itmecasey.arcweapons.Blade;
 import com.itmecasey.arcweapons.Weapon;
 import com.itmecasey.arcweapons.WeaponRules;
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,6 +24,11 @@ import net.minecraft.world.level.Level;
 public class ArcSwordItem extends ArcWeaponItem {
     /** A swing counts as fully charged from here up; the attack meter's float math does not always land exactly on 1. */
     private static final float CHARGED = 0.999F;
+    /**
+     * The attack meter as it stood when a player's attack began. Vanilla and Forge empty the meter before they ask for the damage
+     * bonus (NeoForge empties it after), so the bonus is scaled by this.
+     */
+    private static final Map<Player, Float> CHARGES = Collections.synchronizedMap(new WeakHashMap<>());
 
     public ArcSwordItem(Properties properties) {
         super(properties, Weapon.SWORD);
@@ -57,7 +65,8 @@ public class ArcSwordItem extends ArcWeaponItem {
         if (stack.getItem() != this || !Blade.powered(stack, chips(stack), player.getAbilities().instabuild)) {
             return 0.0F;
         }
-        float charge = player.getAttackStrengthScale(0.5F);
+        Float began = CHARGES.remove(player);
+        float charge = began != null ? began : player.getAttackStrengthScale(0.5F);
         return WeaponRules.SWORD_POWER_DAMAGE * charge * charge;
     }
 
@@ -68,19 +77,33 @@ public class ArcSwordItem extends ArcWeaponItem {
         }
     }
 
-    /** An attack on a mob: the attack meter is read here, before the hit empties it. */
-    // core-bypass: NeoForge's item hook for attacking an entity; Core has no counterpart
-    @Override
+    /*
+     * The two moments the sword needs, which Core has no events for. NeoForge and Forge call these as item hooks and Fabric calls
+     * them from mixins. They are declared without @Override, because which of them exist on Item depends on the loader; the self
+     * test attacks and swings through the game's own methods, so a hook that stops binding fails it.
+     */
+
+    /** An attack on a mob (NeoForge, Forge; Fabric's Player mixin): the attack meter is read here, before the hit empties it. */
+    // core-bypass: the loader's item hook for attacking an entity; Core has no counterpart
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
+        CHARGES.put(player, player.getAttackStrengthScale(0.5F));
         if (player instanceof ServerPlayer server) {
             Blade.swing(server, stack, server.getAttackStrengthScale(0.5F) >= CHARGED);
         }
         return false;
     }
 
-    /** Any other swing: at the air or at a block. The swing that follows a hit comes here with the meter already empty. */
+    /** Forge's form of the hook below; it passes the stack in the swinging hand and not the hand. */
+    // core-bypass: Forge's item hook for a swing; Core has no counterpart
+    public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
+        return onEntitySwing(stack, entity, stack == entity.getMainHandItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+    }
+
+    /**
+     * Any other swing (NeoForge; Fabric's LivingEntity mixin): at the air or at a block. The swing that follows a hit comes here
+     * with the meter already empty.
+     */
     // core-bypass: NeoForge's item hook for a swing; Core has no counterpart
-    @Override
     public boolean onEntitySwing(ItemStack stack, LivingEntity entity, InteractionHand hand) {
         if (entity instanceof ServerPlayer server && hand == InteractionHand.MAIN_HAND) {
             Blade.swing(server, stack, server.getAttackStrengthScale(0.5F) >= CHARGED);
