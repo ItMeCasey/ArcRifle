@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Weapons (Arc Driller addon) has all five weapons on all 14 builds, on Barely Core 2026.12.8 and Arc Effects 2026.12.2, passing their headless self tests; the ports have not been seen in a client; nothing released.
+Summary: Arc Weapons (Arc Driller addon) 2026.12.1 is released with all five weapons on all 14 builds, uploaded to CurseForge as beta and awaiting approval; the ported builds have not been seen in a client.
 Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Driller changes
@@ -63,7 +63,7 @@ Spend: ElevenLabs sound effects, 96 credits
 - [~] Release workflow and upload script written, never run; needs the CurseForge project id (w:2)
 - [~] Wiki Compatibility and Scripting pages drafted in docs/wiki, not published (w:1)
 - [ ] Gallery retaken with the five weapons (w:1)
-- [ ] First CurseForge beta, when Casey says (w:1)
+- [x] First CurseForge beta: 2026.12.1, all 14 builds uploaded, awaiting moderation (w:1)
 
 ## Open items
 - [x] Custom rifle sounds, takes chosen by Casey (w:1)
