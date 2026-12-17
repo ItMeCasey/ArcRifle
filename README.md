@@ -1,5 +1,7 @@
 # Arc Weapons
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/ymJjSYXKCT)
+
 An addon for [Arc Driller](https://github.com/ItMeCasey/ArcDriller): handheld energy weapons that use Arc Driller's Assembly Table,
 Charging Station, Arc Generator, battery packs and chips, and add chips of their own.
 
