@@ -1,5 +1,7 @@
 ![Arc Weapons](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/banner.png)
 
+[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/ymJjSYXKCT)
+
 **Five plasma weapons for Arc Driller: a rifle, a pistol, an SMG, a bow and a sword.**
 
 Build them from parts on the Assembly Table, power them, and fit them with upgrade chips the same way you upgrade the drill.
