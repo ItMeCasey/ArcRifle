@@ -1,0 +1,81 @@
+folder: ArcRifle
+name: Arc Weapons
+discord: https://discord.gg/ymJjSYXKCT
+wiki: https://itmecasey.com/wiki/arcweapons/
+summary: 'Five plasma weapons: a rifle, a pistol, an SMG, a bow and a sword.'
+intro: Build them from parts, power them, and fit them with upgrade chips the same way you upgrade the drill.
+sections:
+- header: weapons
+  title: The weapons
+  text: '- **Rifle:** an instant plasma beam that can pierce and chain between mobs.
+
+    - **Pistol:** fast bolts that can ricochet off walls.
+
+    - **SMG:** full auto, and fires faster the longer you hold the trigger.
+
+    - **Bow:** a plasma arrow that bursts into lightning.
+
+    - **Sword:** chains lightning, throws a plasma wave and can parry projectiles.'
+- header: features
+  title: Features
+  text: '- Shots go to whatever your crosshair is on.
+
+    - Chips add their own parts to the weapon, so you can see the build.
+
+    - A color wheel for the plasma, plus targeting and volume settings.'
+- header: how
+  title: How it works
+  text: '1. Build the parts on Arc Driller''s Assembly Table, then the weapon.
+
+    2. Charge it in the Charging Station, or carry Energy Cells for the pistol and SMG.
+
+    3. Fit chips on the Upgrade tab.
+
+    4. Sneak and use the weapon to set it up.'
+- header: chips
+  title: Chips
+  text: '| Chip | What it does | Fits |
+
+    |---|---|---|
+
+    | Chain Arc | Lightning jumps to the next mob | Rifle, Sword |
+
+    | Pierce | Shots pass through mobs | Rifle, Pistol, SMG |
+
+    | Ricochet | Bolts bounce toward another mob | Pistol |
+
+    | Overdrive | Fire rate climbs while held | SMG |
+
+    | Multishot | Several arrows per draw | Bow |
+
+    | Parry | Sends projectiles back | Sword |
+
+    | Static Stun | Stops hit mobs in place | All |
+
+    | Life Draw | Kills heal you | All |
+
+    | Looting, Collector | Better drops, sent straight to you | All |
+
+    | Targeting | Spare friends or hit everything | All |
+
+    | Capacity, Efficiency, Range | More charge, less cost, longer shots | Most |'
+- header: compat
+  title: Compatibility
+  text: '- Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller), [Arc Effects](https://www.curseforge.com/minecraft/mc-mods/arc-effects)
+    and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core)
+
+    - BEI, JEI and REI
+
+    - ModJS scripting'
+faq:
+- - Does it hit my pets or villagers?
+  - Fit the Targeting chip. Its default spares pets, villagers, golems, players and anything with a name tag.
+- - Do the weapons damage blocks?
+  - No.
+- - Can I use it in my modpack?
+  - Yes.
+series: Arc
+related:
+- ArcArmor
+- ArcDriller
+- ArcTools
