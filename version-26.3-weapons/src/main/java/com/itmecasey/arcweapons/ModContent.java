@@ -51,9 +51,9 @@ public final class ModContent {
 
     static {
         RIFLE = new ArcRifleItem(weaponProps(Weapon.RIFLE));
-        PISTOL = new ArcGunItem(weaponProps(Weapon.PISTOL), Weapon.PISTOL);
+        PISTOL = LoaderHooks.gunFactory.apply(weaponProps(Weapon.PISTOL), Weapon.PISTOL);
         // full auto is held down like a bow, but must not slow the player to a crawl
-        SMG = new ArcGunItem(weaponProps(Weapon.SMG).component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 0.8F)), Weapon.SMG);
+        SMG = LoaderHooks.gunFactory.apply(weaponProps(Weapon.SMG).component(DataComponents.USE_EFFECTS, new UseEffects(true, false, 0.8F)), Weapon.SMG);
         BOW = new ArcBowItem(weaponProps(Weapon.BOW));
         SWORD = new ArcSwordItem(weaponProps(Weapon.SWORD).attributes(ArcSwordItem.attributes())
                 // the game only tells an item about a hit it landed if the item is a weapon

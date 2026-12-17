@@ -17,6 +17,8 @@ import com.itmecasey.arcweapons.WeaponNames;
 import com.itmecasey.arcweapons.WeaponRules;
 import com.itmecasey.arcweapons.item.ArcWeaponItem;
 import com.itmecasey.arcweapons.menu.WeaponSettingsMenu;
+import com.itmecasey.barelycore.api.compat.BarelyCoreEnergyStorage;
+import com.itmecasey.barelycore.api.compat.BarelyCoreTransfers;
 import com.itmecasey.barelycore.api.event.BarelyCoreEvents;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
@@ -161,6 +163,8 @@ public final class SelfTest {
         crafting(server, player);
         settings(level, player);
         power(level, player, base);
+        heldEnergy(level, player);
+        hands(player);
         rifle(level, player, base);
         magazine(level, player, base);
         pistol(level, player, base);
@@ -400,6 +404,74 @@ public final class SelfTest {
         com.itmecasey.arcdriller.item.DrillMining.refill(player, gun);
         check("battery_tops_up_the_rifle", ArcDrillItem.energy(gun) > 0 && ArcDrillItem.energy(gun) + ArcDrillItem.energy(pack) == 500_000);
         player.getInventory().clearContent();
+    }
+
+    /** Cables and chargers of other mods see the FE weapons through the loader's own item energy lookup, sized by the chips. */
+    private static void heldEnergy(ServerLevel level, ServerPlayer player) {
+        for (Weapon weapon : Weapon.values()) {
+            String key = weapon.key();
+            for (Map<String, Integer> fitted : List.of(Map.<String, Integer>of(), Map.of("capacity", 2))) {
+                String with = fitted.isEmpty() ? "" : "_with_capacity";
+                ItemStack stack = new ItemStack(item(weapon));
+                item(weapon).applyAugments(stack, fitted, level.registryAccess());
+                player.getInventory().clearContent();
+                player.setItemInHand(HAND, stack);
+                BarelyCoreEnergyStorage energy = BarelyCoreTransfers.energy(player, HAND);
+                if (weapon.usesCells()) {
+                    check(key + "_has_no_energy_storage" + with, energy == null || energy.capacity() == 0);
+                    continue;
+                }
+                int capacity = new Chips(weapon, fitted).capacity();
+                check(key + "_exposes_its_capacity" + with, energy != null && energy.capacity() == capacity);
+                if (energy == null) {
+                    continue;
+                }
+                int taken = energy.insert(1_000, false);
+                check(key + "_takes_energy_from_outside" + with, taken == 1_000 && ArcDrillItem.energy(player.getItemInHand(HAND)) == 1_000);
+                energy = BarelyCoreTransfers.energy(player, HAND);
+                check(key + "_gives_no_energy_out" + with, energy.extract(500, false) == 0 && ArcDrillItem.energy(player.getItemInHand(HAND)) == 1_000);
+                ArcDrillItem.setEnergy(player.getItemInHand(HAND), capacity - 10);
+                energy = BarelyCoreTransfers.energy(player, HAND);
+                check(key + "_stops_at_its_capacity" + with, energy.insert(1_000, false) == 10 && ArcDrillItem.energy(player.getItemInHand(HAND)) == capacity);
+            }
+        }
+        player.getInventory().clearContent();
+    }
+
+    /**
+     * A change to a weapon's data must not replay the equip animation. Each loader asks the item through its own method; this
+     * finds the one this loader has on Item and calls it on every weapon.
+     */
+    private static void hands(ServerPlayer player) {
+        java.lang.reflect.Method hook = null;
+        boolean fabric = false;
+        try {
+            hook = net.minecraft.world.item.Item.class.getMethod("shouldCauseReequipAnimation", ItemStack.class, ItemStack.class, boolean.class);
+        } catch (NoSuchMethodException notHere) {
+            try {
+                hook = net.minecraft.world.item.Item.class.getMethod("allowComponentsUpdateAnimation", net.minecraft.world.entity.player.Player.class,
+                        InteractionHand.class, ItemStack.class, ItemStack.class);
+                fabric = true;
+            } catch (NoSuchMethodException neither) {
+                // reported below
+            }
+        }
+        check("loader_has_a_reequip_hook", hook != null);
+        if (hook == null) {
+            return;
+        }
+        for (Weapon weapon : Weapon.values()) {
+            ItemStack before = new ItemStack(item(weapon));
+            ItemStack after = before.copy();
+            ArcDrillItem.setEnergy(after, 1234);
+            boolean still;
+            try {
+                still = fabric ? !(Boolean) hook.invoke(item(weapon), player, HAND, before, after) : !(Boolean) hook.invoke(item(weapon), before, after, false);
+            } catch (ReflectiveOperationException e) {
+                throw new IllegalStateException(e);
+            }
+            check(weapon.key() + "_data_change_keeps_the_hand_still", still);
+        }
     }
 
     private static Chips rifleWith(Map<String, Integer> fitted) {
@@ -859,6 +931,7 @@ public final class SelfTest {
         float powered = lost(target);
         check("sword_full_hit_is_the_hardest", powered > WeaponRules.RIFLE_DAMAGE + 4);
         check("sword_full_hit_throws_a_wave", Blade.waves() == 1 && ArcDrillItem.energy(sword) == full - hitCost - waveCost);
+        check("sword_hit_empties_the_attack_meter", player.getAttackStrengthScale(0.5F) < 0.2F);
         fly();
 
         // with no energy it is a plain blade
@@ -881,7 +954,7 @@ public final class SelfTest {
         check("sword_full_swing_at_air_throws_a_wave", Blade.waves() == 1 && ArcDrillItem.energy(sword) == full - waveCost);
         fly();
         meter(player, 2);
-        sword.onEntitySwing(player, HAND);
+        player.swing(HAND, SwingAnimation.DEFAULT, false);
         check("sword_uncharged_swing_at_air_does_nothing", Blade.waves() == 0);
 
         // the wave: about eight blocks, a crescent, each mob once

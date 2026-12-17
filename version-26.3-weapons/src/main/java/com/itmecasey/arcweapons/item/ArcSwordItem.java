@@ -68,9 +68,14 @@ public class ArcSwordItem extends ArcWeaponItem {
         }
     }
 
-    /** An attack on a mob: the attack meter is read here, before the hit empties it. */
-    // core-bypass: NeoForge's item hook for attacking an entity; Core has no counterpart
-    @Override
+    /*
+     * The two moments the sword needs, which Core has no events for. NeoForge and Forge call these as item hooks and Fabric calls
+     * them from mixins. They are declared without @Override, because which of them exist on Item depends on the loader; the self
+     * test attacks and swings through the game's own methods, so a hook that stops binding fails it.
+     */
+
+    /** An attack on a mob (NeoForge, Forge; Fabric's Player mixin): the attack meter is read here, before the hit empties it. */
+    // core-bypass: the loader's item hook for attacking an entity; Core has no counterpart
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
         if (player instanceof ServerPlayer server) {
             Blade.swing(server, stack, server.getAttackStrengthScale(0.5F) >= CHARGED);
@@ -78,9 +83,17 @@ public class ArcSwordItem extends ArcWeaponItem {
         return false;
     }
 
-    /** Any other swing: at the air or at a block. The swing that follows a hit comes here with the meter already empty. */
+    /** Forge's form of the hook below; it passes the stack in the swinging hand and not the hand. */
+    // core-bypass: Forge's item hook for a swing; Core has no counterpart
+    public boolean onEntitySwing(ItemStack stack, LivingEntity entity) {
+        return onEntitySwing(stack, entity, stack == entity.getMainHandItem() ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+    }
+
+    /**
+     * Any other swing (NeoForge; Fabric's LivingEntity mixin): at the air or at a block. The swing that follows a hit comes here
+     * with the meter already empty.
+     */
     // core-bypass: NeoForge's item hook for a swing; Core has no counterpart
-    @Override
     public boolean onEntitySwing(ItemStack stack, LivingEntity entity, InteractionHand hand) {
         if (entity instanceof ServerPlayer server && hand == InteractionHand.MAIN_HAND) {
             Blade.swing(server, stack, server.getAttackStrengthScale(0.5F) >= CHARGED);

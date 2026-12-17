@@ -17,6 +17,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -112,11 +113,20 @@ public abstract class ArcWeaponItem extends Item implements ArcTool {
         return still ? InteractionResult.FAIL : InteractionResult.CONSUME;
     }
 
-    /** Shots, reloads and charging change the stack; that must not restart the hand animation. */
-    // core-bypass: NeoForge's item hook for the re-equip animation; Core has no counterpart
-    @Override
+    /*
+     * Shots, reloads and charging change the stack; that must not restart the hand animation. Core has no counterpart, and each
+     * loader asks the item through a method of its own. Both are declared here without @Override, because each exists only on
+     * its loader; the self test checks that the loader's one binds.
+     */
+
+    // core-bypass: NeoForge's and Forge's item hook for the re-equip animation; Core has no counterpart
     public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
         return slotChanged || oldStack.getItem() != newStack.getItem();
+    }
+
+    // core-bypass: Fabric API's item hook for the re-equip animation; Core has no counterpart
+    public boolean allowComponentsUpdateAnimation(Player player, InteractionHand hand, ItemStack oldStack, ItemStack newStack) {
+        return false;
     }
 
     @Override
