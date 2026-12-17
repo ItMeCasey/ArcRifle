@@ -55,10 +55,6 @@ Build them from parts on the Assembly Table, power them, and fit them with upgra
 
 ![Compatibility](https://raw.githubusercontent.com/ItMeCasey/ArcRifle/main/branding/banners/h_compat.png)
 
-| Minecraft | NeoForge |
-|---|---|
-| 26.3 | yes |
-
 Requires [Arc Driller](https://www.curseforge.com/minecraft/mc-mods/arc-driller), Arc Effects and [Barely Core](https://www.curseforge.com/minecraft/mc-mods/barely-core).
 
 Optional: recipes show in **BEI**, **JEI** and **REI**, and there is an `ArcWeapons` global for **ModJS** scripts. All recipes are datapack JSON.
