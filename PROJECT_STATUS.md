@@ -1,7 +1,7 @@
 # Project Status
 <!-- status-format: 1 -->
 Updated: 2026-12-16
-Summary: Arc Weapons (Arc Driller addon, was Arc Rifle) has all five weapons on NeoForge 26.3 and the rifle alone on the other 13 builds, all 14 on Barely Core 2026.12.8 and Arc Effects 2026.12.2 and passing their headless self tests; nothing released.
+Summary: Arc Weapons (Arc Driller addon) has all five weapons on all 14 builds, on Barely Core 2026.12.8 and Arc Effects 2026.12.2, passing their headless self tests; the ports have not been seen in a client; nothing released.
 Spend: ElevenLabs sound effects, 96 credits
 
 ## Arc Driller changes
@@ -75,7 +75,9 @@ Spend: ElevenLabs sound effects, 96 credits
 - [x] NeoForge, Forge and Fabric 1.21.1: build, unit tests and self test locally (w:4)
 - [x] Forge and Fabric 1.20.1: build, unit tests and self test locally (w:4)
 - [x] All 14 builds rebuilt and self tested after the rename and the Arc Effects move, locally 2026-12-16 (w:2)
-- [ ] The four new weapons on the other 13 builds, on hold until Casey says (w:5)
+- [x] The four new weapons on the other 13 builds: build, unit tests and self test pass locally on all 14 (w:5)
+- [ ] The ported weapons looked at in a client: models, chip parts, bow draw, dock fit, reload motion (and the Fabric client mixins), settings screen (w:3)
+- [ ] Flat icons for dropped and framed weapons, for FPS (w:2)
 - [ ] Arc Driller 2026.12.8 released for 1.21.1 and 1.20.1, which CI for those builds downloads (w:2)
 - [ ] The Arc Effects rifle beam looked at in a client on the 13 rifle-only builds (w:2)
 - [ ] 1.21.1 and 1.20.1 checked in a client: beam, chip parts on the model, Upgrade-tab preview, dock display, hand animation (w:3)
