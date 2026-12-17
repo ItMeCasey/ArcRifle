@@ -14,13 +14,13 @@ java {
 
 sourceSets {
     main {
-        java.srcDir '../common/src/main/java'
-        java.srcDir '../version-26.1.2/src/main/java'
-        resources.srcDir '../common/src/main/resources'
-        resources.srcDir '../version-26.1.2/src/main/resources'
+        // All five weapons, on Arc Effects. From common this build takes only the rifle's assets and the shared chips' art
+        // (processResources below).
+        java.srcDir '../version-26.1.2-weapons/src/main/java'
+        resources.srcDir '../version-26.1.2-weapons/src/main/resources'
     }
     test {
-        java.srcDir '../common/src/test/java'
+        java.srcDir '../version-26.1.2-weapons/src/test/java'
     }
 }
 
@@ -78,9 +78,15 @@ var generateModMetadata = tasks.register('generateModMetadata', ProcessResources
     into 'build/generated/sources/modMetadata'
 }
 sourceSets.main.resources.srcDir generateModMetadata
+processResources {
+    from('../common/src/main/resources') {
+        // the five-weapon folder has its own, with the other four weapons in them
+        exclude 'assets/arcweapons/lang/en_us.json', 'assets/arcweapons/sounds.json'
+    }
+}
 
 if (project.hasProperty('devTools')) {
-    sourceSets.main.java.srcDir '../version-26.1.2/src/dev/java'
+    sourceSets.main.java.srcDir '../version-26.1.2-weapons/src/dev/java'
 }
 
 // Barely Core comes from the private Maven; Arc Driller is its released jar in libs/.

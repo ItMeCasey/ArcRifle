@@ -1,0 +1,26 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "drill",
+  "ingredients": [
+    {
+      "ingredient": "arcweapons:pistol_frame",
+      "count": 1
+    },
+    {
+      "ingredient": "arcdriller:grip_assembly",
+      "count": 1
+    },
+    {
+      "ingredient": "arcdriller:copper_coil",
+      "count": 2
+    },
+    {
+      "ingredient": "arcdriller:control_board",
+      "count": 1
+    }
+  ],
+  "result": {
+    "id": "arcweapons:arc_pistol",
+    "count": 1
+  }
+}
