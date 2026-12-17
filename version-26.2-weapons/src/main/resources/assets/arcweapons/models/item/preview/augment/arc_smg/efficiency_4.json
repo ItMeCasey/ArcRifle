@@ -1,0 +1,22 @@
+{
+  "parent": "arcweapons:item/augment/arc_smg/efficiency_4",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -65,
+        0
+      ],
+      "translation": [
+        2.47,
+        3.57,
+        0
+      ],
+      "scale": [
+        1.594,
+        1.594,
+        1.594
+      ]
+    }
+  }
+}

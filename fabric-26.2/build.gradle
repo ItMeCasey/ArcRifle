@@ -14,13 +14,13 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 sourceSets {
     main {
-        java.srcDir '../common/src/main/java'
-        java.srcDir '../version-26.2/src/main/java'
-        resources.srcDir '../common/src/main/resources'
-        resources.srcDir '../version-26.2/src/main/resources'
+        // All five weapons, on Arc Effects. From common this build takes only the rifle's assets and the shared chips' art
+        // (processResources below).
+        java.srcDir '../version-26.2-weapons/src/main/java'
+        resources.srcDir '../version-26.2-weapons/src/main/resources'
     }
     test {
-        java.srcDir '../common/src/test/java'
+        java.srcDir '../version-26.2-weapons/src/test/java'
     }
 }
 
@@ -86,6 +86,10 @@ tasks.withType(Test).configureEach {
 }
 
 processResources {
+    from('../common/src/main/resources') {
+        // the five-weapon folder has its own, with the other four weapons in them
+        exclude 'assets/arcweapons/lang/en_us.json', 'assets/arcweapons/sounds.json'
+    }
     var values = [version: mod_version, minecraft: minecraft_version, mod_name: mod_name, mod_license: mod_license,
                   mod_authors: mod_authors, mod_description: mod_description]
     inputs.properties values
@@ -95,5 +99,5 @@ processResources {
 }
 
 if (project.hasProperty('devTools')) {
-    sourceSets.main.java.srcDir '../version-26.2/src/dev/java'
+    sourceSets.main.java.srcDir '../version-26.2-weapons/src/dev/java'
 }

@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "package": "com.itmecasey.arcweapons.fabric.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["LivingEntityMixin", "PlayerMixin"],
+  "client": ["FirstPersonHandsMixin"],
+  "injectors": {"defaultRequire": 1}
+}

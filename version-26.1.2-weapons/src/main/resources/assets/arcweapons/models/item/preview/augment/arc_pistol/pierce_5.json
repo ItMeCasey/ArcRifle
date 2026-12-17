@@ -1,0 +1,22 @@
+{
+  "parent": "arcweapons:item/augment/arc_pistol/pierce_5",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        -65,
+        0
+      ],
+      "translation": [
+        2.96,
+        6.79,
+        0
+      ],
+      "scale": [
+        2.493,
+        2.493,
+        2.493
+      ]
+    }
+  }
+}

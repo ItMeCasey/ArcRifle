@@ -1,0 +1,26 @@
+{
+  "type": "arcdriller:assembly",
+  "category": "part",
+  "ingredients": [
+    {
+      "ingredient": "minecraft:iron_ingot",
+      "count": 4
+    },
+    {
+      "ingredient": "minecraft:diamond",
+      "count": 2
+    },
+    {
+      "ingredient": "minecraft:redstone",
+      "count": 6
+    },
+    {
+      "ingredient": "arcdriller:copper_coil",
+      "count": 3
+    }
+  ],
+  "result": {
+    "id": "arcweapons:blade_emitter",
+    "count": 1
+  }
+}
