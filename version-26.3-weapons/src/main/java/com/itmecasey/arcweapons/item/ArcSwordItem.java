@@ -3,6 +3,9 @@ package com.itmecasey.arcweapons.item;
 import com.itmecasey.arcweapons.Blade;
 import com.itmecasey.arcweapons.Weapon;
 import com.itmecasey.arcweapons.WeaponRules;
+import java.util.Collections;
+import java.util.Map;
+import java.util.WeakHashMap;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -21,6 +24,11 @@ import net.minecraft.world.level.Level;
 public class ArcSwordItem extends ArcWeaponItem {
     /** A swing counts as fully charged from here up; the attack meter's float math does not always land exactly on 1. */
     private static final float CHARGED = 0.999F;
+    /**
+     * The attack meter as it stood when a player's attack began. Vanilla and Forge empty the meter before they ask for the damage
+     * bonus (NeoForge empties it after), so the bonus is scaled by this.
+     */
+    private static final Map<Player, Float> CHARGES = Collections.synchronizedMap(new WeakHashMap<>());
 
     public ArcSwordItem(Properties properties) {
         super(properties, Weapon.SWORD);
@@ -57,7 +65,8 @@ public class ArcSwordItem extends ArcWeaponItem {
         if (stack.getItem() != this || !Blade.powered(stack, chips(stack), player.getAbilities().instabuild)) {
             return 0.0F;
         }
-        float charge = player.getAttackStrengthScale(0.5F);
+        Float began = CHARGES.remove(player);
+        float charge = began != null ? began : player.getAttackStrengthScale(0.5F);
         return WeaponRules.SWORD_POWER_DAMAGE * charge * charge;
     }
 
@@ -77,6 +86,7 @@ public class ArcSwordItem extends ArcWeaponItem {
     /** An attack on a mob (NeoForge, Forge; Fabric's Player mixin): the attack meter is read here, before the hit empties it. */
     // core-bypass: the loader's item hook for attacking an entity; Core has no counterpart
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
+        CHARGES.put(player, player.getAttackStrengthScale(0.5F));
         if (player instanceof ServerPlayer server) {
             Blade.swing(server, stack, server.getAttackStrengthScale(0.5F) >= CHARGED);
         }
