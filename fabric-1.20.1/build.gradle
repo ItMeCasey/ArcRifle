@@ -102,8 +102,8 @@ dependencies {
     // the energy API Arc Driller bundles
     modImplementation "teamreborn:energy:3.0.0"
     modImplementation 'com.itmecasey:barelycore:1.20.1-fabric-2026.12.8'
-    modImplementation fileTree('libs').matching { include 'arcdriller-*.jar' }
-    modImplementation fileTree('libs').matching { include 'arceffects-*.jar' }
+    modImplementation 'com.itmecasey:arcdriller:1.20.1-fabric-2026.12.13'
+    modImplementation 'com.itmecasey:arceffects:1.20.1-fabric-2026.12.3'
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 

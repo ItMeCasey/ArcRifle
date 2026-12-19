@@ -132,9 +132,9 @@ dependencies {
 }
 dependencies {
     implementation 'com.itmecasey:barelycore:26.3-neoforge-2026.12.8'
-    implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
+    implementation 'com.itmecasey:arcdriller:26.3-neoforge-2026.12.11'
     // Arc Effects (required), pinned to the commit recorded in docs/ARC_WEAPONS.md until it is released
-    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
+    implementation 'com.itmecasey:arceffects:26.3-neoforge-2026.12.3'
     // ModJS in the dev runs: -PmodjsJar=<path>
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }

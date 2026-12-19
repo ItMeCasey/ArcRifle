@@ -97,8 +97,8 @@ configurations {
 }
 dependencies {
     implementation 'com.itmecasey:barelycore:1.21.1-forge-2026.12.8'
-    implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
-    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
+    implementation 'com.itmecasey:arcdriller:1.21.1-forge-2026.12.13'
+    implementation 'com.itmecasey:arceffects:1.21.1-forge-2026.12.3'
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 

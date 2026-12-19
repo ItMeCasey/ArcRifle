@@ -52,8 +52,6 @@ minecraft {
 repositories {
     mavenCentral()
     maven { name = 'Forge'; url = 'https://maven.minecraftforge.net' }
-    // Arc Driller's jar, by file name, so ForgeGradle can deobfuscate it for the dev runs
-    flatDir { dirs 'libs' }
 }
 
 dependencies {
@@ -113,8 +111,8 @@ configurations {
 }
 dependencies {
     implementation fg.deobf('com.itmecasey:barelycore:1.20.1-forge-2026.12.8')
-    implementation fg.deobf('local:arcdriller-forge-mc1.20.1:2026.12.8')
-    implementation fg.deobf('local:arceffects-forge-mc1.20.1:2026.12.2')
+    implementation fg.deobf('com.itmecasey:arcdriller:1.20.1-forge-2026.12.13')
+    implementation fg.deobf('com.itmecasey:arceffects:1.20.1-forge-2026.12.3')
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 

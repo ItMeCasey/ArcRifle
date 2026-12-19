@@ -104,6 +104,6 @@ repositories {
 }
 dependencies {
     implementation 'com.itmecasey:barelycore:26.1.2-forge-2026.12.8'
-    implementation fileTree('libs').matching { include 'arcdriller-*.jar' }
-    implementation fileTree('libs').matching { include 'arceffects-*.jar' }
+    implementation 'com.itmecasey:arcdriller:26.1.2-forge-2026.12.13'
+    implementation 'com.itmecasey:arceffects:26.1.2-forge-2026.12.3'
 }
