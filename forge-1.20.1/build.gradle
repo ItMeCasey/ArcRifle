@@ -112,7 +112,7 @@ configurations {
 dependencies {
     implementation fg.deobf('com.itmecasey:barelycore:1.20.1-forge-2026.12.8')
     implementation fg.deobf('com.itmecasey:arcdriller:1.20.1-forge-2026.12.13')
-    implementation fg.deobf('com.itmecasey:arceffects:1.20.1-forge-2026.12.3')
+    implementation fg.deobf('com.itmecasey:arceffects:1.20.1-forge-2026.12.2')
     if (project.hasProperty('modjsJar')) localRuntime files(project.property('modjsJar'))
 }
 
