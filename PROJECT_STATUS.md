@@ -1,6 +1,6 @@
 # Project Status
 <!-- status-format: 1 -->
-Updated: 2026-12-16
+Updated: 2026-12-24
 Summary: Arc Weapons (Arc Driller addon) 2026.12.1 is released with all five weapons on all 14 builds, uploaded to CurseForge as beta and awaiting approval; the ported builds have not been seen in a client.
 Spend: ElevenLabs sound effects, 96 credits
 
@@ -88,3 +88,10 @@ Spend: ElevenLabs sound effects, 96 credits
 ## Todo from playtesting
 - [ ] Right-click the Assembly Table with a weapon to load it into the bay (Arc Driller change, branch `bay-and-undock`) (w:1)
 - [x] Taking the sword off the Charging Station no longer swings it (fix on ArcDriller branch `bay-and-undock`, unreleased) (w:1)
+
+## 2026.12.2 checks (5 builds)
+- [x] Fabric: mixin configuration error at startup fixed (w:2)
+- [x] Code review by an independent reviewer, findings fixed (w:1)
+- [x] Jar check and server start with the log read, on 5 builds (w:1)
+- [ ] Client start and joining a server with the log read, on 5 builds (w:2)
+- [ ] Released as 2026.12.2 (w:1)
