@@ -325,7 +325,7 @@ public final class SelfTest {
             boolean refusedEmpty = !AssemblyTableMenu.build(player, id);
             int slot = 0;
             for (var counted : recipe.ingredients()) {
-                player.getInventory().setItem(slot++, new ItemStack(counted.ingredient().items().findFirst().orElseThrow(), counted.count()));
+                player.getInventory().setItem(slot++, new ItemStack(BuiltInRegistries.ITEM.listElements().filter(counted.ingredient()::acceptsItem).findFirst().orElseThrow(), counted.count()));
             }
             boolean built = AssemblyTableMenu.build(player, id);
             int made = name.equals("energy_cell") ? 8 : 1;
